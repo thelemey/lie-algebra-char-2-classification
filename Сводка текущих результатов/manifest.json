@@ -1,0 +1,277 @@
+[
+  {
+    "i": 0,
+    "path": "SimpleLieAlgebraBases/dim3/W(1;[2])'.txt",
+    "sha": "98d3cd884bf9ce718970ff135a09d9e8c2802223"
+  },
+  {
+    "i": 1,
+    "path": "SimpleLieAlgebraBases/dim7/P(2;[2,1]).txt",
+    "sha": "9f7efb8fedb2773596e7ae472dc457c870e97c38"
+  },
+  {
+    "i": 2,
+    "path": "SimpleLieAlgebraBases/dim7/W(1;[3])'.txt",
+    "sha": "75c3e3a507630a178b21ec514db4e994490afdae"
+  },
+  {
+    "i": 3,
+    "path": "SimpleLieAlgebraBases/dim15/Eick_{15,2}.txt",
+    "sha": "8dd4ddd7530cd2c6037feedd374d3cf6767ddaa7"
+  },
+  {
+    "i": 4,
+    "path": "SimpleLieAlgebraBases/dim15/N_1(4).txt",
+    "sha": "6c414b63200e31b47cb69efa30a7723c908b8c55"
+  },
+  {
+    "i": 5,
+    "path": "SimpleLieAlgebraBases/dim15/Eick_{15,1}.txt",
+    "sha": "6eb99faa33dbfd9a77f207b3e443d3a8936afac8"
+  },
+  {
+    "i": 6,
+    "path": "SimpleLieAlgebraBases/dim8/A2.txt",
+    "sha": "072aff68531c40a26af6b64b64e8c83436aa4f97"
+  },
+  {
+    "i": 7,
+    "path": "SimpleLieAlgebraBases/dim10/Kap_3(5).txt",
+    "sha": "a0286b235610998deb25ef2e79176053256b3c01"
+  },
+  {
+    "i": 8,
+    "path": "SimpleLieAlgebraBases/dim14/2A3.txt",
+    "sha": "281d23eb9a3071842e929758666b0ac5e38b23da"
+  },
+  {
+    "i": 9,
+    "path": "SimpleLieAlgebraBases/dim14/Bro_2(2;[1,1]).txt",
+    "sha": "065b3c0d2bcfd1fd2cb586a602e7e5dda8cb2a2e"
+  },
+  {
+    "i": 10,
+    "path": "SimpleLieAlgebraBases/dim14/P(4;[1,1,1,1]).txt",
+    "sha": "1bc3f7481572eec3377fdefc97b331c71e188325"
+  },
+  {
+    "i": 11,
+    "path": "SimpleLieAlgebraBases/dim14/S(2;[2,2])'.txt",
+    "sha": "1051ebe1d2efa8b27d90ef0108027b07086af3e8"
+  },
+  {
+    "i": 12,
+    "path": "SimpleLieAlgebraBases/dim8/2A2.txt",
+    "sha": "b588aebe3453b2fd1d5eb75e47fb87c74d2fff5b"
+  },
+  {
+    "i": 13,
+    "path": "SimpleLieAlgebraBases/dim15/EM.txt",
+    "sha": "724ae7bba943f8198ddd2f1d7a51c1d1a7b88e2e"
+  },
+  {
+    "i": 14,
+    "path": "SimpleLieAlgebraBases/dim15/Kap_2(4).txt",
+    "sha": "3a032cd5e5e9ff5c90a6e73523e8ea9b348ad8fd"
+  },
+  {
+    "i": 15,
+    "path": "SimpleLieAlgebraBases/dim15/P(2;[2,2]).txt",
+    "sha": "b87a02faad460e6c5ed1bf7ef554d2ed27370493"
+  },
+  {
+    "i": 16,
+    "path": "SimpleLieAlgebraBases/dim15/P(2;[3,1]).txt",
+    "sha": "9443c370cf8b537209ea633a4900a4d63561870b"
+  },
+  {
+    "i": 17,
+    "path": "SimpleLieAlgebraBases/dim15/P(3;[2,1,1]).txt",
+    "sha": "5fe0a487d5e05d9dae7f22a1cf3a58fe2a8d152e"
+  },
+  {
+    "i": 18,
+    "path": "SimpleLieAlgebraBases/dim15/Skry.txt",
+    "sha": "faa4edba39961b6a34ba8c02430591bc5d7d4204"
+  },
+  {
+    "i": 19,
+    "path": "SimpleLieAlgebraBases/dim15/ME.txt",
+    "sha": "6b43f2ea2d417aa1339016c06c1e1e7d032d4483"
+  },
+  {
+    "i": 20,
+    "path": "SimpleLieAlgebraBases/dim15/W(1;[4])'.txt",
+    "sha": "315ef14478c2053139a30ef8506d814f152b5ee5"
+  },
+  {
+    "i": 21,
+    "path": "SimpleLieAlgebraBases/dim14/A3.txt",
+    "sha": "3acd562ffedf3ccb8422b9bcefdad40e057bf313"
+  },
+  {
+    "i": 22,
+    "path": "SimpleLieAlgebraBases/dim15/P(1;[4]).txt",
+    "sha": "719478259d7b238214a843a7eb39dd7627508c69"
+  },
+  {
+    "i": 23,
+    "path": "SimpleLieAlgebraBases/dim16/Eick_{16,1}.txt",
+    "sha": "f06ee8626ce0adf31a019336b4b4b45c374ffd79"
+  },
+  {
+    "i": 24,
+    "path": "SimpleLieAlgebraBases/dim16/Eick_{16,2}.txt",
+    "sha": "bf12bf7135418d21528864c2daf8c88fe73617aa"
+  },
+  {
+    "i": 25,
+    "path": "SimpleLieAlgebraBases/dim16/Eick_{16,3}.txt",
+    "sha": "88972886da2447929bbfdfcb32afd934cef73e78"
+  },
+  {
+    "i": 26,
+    "path": "SimpleLieAlgebraBases/dim16/Eick_{16,4}.txt",
+    "sha": "1f4d700d11442a4aad08159f34582a33be2893bb"
+  },
+  {
+    "i": 27,
+    "path": "SimpleLieAlgebraBases/dim16/W(2;[2,1]).txt",
+    "sha": "2118cfbab2d2e9d51a4a01a7dc20a195f51cb855"
+  },
+  {
+    "i": 28,
+    "path": "SimpleLieAlgebraBases/dim21/Kap_3(7).txt",
+    "sha": "70dab250707f4756bc5b1788f6d28c61655eba98"
+  },
+  {
+    "i": 29,
+    "path": "SimpleLieAlgebraBases/dim24/2A4.txt",
+    "sha": "bd2e2ac5d37cb09a7b39e9ddc0146273f0c2d8be"
+  },
+  {
+    "i": 30,
+    "path": "SimpleLieAlgebraBases/dim24/W(3;[1,1,1]).txt",
+    "sha": "7b0ba306791a57828a1cc14ed16a1b23f7d0ce08"
+  },
+  {
+    "i": 31,
+    "path": "SimpleLieAlgebraBases/dim26/3D4.txt",
+    "sha": "5283efca1871bf784a83f3cf80dea533e823d4dd"
+  },
+  {
+    "i": 32,
+    "path": "SimpleLieAlgebraBases/dim24/A4.txt",
+    "sha": "7c8a1cba09d7f55ab2d08d10dafecd889f24ca84"
+  },
+  {
+    "i": 33,
+    "path": "SimpleLieAlgebraBases/dim26/D4.txt",
+    "sha": "c56e93db40772de43f190bfba3db7b62cd3be2dd"
+  },
+  {
+    "i": 34,
+    "path": "SimpleLieAlgebraBases/dim28/Kap_3(8).txt",
+    "sha": "93cc977e96507163256a2b4b0e77ab16fe3d0e91"
+  },
+  {
+    "i": 35,
+    "path": "SimpleLieAlgebraBases/dim30/N(2,5)'.txt",
+    "sha": "0f40c880f2832ed021f99dcb48910469a2493f6b"
+  },
+  {
+    "i": 36,
+    "path": "SimpleLieAlgebraBases/dim30/Bro_2(2;[2,1]).txt",
+    "sha": "cd45e3402aa4ea305ca2cf931a60cc401b986c8e"
+  },
+  {
+    "i": 37,
+    "path": "SimpleLieAlgebraBases/dim30/H(2;[3,2]).txt",
+    "sha": "8b65beed553ec1b4d53b88ee3c892b841aed9d21"
+  },
+  {
+    "i": 38,
+    "path": "SimpleLieAlgebraBases/dim30/H(4;[2,1,1,1]).txt",
+    "sha": "3a38c422fce63f9dd65d46f2793bdaf6bbb95255"
+  },
+  {
+    "i": 39,
+    "path": "SimpleLieAlgebraBases/dim30/P(5;[1,1,1,1,1]).txt",
+    "sha": "207e28bf048b19a013b33262bde47b70edaf3847"
+  },
+  {
+    "i": 40,
+    "path": "SimpleLieAlgebraBases/dim31/BW.txt",
+    "sha": "53701696d340fb8fcda7d07153339b8b544dfb7f"
+  },
+  {
+    "i": 41,
+    "path": "SimpleLieAlgebraBases/dim31/CB.txt",
+    "sha": "96604fac3fa082bc9725c3848185d04f48e93912"
+  },
+  {
+    "i": 42,
+    "path": "SimpleLieAlgebraBases/dim31/DL.txt",
+    "sha": "ce41b149194811230c6f62cc331d8494f4938f3c"
+  },
+  {
+    "i": 43,
+    "path": "SimpleLieAlgebraBases/dim31/GN.txt",
+    "sha": "ce41b149194811230c6f62cc331d8494f4938f3c"
+  },
+  {
+    "i": 44,
+    "path": "SimpleLieAlgebraBases/dim31/LD.txt",
+    "sha": "3dc43a2ccbab76deabf462bb0b19c4248614c44f"
+  },
+  {
+    "i": 45,
+    "path": "SimpleLieAlgebraBases/dim31/PO.txt",
+    "sha": "844d116fc61a885a880ae505d3893815f03e6603"
+  },
+  {
+    "i": 46,
+    "path": "SimpleLieAlgebraBases/dim31/TW.txt",
+    "sha": "38536f7bf4c89a1bb6f767fae74fc7607e059576"
+  },
+  {
+    "i": 47,
+    "path": "SimpleLieAlgebraBases/dim31/P(2;[3,2]).txt",
+    "sha": "79ce9dd1e1afd2b717c327558c7da3de1165cbf7"
+  },
+  {
+    "i": 48,
+    "path": "SimpleLieAlgebraBases/dim31/P(2;[4,1]).txt",
+    "sha": "a0fda7e85ec747c277b5cc2d9d0b7f09e5a17e78"
+  },
+  {
+    "i": 49,
+    "path": "SimpleLieAlgebraBases/dim31/P(3;[2,2,1]).txt",
+    "sha": "2ba567091698eb453de8cdb76f5c067d8baab4ff"
+  },
+  {
+    "i": 50,
+    "path": "SimpleLieAlgebraBases/dim31/P(3;[3,1,1]).txt",
+    "sha": "36cc5c0c88cfe288d91021f7cc81ea820ab4ded5"
+  },
+  {
+    "i": 51,
+    "path": "SimpleLieAlgebraBases/dim31/P(4;[2,1,1,1]).txt",
+    "sha": "76b5709b0b829b2944880056927d4c2e7a1e9400"
+  },
+  {
+    "i": 52,
+    "path": "SimpleLieAlgebraBases/dim31/Q(5;[1,1,1,1,1]).txt",
+    "sha": "e8de3a054429129f81cd516a6198eec9729c31cb"
+  },
+  {
+    "i": 53,
+    "path": "SimpleLieAlgebraBases/dim30/N(1,5)'.txt",
+    "sha": "30a811a5bd7b79364826d67c5201c27e75d3d169"
+  },
+  {
+    "i": 54,
+    "path": "SimpleLieAlgebraBases/dim31/W(1;[5])'.txt",
+    "sha": "973e88b6446a1b4c6a1d7569f84c12e633d9413b"
+  }
+]
