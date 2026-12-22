@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Простые алгебры Ли в характеристике 2 · Каталог</title>
+<style>
+*{box-sizing:border-box}html{scroll-padding-top:72px}body{margin:0;color:#142d40;background:#f4f6f7;font:16px/1.53 Arial,Helvetica,sans-serif}
+header{background:#102e41;color:#fafaf7;padding:32px 5vw 28px;border-top:6px solid #269c8c}
+header div,main,nav div{max-width:1640px;margin:auto}header small{color:#92dfcd;font-weight:bold;letter-spacing:1.75px;font-size:12px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.15;font-weight:normal;letter-spacing:-.02em}
+h1{font-size:clamp(35px,4vw,59px);margin:14px 0 15px}header p{max-width:1100px;color:#d4e5e9;margin:0 0 18px;font-size:17px}
+ul.stats{display:flex;padding:0;gap:12px 34px;flex-wrap:wrap;margin:0;list-style:none}ul.stats li{color:#c8dee4;font-size:14px;display:flex;align-items:center;gap:7px}ul.stats b{font-size:22px;color:white}
+nav{position:sticky;top:0;z-index:5;background:white;box-shadow:0 2px 6px #163a4910;border-bottom:1px solid #d6e0e5;padding:0 4vw}
+nav div{display:flex;overflow:auto;gap:20px;align-items:center}
+nav a{font-size:14px;font-weight:bold;padding:16px 0 13px;text-decoration:none;white-space:nowrap;display:block;border-bottom:3px solid transparent;color:#294659}
+nav a:hover,nav a.active{color:#006f65;border-color:#148f82}main{width:93%;padding:0 0 50px}
+section,article{margin:27px 0 45px}h2{font-size:clamp(26px,2.4vw,38px);margin:0 0 12px}
+section p{max-width:1120px;color:#425969;margin:10px 0 17px}
+a{color:#00695e;text-underline-offset:3px}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+select,input,button{padding:10px;border:1px solid #bccdd6;background:white;border-radius:6px;color:#1c3e53;font:14px Arial;max-width:100%}input{width:246px}button{cursor:pointer;font-weight:bold}button:hover{background:#dcefe9}.download{background:#006c61;color:white;border:1px solid #006c61}.download:hover{background:#005146}.total{padding:0 6px;margin-right:auto;font-size:14px;color:#475f6e}
+.box{max-height:70vh;min-height:110px;overflow:auto;border-radius:7px;border:1px solid #ccdade;background:white;box-shadow:0 3px 9px #0e253209;scrollbar-color:#8199a7 #ebf1f3}
+table{table-layout:fixed;border-spacing:0;border-collapse:separate;line-height:1.38;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;overflow-wrap:anywhere;vertical-align:top;padding:12px 10px;border-bottom:1px solid #deeaee;border-right:1px solid #e3ebee}
+th{background:#1d4055;position:sticky;top:0;z-index:2;color:#fff;font-size:13px;border-color:#37566a;vertical-align:middle}
+td{background:white}tr:nth-child(even) td{background:#f4f8fa}tr:hover td{background:#e5f4ed}
+td:first-child,th:first-child{position:sticky;left:0;z-index:1;box-shadow:3px 0 4px #18394a0d;font-weight:bold}th:first-child{z-index:3}
+.ok,.partial,.cit{display:inline-block;background:#def2ea;color:#136a56;padding:2px 6px;border-radius:4px;font-size:12px;font-weight:bold;white-space:nowrap;margin:0 3px 2px 0}
+.partial{background:#fcf0d7;color:#85500f}.cit{background:#e3edf6;color:#184d6d;text-decoration:none}.cit:hover{background:#b3dfdb}.na{color:#718796}
+article{max-width:1060px;background:white;padding:clamp(18px,4vw,56px);border:1px solid #dae2e6;border-radius:9px;margin:34px auto}
+article p,article li{line-height:1.62;overflow-wrap:anywhere}article li{margin-bottom:13px}h3{margin:35px 0 16px;font-size:25px}p.intro{color:#496171}pre,.formula{white-space:pre-wrap;overflow-wrap:anywhere;padding:16px 19px;background:#edf6f5;border-left:3px solid #108777;font:17px/1.6 Georgia,serif}pre{font:14px/1.5 monospace}.refs>div{border-top:1px solid #d8e5e7;padding:15px 3px;display:grid;grid-template-columns:74px 1fr}.refs p{margin:4px 0;color:#455e6e;font-size:15px}.refs>div:target{background:#e5f5ec}.refs a{font-weight:bold}
+@media(max-width:720px){header{padding-top:22px}header p{font-size:15px}ul.stats{gap:4px 18px}ul.stats li{font-size:13px}input{width:100%}nav{padding:0 12px}nav div{gap:14px}nav a{font-size:13px}th:first-child,td:first-child{position:static}th:first-child{position:sticky;left:auto;top:0}article{font-size:15px}.refs>div{display:block}.refs b{display:block}ol,ul{padding-left:22px}.box{max-height:73vh}}
+@media print{body{background:white;color:black}header{background:white;color:black;padding:10px}header p,header small,ul.stats li,ul.stats b{color:#234}nav,.tools{display:none}main{width:100%}.box{max-height:none;overflow:visible;box-shadow:none;border:0}table{width:100%!important;table-layout:auto;font-size:8pt}col{width:auto!important}td,th{position:static!important;padding:4px;font-size:7.6pt;color:black;background:white}tr{break-inside:avoid}article,section{break-before:page;border:0;padding:0}article p{font-size:11pt}article h3{break-after:avoid}.cit{font-size:7pt;padding:1px}#catalog{break-before:auto}.refs>div{break-inside:avoid}a{text-decoration:none} @page{size:A3 landscape;margin:12mm}}
+</style></head>
+<body><header><div><small>МОДУЛЯРНЫЕ АЛГЕБРЫ ЛИ &nbsp; / &nbsp; СБОРКА 22.12.2026</small>
+<h1>Простые алгебры Ли в характеристике 2</h1>
+<p>Каталог конечномерных примеров. Основная таблица относится к алгебраически замкнутому полю. Рациональные орбиты над F₂ вынесены отдельно. Число моделей включает формы одной алгебры.</p>
+<ul class="stats"><li><b>52</b> проверенные модели</li><li><b>20</b> полных списков dim H над k</li><li><b>26</b> расчётов орбит над F₂</li><li><b>35</b> источников</li></ul></div></header>
+<nav><div><a href="#catalog">Модели</a><a href="#finite">Орбиты над F₂</a><a href="#families">Семейства</a><a href="#check">Сертификаты</a><a href="#res">Ограничение скаляров</a><a href="#other">Указатель</a><a href="#h2">H₂</a><a href="#iso">Изоморфизмы</a><a href="#proof">Доказательства</a><a href="#audit">Методика</a><a href="#refs">Источники</a></div></nav>
+<main>@@CONTENT@@</main>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+const all=JSON.parse(document.getElementById('data').textContent);
+const norm=x=>String(x).toLowerCase().normalize('NFKC').replaceAll("′","'").replace(/\s+/g,'');
+for(const s of document.querySelectorAll('section')){
+ const {rows,columns}=all.tables[s.id],trs=[...s.querySelectorAll('tbody tr')], controls=[...s.querySelectorAll('input,select')];
+ const field=z=>s.querySelector(z)?.value||'';
+ const filtered=()=>rows.map((r,j)=>{let show=norm(r.join(' ')).includes(norm(field('input')))&&(!field('.dim')||+field('.dim')===r[1])&&(!field('.rank')||+field('.rank')===r[2])&&(!field('.status')||String(r[3]).startsWith(field('.status')));trs[j].hidden=!show;return show});
+ function update(){let n=filtered().filter(Boolean).length;s.querySelector('.total').textContent=n+' из '+rows.length;s.querySelector('.box').scrollTo(0,0)}
+ controls.forEach(x=>x.addEventListener('input',update));
+ s.querySelector('.reset').onclick=()=>{controls.forEach(x=>x.value='');update()};
+ s.querySelector('.download').onclick=()=>{
+  const flags=filtered(),csv=[columns,...rows.filter((r,i)=>flags[i])].map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(';')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));a.download='Lie2_'+s.id+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ };
+ update();
+}
+function active(){for(const a of document.querySelectorAll('nav a'))a.classList.toggle('active',a.hash===(location.hash.startsWith('#ref-')?'#refs':location.hash||'#catalog'))}
+window.addEventListener('hashchange',active);active();
+</script></body></html>
