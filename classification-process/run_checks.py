@@ -24,6 +24,7 @@ def main():
         ('check_twists120.py',), ('check_extra248.py',),
         ('check_five248.py',), ('check_kernels2032.py',),
         ('check_four_no_doubling.py',),
+        ('check_outer_square.py',),
     ]
     for command in commands:
         print(f'\n*** {command[0]} ***', flush=True)
