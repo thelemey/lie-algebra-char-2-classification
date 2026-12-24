@@ -49,3 +49,5 @@ import LieCharTwo
 #print axioms LieCharTwo.Frame.rank_two_support
 #print axioms LieCharTwo.Frame.rank_two_bound_of_flag
 #print axioms LieCharTwo.jacobi14_coordinate
+#print axioms LieCharTwo.Model.linear_dimension
+#print axioms LieCharTwo.choose_budget

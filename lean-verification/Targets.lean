@@ -1,4 +1,4 @@
-import LieCharTwo.Models
+import LieCharTwo
 
 /- Open targets only. Nothing in the verified library imports this file. -/
 namespace LieCharTwo.Targets
@@ -18,9 +18,14 @@ theorem through14 : ∃ R : Fin 9 → Model k,
     (∀ i, (R i).dim = ![3,7,7,8,10,14,14,14,14] i) ∧
     ∀ i, (R i).rank (![2,3,3,2,4,2,3,3,3] i) := by sorry
 
+/-- 22. The flag and parity argument remains open. -/
+theorem rankTwoFlag (A : Model k) (h : A.rank 2) (T : Frame k A.V 2) :
+    ∀ d, T.Full d → d = 1 ∨ (Even d ∧ 2^(d/2) ∣ 2*d) := by sorry
+
 /-- 22. Necessary multiplicities. Sharpness comes from the last row of 26. -/
 theorem rankTwoBound (A : Model k) (h : A.rank 2) (T : Frame k A.V 2) :
-    ∃ d ∈ ({1, 2, 4, 8} : Finset ℕ), T.Full d := by sorry
+    ∃ d ∈ ({1, 2, 4, 8} : Finset ℕ), T.Full d := by
+  exact T.rank_two_bound_of_flag (uniform k A h T) (rankTwoFlag k A h T)
 
 /-- 26. Four concrete models, existence, coverage and ordinary non-isomorphism. -/
 theorem rankTwo : RankTwoList k := by sorry
@@ -56,5 +61,19 @@ theorem fourExamples : ∀ n : ℕ, n = 4 ∨ n = 5 →
 theorem oddExterior (n m : ℕ) (hm : 3 ≤ m) (hn : m ≤ n) :
     ∃ A : Model k, A.rank n ∧ A.dim = 2^(n+m-1) - m%2 ∧ A.envDim = A.dim + n - m ∧
     ∃ T : Frame k A.V n, T.Full (2^(m-1)) ∧ finrank k T.H = 2^(m-1) - m%2 := by sorry
+
+/-- 30. Numerical branch reduction, before identification of the exceptional models. -/
+theorem reduction (A : Model k) :
+    ∃ n : ℕ, A.rank n ∧ 2 ≤ n ∧ ∃ T : Frame k A.V n, T.Uniform ∧
+      (n = 2 ∨
+       ((∃ a : Index n, a ≠ 0 ∧ T.X a = ⊥) ∧
+         ∀ b ∈ T.support, T.mult b ∈ ({1, 2, 4} : Finset ℕ)) ∨
+       ∃ d, T.Full d ∧ (T.Transitions ∨
+         (Even n ∧ (d = 1 ∨ (n = 4 ∧ (d = 2 ∨ d = 4)) ∨ (n = 6 ∧ d = 2))))) := by sorry
+
+/-- 75, 89, 90. Proposed rational-chart formulation of the two parameter bounds. -/
+theorem parametrizations (n d : ℕ) (hn : 3 ≤ n) (hd : 2 ≤ d) :
+    ChartCover (Model.LinearBranch (k := k) n d) (matrixBudget n d) ∧
+    ChartCover (Model.LinearBranch (k := k) n d) (bracketBudget n d) := by sorry
 
 end LieCharTwo.Targets
