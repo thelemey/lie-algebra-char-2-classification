@@ -85,3 +85,14 @@ import LieCharTwo
 #print axioms LieCharTwo.Frame.Compatible.cross
 #print axioms LieCharTwo.Frame.Compatible.kills
 #print axioms LieCharTwo.Frame.Compatible.nondegenerate
+#print axioms LieCharTwo.Frame.Characters.unique
+#print axioms LieCharTwo.Frame.Characters.common
+#print axioms LieCharTwo.Frame.Characters.derived
+#print axioms LieCharTwo.Frame.Characters.add
+#print axioms LieCharTwo.Frame.Characters.eval
+#print axioms LieCharTwo.Frame.Characters.sym
+#print axioms LieCharTwo.Frame.Characters.inv
+#print axioms LieCharTwo.Frame.Characters.invH
+#print axioms LieCharTwo.Frame.Characters.nonzero
+#print axioms LieCharTwo.Frame.Characters.forms
+#print axioms LieCharTwo.Frame.numeric

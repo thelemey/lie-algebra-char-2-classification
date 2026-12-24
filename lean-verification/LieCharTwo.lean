@@ -8,3 +8,4 @@ import LieCharTwo.OddPair
 import LieCharTwo.RootForms
 import LieCharTwo.ZeroTwo
 import LieCharTwo.Radical
+import LieCharTwo.Characters
