@@ -55,3 +55,9 @@ import LieCharTwo
 #print axioms LieCharTwo.dim_split_square
 #print axioms LieCharTwo.FlagPairs.dvd
 #print axioms LieCharTwo.FlagPairs.irreducible
+#print axioms LieCharTwo.StrictFamily.step
+#print axioms LieCharTwo.StrictFamily.flag
+#print axioms LieCharTwo.StrictFamily.even
+#print axioms LieCharTwo.stable_power
+#print axioms LieCharTwo.odd_pair_le
+#print axioms LieCharTwo.odd_pair_eq
