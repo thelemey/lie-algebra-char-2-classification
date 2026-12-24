@@ -12,7 +12,7 @@
 
 ## 1. Первая модель
 
-Используем конструкцию A. N. Grishkov, M. Guerreiro, [New simple Lie algebras over fields of characteristic 2](https://users.ime.usp.br/~grishkov/papers/textmar.pdf), `3, **только при параметре серии 1**. Пишем её в координатах ковекторов. Здесь $V=\mathbb F_2^3$, ковекторы со значениями в $k$ продолжаются по линейности на $k\otimes V$. В каждом весе $i\ne0$ положим
+Используем конструкцию A. N. Grishkov, M. Guerreiro, [New simple Lie algebras over fields of characteristic 2](https://users.ime.usp.br/~grishkov/papers/textmar.pdf), раздел 3, **только при параметре серии 1**. Пишем её в координатах ковекторов. Здесь $V=\mathbb F_2^3$, ковекторы со значениями в $k$ продолжаются по линейности на $k\otimes V$. В каждом весе $i\ne0$ положим
 $$
  X_i=\{(x,u):x(i)=0,\ u\in k^2\}.
 $$
