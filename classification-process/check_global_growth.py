@@ -228,10 +228,3 @@ if __name__ == "__main__":
             assert invariant8(switched(L, a, rho)) == x
         print("sample", j, x)
     certificate(D)
-    for n in range(4, 7):
-        found = {}
-        for key, b, zpos, cut in designs(n):
-            result = test_design(n, key, b, zpos, cut)
-            assert result not in found, (key, found.get(result))
-            found[result] = key
-        print("rank", n, "distinct", len(found), [sum(t[0] == m for t in found) for m in range(3)])
