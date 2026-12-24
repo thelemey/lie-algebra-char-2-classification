@@ -1,0 +1,170 @@
+# Верификация классификации простых алгебр Ли в характеристике 2
+
+Проект Lean 4.37.1 и Mathlib v4.37.1. Исходная математика — [записки 01–84](../classification-process/README.md), [каталог моделей](../%D0%A1%D0%B2%D0%BE%D0%B4%D0%BA%D0%B0%20%D1%82%D0%B5%D0%BA%D1%83%D1%89%D0%B8%D1%85%20%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82%D0%BE%D0%B2/README.md) и [работы о ранге 3](../%D0%A2%D0%BE%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%BD%D0%B3%203). Базовая редакция — [03b4378](https://github.com/thelemey/lie-algebra-char-2-classification/tree/03b4378b8ea4dac7ae43b66862f53bc2a234d22b).
+
+## Текущий статус
+
+**Классификация в Lean ещё не доказана.** [Targets.lean](Targets.lean) содержит открытые теоремы с явным `sorry`. Библиотека [LieCharTwo](LieCharTwo.lean) их не импортирует. [Audit.lean](Audit.lean) печатает аксиомы выбранных проверенных результатов.
+
+Первый этап. Введены определения, 10 целей с заглушками и 18 ранее полученных теорем. Сводный текст определений и целей проверен в Lean Web 4.37.1 с Mathlib. Полиномиальная лемма проверена отдельно. Локальная сборка Lake пока не запускалась.
+
+- [Envelope](LieCharTwo/Envelope.lean) задаёт замыкание в дифференцированиях и его минимальность. Доказаны $[E,\operatorname{Der}L]\subseteq\operatorname{ad}L$, сложение весов, подъём ненулевого веса и коммутативность $C$ при $H=0$ и инъективном $\operatorname{ad}$.
+- [Frame](LieCharTwo/Frame.lean) и [Models](LieCharTwo/Models.lean) содержат определения классов.
+- [Jacobi14](LieCharTwo/Jacobi14.lean) доказывает тождество одной координаты из [14, §2](../classification-process/14-rank-three.md) после устранения знаменателей. Связь со скобкой (1), зависимые тройки и простота остаются открытыми.
+
+Далее — инъективность присоединённого представления и разложение по двоичным весам.
+
+## Как запустить
+
+Из корня репозитория при установленном [elan](https://github.com/leanprover/elan) выполнить
+
+```sh
+cd lean-verification
+lake update
+lake exe cache get
+lake build
+lake env lean Audit.lean
+lake env lean Targets.lean
+```
+
+Первая сборка загружает зависимости. В последней команде ожидаются предупреждения о незавершённых доказательствах. Для доказанной части проверять отсутствие `sorryAx` и новых аксиом помимо стандартных `propext`, `Classical.choice`, `Quot.sound`. Отдельно проверять, что в сигнатуре доказанного утверждения нет скрытой математической предпосылки. При завершении цели переносить её в библиотеку и удалять соответствующую заглушку.
+
+## Формальные цели
+
+Все строки таблицы открыты. В Lean используются структуры `Model` и `Frame`. Условие `ExactList` требует точного охвата в обе стороны и попарной неизоморфности. Равенство классов означает существование $k$-линейного изоморфизма Ли. Для части записок пока записана только числовая часть результата.
+
+| Цель | Источник | Объём утверждения |
+|---|---|---|
+| `uniform` | [07](../classification-process/07-arbitrary-torus.md) | Равенство кратностей присутствующих ненулевых весов для любого тора максимальной размерности |
+| `through14` | [19](../classification-process/19-through-fourteen.md) | Ровно девять классов с заданными размерностями и рангами |
+| `rankTwoBound` | [22](../classification-process/22-flag.md) | Полнота носителя и $d\in\{1,2,4,8\}$ |
+| `rankTwo` | [26](../classification-process/26-rank-two.md) | $W'(1;2),\mathfrak{sl}_3,\mathfrak{psl}_4,\mathfrak{sp}_8^{(2)}/Z$, включая их кратности и размерности оболочек. При $m=3$ центр $\mathfrak{sl}_m$ нулевой, поэтому и здесь использовано описание по модулю центра |
+| `dim16` | [35](../classification-process/35-classification-sixteen.md) | Параметр $b\notin\{0,1\}$ с шестью заменами и четыре изолированных класса. Формулы таблиц 33 ещё предстоит связать с параметрами |
+| `rankThreeZero` | [41](../classification-process/41-rank-three-zero.md) | Семь классов ранга 3 при существовании тора с $H=0$. Заданы размерности алгебр и оболочек |
+| `dim120` | [48](../classification-process/48-classification-120.md) | Ранг 4, $H=0$ при некотором торе, три класса с оболочками размерностей 124, 127 и 128 |
+| `zeroMultiplicity` | [39](../classification-process/39-fourteen-sections.md), [42](../classification-process/42-doubling.md) | Необходимое числовое ограничение при полном носителе и $H=0$ |
+| `fourExamples` | [71](../classification-process/71-summary-four.md) | Нижние оценки 5 и 10 классов в размерностях 60 и 124 |
+| `oddExterior` | [82](../classification-process/82-odd-exterior.md) | Существование при $3\le m\le n$, $d=2^{m-1}$, с заданными размерностями, без утверждения полноты |
+
+Для [60](../classification-process/60-summary-doublings.md), [71](../classification-process/71-summary-four.md), [75](../classification-process/75-matrix-list.md) и [84](../classification-process/84-gluing31.md) ещё требуются определения полных пространств параметров, допустимости и смены разметки. Их подробные теоремы в план включены. Общий вопрос о $P_3=17$ остаётся открытым. Результат о ранге 2, сообщённый Гришковым и Преметом, планируется вывести из записок, без импорта неопубликованного доказательства.
+
+## Математические соглашения
+
+
+Рабочая постановка — обычная конечномерная простая неабелева алгебра $L$ над алгебраически замкнутым полем $k$ характеристики 2. Требования к полю и простоте следует добавлять там, где они нужны. Квадрат определён в $E\subseteq\operatorname{Der}_k(L)$. Тождества $[x,x]=0$ и симметричность скобки в характеристике 2 нужно различать.
+
+- $H=C_L(T)$ и $C=C_E(T)$ задаются в разных пространствах. Даже при $H=0$ может оставаться нильпотентная часть $C$. В равенствах между $L$ и подпространствами $E$ явно применяется $\operatorname{ad}$.
+- Для абсолютного ранга $n$ нужны свидетель размерности $n$ в $E$ и верхняя оценка для всех торов в $E$. Торальный базис — семейство линейно независимых коммутирующих идемпотентов. Эквивалентность этому описанию нужно доказать для принятого определения тора.
+- Для записки [07](../classification-process/07-arbitrary-torus.md) квантор стоит по всем торам максимальной размерности. Для [08](../classification-process/08-switching.md) сначала фиксируется конечная система открытых условий и их переименований, затем выбирается тор. Симметрия условий не даёт автоморфизмов исходной алгебры. Для [41](../classification-process/41-rank-three-zero.md) и [71](../classification-process/71-summary-four.md) существен квантор существования тора с $H=0$.
+- Для каждого списка хранить отдельно корректность скобки, простоту, абсолютный ранг, полноту охвата, критерий изоморфизма и подсчёт классов. Цель охвата имеет вид $\forall L,\; P(L)\Rightarrow\exists p,\;\mathrm{Admissible}(p)\land L\simeq_k\mathrm{Model}(p)$. Обычный изоморфизм не обязан сохранять отмеченный тор.
+- Числовые необходимые условия, классификации с повторениями и явные реализации получают разные формулировки. Открытые вопросы остаются в реестре задач. Условные теоремы принимают ещё не доказанные результаты как именованные гипотезы, видимые в сигнатуре.
+
+## Блоки и зависимости
+
+Номера указывают на исходные записки. В столбце зависимостей приведены основные входы. Конструктивную часть каждого блока можно начинать до доказательства соответствующей теоремы полноты.
+
+| Блок | Источники | Основные входы | Что должен выдавать блок |
+|---|---|---|---|
+| A. Оболочка и веса | Вводные части [01](../classification-process/01-form-and-torus.md), [03](../classification-process/03-support-dichotomy.md), [12](../classification-process/12-zero-component.md) | Mathlib, проверенный модуль | Инъективность $\operatorname{ad}$ для простых $L$, тор, ранг, двоичная градуировка, сечения, $H$ и $C$ |
+| B. Таблицы и сертификаты | [17](../classification-process/17-catalogue14.md), [программы](../classification-process/run_checks.py), [каталог](../%D0%A1%D0%B2%D0%BE%D0%B4%D0%BA%D0%B0%20%D1%82%D0%B5%D0%BA%D1%83%D1%89%D0%B8%D1%85%20%D1%80%D0%B5%D0%B7%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%82%D0%BE%D0%B2/README.md) | Линейная алгебра, A для ранга | Таблица задаёт скобку, Якоби достаточно на базисе, проверка ранга матрицы и замены базиса, перенос над расширением поля |
+| C. Формы и носитель | [01](../classification-process/01-form-and-torus.md)–[07](../classification-process/07-arbitrary-torus.md) | A, конечная геометрия, отдельные внешние результаты | Разделить матричные модели 01–02, трансвекции 03, координаты 04–05 и снятие условий 06–07. Цели — равнократность и список для неполного носителя |
+| D. Переключения | [08](../classification-process/08-switching.md), геометрическая часть [11](../classification-process/11-unmarked.md) | A, локальные леммы 03 и 07 | Сохранение весов и рангов при переключениях, неприводимость $G_0$, обратимость переходов. Отдельно — условия для снятия разметки |
+| E. Тонкие разложения | [09](../classification-process/09-thin.md)–[11](../classification-process/11-unmarked.md) | A, C, D | Дихотомия, дифференцирования, реконструкция таблицы, обычный изоморфизм |
+| F. Малые кратности и размерности | [12](../classification-process/12-zero-component.md)–[19](../classification-process/19-through-fourteen.md), [21](../classification-process/21-gap.md), [32](../classification-process/32-two-dimensional-spaces.md)–[35](../classification-process/35-classification-sixteen.md) | A–D, для 21 нужен результат 20, для 32 — редукция 30 | Выделить локальные 12–15, 18. Собирать 16–19 и 35 отдельно. Для размерности 7 нужна внешняя классификация |
+| G. Абсолютный ранг 2 | [20](../classification-process/20-rank-two-four.md), [22](../classification-process/22-flag.md)–[26](../classification-process/26-rank-two.md) | A, части 03, 07–08, 15–16, случай $d=2$ из 19 | Сначала делимость и $d\in\{1,2,4,8\}$. Затем исключение нильпотентной части при $d=8$ и идентификация четырёх моделей |
+| H. Сведение общего случая | [27](../classification-process/27-isotropic.md)–[30](../classification-process/30-reduction.md) | C, D, G, локальные части E и F | Симплектическая альтернатива и точные гипотезы оставшейся полной линейной ветви |
+| I. Сечения при $H=0$ | [36](../classification-process/36-local-algebra.md)–[41](../classification-process/41-rank-three-zero.md) | 12–14, делимость 22, D, B | Локальная алгебра, согласование семи плоскостей, факторы размерностей 14 и 28. Отдельно $S(Z)$, её изоморфизмы и итог в ранге 3 |
+| J. Удвоения и размерность 120 | [42](../classification-process/42-doubling.md)–[49](../classification-process/49-twisted-sections.md) | I, B | Закон удвоения, внешняя модель, фильтрация, градуированная скобка, сертифицированный расчёт 47, классификация 48 при её гипотезах |
+| K. Произвольное число удвоений | [50](../classification-process/50-prolongation.md)–[60](../classification-process/60-summary-doublings.md) | J | Продолжение, стабилизация и общие ядра. Разделить $d\ge16$ и особую склейку при $d=8$. Список допускает повторения |
+| L. Кратность 4 при $H=0$, $n>3$ | [61](../classification-process/61-four-socles.md)–[71](../classification-process/71-summary-four.md) | I, J, части 50, 52, 55–57 | Три случая по размерности оболочки цоколей, обратные конструкции, инварианты и критерий обычного изоморфизма 68 |
+| M. Централизатор и ранг 3 | [31](../classification-process/31-rank-three-sections.md), [72](../classification-process/72-centralizer.md), следствие [78](../classification-process/78-rank-two-pencils.md), [четыре работы](../%D0%A2%D0%BE%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%BD%D0%B3%203) | D, G, H. Для уточнения таблицы нужна лемма из O | Сначала условные оценки и числовой перебор. Затем триангулируемость и исключение строки $r=2$. Коциклы, радикалы и плоскость Фано образуют самостоятельные задачи |
+| N. Продолжения при $H\ne0$ | [73](../classification-process/73-linear-extension.md)–[77](../classification-process/77-witt-extension.md) | Линейная часть 73 самостоятельна. Для охвата нужны D и H, для 76 также 72 | Автоматическое квадратичное тождество, восстановление по одному квадрату, матричный тест простоты и максимальности тора. Разбор начальных матриц по типам остаётся отдельной задачей |
+| O. Простой фактор плоскости $\mathfrak{sl}_3$ | [78](../classification-process/78-rank-two-pencils.md)–[84](../classification-process/84-gluing31.md) | 72, G, части 32, 45, 50, 75, 77 | При $r=2$, $d>2$, $m=\dim\rho(H)$ разделить $d=m$ и $d=2^{m-1}$. Для первого случая собрать 80–81. В 82 доказывать существование моделей и их ранг без требования полноты. Для $d=4,m=3$ проверить жёсткость 83 и склейку 84 |
+
+## Как убрать циклы при переносе
+
+Порядок ссылок в записках отражает ход исследования. Импорты Lean следует направлять от вспомогательных лемм к их применениям.
+
+| Взаимные ссылки | Порядок формализации |
+|---|---|
+| 13 ↔ 14 | Сначала извлечение параметров в 13. Обратная конструкция в 14 может независимо использовать общую формулу. Оба результата нужны для охвата |
+| 24 ↔ 25 и 25 ↔ 26 | Общие нули → исключение нильпотентной части → идентификация модели. В 24 и 25 ссылки вперёд описывают продолжение |
+| 31 ↔ 72 и 31 ↔ 78 | Вынести выбор рангов по минорам из §1 записки 31. Доказать 72 без триангулируемости на входе. Условную таблицу 31 и ограничение 78 соединить только в итоговом следствии |
+| 39 ↔ 40 | Выделить определение $S(Z)$ и её построение. Критерий изоморфизма из 40 не нужен для определения параметров в 39 |
+| 60 ↔ 71 | Собирать 60 для положительного числа удвоений и 71 для $d=4$ по отдельности. Общие результаты из 50–57 импортировать непосредственно |
+| 80 ↔ 81 | Из §1 записки 80 выделить операторы на пересечениях. Затем получить скалярность при $m=4$ по 81 и подставить её в условный вариант 80 |
+
+## Литература и места применения
+
+Источники собраны по ссылкам в записках, четырём спискам литературы о ранге 3 и [библиографии каталога](../Сводка%20текущих%20результатов/refs.txt). Ссылка фиксирует происхождение аргумента. Перед использованием в Lean нужно сверить гипотезы и доказать нужную формулировку либо явно передать её в качестве условия. Обозначения Р3.1–Р3.4 относятся к следующим исходным текстам.
+
+[Р3.1](../%D0%A2%D0%BE%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%BD%D0%B3%203/01%20-%20%D0%9A%D1%80%D0%B0%D1%82%D0%BD%D0%BE%D1%81%D1%82%D0%B8%20%D0%BA%D0%BE%D1%80%D0%BD%D0%B5%D0%B9/toral_rank_3.tex), [Р3.2](../%D0%A2%D0%BE%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%BD%D0%B3%203/02%20-%20%D0%93%D0%B8%D0%BF%D0%BE%D1%82%D0%B5%D0%B7%D0%B0%20P3%20%D0%B8%20%D0%BA%D0%BE%D1%86%D0%B8%D0%BA%D0%BB%D1%8B/p3_cocycles.tex), [Р3.3](../%D0%A2%D0%BE%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%BD%D0%B3%203/03%20-%20%D0%A0%D0%B0%D0%B4%D0%B8%D0%BA%D0%B0%D0%BB%D1%8B%20%D0%B4%D0%B2%D1%83%D0%BC%D0%B5%D1%80%D0%BD%D1%8B%D1%85%20%D1%81%D0%B5%D1%87%D0%B5%D0%BD%D0%B8%D0%B9/p3_radicals.tex), [Р3.4](../%D0%A2%D0%BE%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D1%8B%D0%B9%20%D1%80%D0%B0%D0%BD%D0%B3%203/04%20-%20%D0%9F%D0%BB%D0%BE%D1%81%D0%BA%D0%BE%D1%81%D1%82%D1%8C%20%D0%A4%D0%B0%D0%BD%D0%BE%20%D0%B8%20%D0%BA%D1%80%D0%B0%D1%82%D0%BD%D0%BE%D1%81%D1%82%D0%B8%20%D0%BA%D0%BE%D1%80%D0%BD%D0%B5%D0%B9/p3_fano.tex).
+
+### Внешние результаты и конструкции
+
+| Публикация | Где и для чего нужна |
+|---|---|
+| H. Strade, [Simple Lie Algebras over Fields of Positive Characteristic. I. Structure Theory](https://api.pageplace.de/preview/DT0400.9783110197945_A19083985/preview-9783110197945_A19083985.pdf), 2004, лемма 1.2.6 | 03, 26, 27, Р3.1–4. Аддитивность максимальной размерности тора по ограниченному идеалу |
+| S. Skryabin, [Toral Rank One Simple Lie Algebras of Low Characteristics](https://dspace.kpfu.ru/xmlui/handle/net/133351), J. Algebra 200 (1998), 650–700. A. Grishkov, [On the toral rank of simple Lie algebra over a field of characteristic 2](https://users.ime.usp.br/~grishkov/papers/sk.pdf) | 03, 06–07, 16, 19, 26, 30, Р3.1–4. Разрешимость при ранге 1 в характеристике 2 |
+| E. Shult, J. I. Hall, классификация котреугольных пространств. Изложение J. C. H. W. in ’t Panhuis, [Lie algebras, extremal elements, and geometries](https://pure.tue.nl/ws/portalfiles/portal/2976481/200612932.pdf), 2009, теоремы 1.33 и 1.35, лемма 1.34 | 01, 03. В 01 при ссылке указан E. Postma. Имя в этой строке и [DOI](https://doi.org/10.6100/IR643504) приведены по титульной карточке самого PDF |
+| J. McLaughlin, *Some subgroups of* $SL_n(\mathbb F_2)$, Illinois J. Math. 13 (1969), 108–115. [Изложение Kantor–Seress](https://pages.uoregon.edu/kantor/PAPERS/ksfinal.pdf), ссылка на 3.6 в 03 | 03, 06–08. Альтернативы для неприводимых групп, порождённых трансвекциями |
+| P. Etingof, [18.745. Lie Groups and Lie Algebras, I](https://math.mit.edu/~etingof/lnlg.pdf) | 05. Классификация систем корней ADE |
+| A. Grishkov, M. Guerreiro, W. F. de Araujo, [On the classification of simple Lie algebras of dimension seven over fields of characteristic 2](https://doi.org/10.1007/s40863-020-00180-6), 2020 | 19 и 41. Верхняя оценка числа классов после установления ранга 3 |
+| A. Elduque, [Flexible composition algebras](https://personal.unizar.es/elduque/Talks/Flexible.pdf) | 26, §2. Расщеплённые композиционные алгебры. В записке предложено и прямое доказательство единственности |
+| A. Grishkov, M. Guerreiro, [New simple Lie algebras over fields of characteristic 2](https://users.ime.usp.br/~grishkov/papers/textmar.pdf), §3 | 37, 41. Построение 28-мерной модели при параметре 1 |
+| N. Jacobson, *Lie Algebras*, Interscience, 1962 | Р3.2–4. Слабо замкнутые множества нильпотентных операторов |
+| T. Purslow, [Maximal Subalgebras of the Exceptional Lie Algebras in Low Characteristic](https://pure.manchester.ac.uk/ws/portalfiles/portal/66045052/FULL_TEXT.PDF#page=136), 2018, предложение 5.3.3, приложение B.4 | Р3.1–4. Конкретный пример для оценки кратности |
+| А. А. Премет, [О подалгебрах Картана p-алгебр Ли](https://www.mathnet.ru/eng/im1535), 1986, теоремы 1, 2(ii) | Сертификаты максимальности самоцентрализующегося тора в каталоге |
+
+Другие результаты, которые в тексте названы без точной библиографической ссылки, следует учитывать отдельно. В 03 и 15 используется вариант теоремы Энгеля для градуировок, в 04 — Артин–Веддерберн и внутренность автоморфизмов матричной алгебры, в 11 — открытость этального отображения, в 13 и 25 — лемма Шура, в 35 и 75 — критерий Бёрнсайда, в 36–37 — лемма Накаямы, в 81 — теорема Кэли–Гамильтона.
+
+### Постановки, сравнения и данные
+
+- P. Zusmanovich, [Questions about simple Lie algebras in characteristic 2 by Alexander Grishkov](https://web.osu.cz/~Zusmanovich/questions/grishkov-questions.pdf), §3. Записки 08–09 и Р3.1.
+- J. J. Rotman, P. M. Weichsel, [Simple Lie Algebras and Graphs](https://doi.org/10.1006/jabr.1994.1307). Связь геометрий и алгебр в 01.
+- G. Benítez, C. R. Payares Guevara, E. O. Quintero Vanegas, [Lie 2-algebras of toral rank 3](https://arxiv.org/abs/2406.07554v2), лемма 3.1 и теорема 3.5. В Р3.1–2 отдельно отмечены условия ограниченности и триангулируемости.
+- A. Grishkov, P. Zusmanovich, [Deformations of current Lie algebras. I. Small algebras in characteristic 2](https://arxiv.org/abs/1410.3645), 2017, §1.8. Р3.1 и каталог.
+- М. И. Кузнецов, Н. Г. Чебочко, [Deformations of classical Lie algebras with homogeneous root system in characteristic two. I](https://doi.org/10.1070/SM2005v196n09ABEH003647). N. Chebochko, [Deformations of Lie algebras of type D](https://arxiv.org/abs/1712.01810). Сопоставление деформаций в 29.
+- S. Bouarroudj, P. Grozman, D. Leites, [Classification of finite dimensional modular Lie superalgebras with indecomposable Cartan matrix](https://www.mathnet.ru/eng/sigma406), раздел о wk(3;a). Сравнение параметров в 34.
+- D. Cushing, G. W. Stagg, D. I. Stewart, [A Prolog assisted search for new simple Lie algebras](https://arxiv.org/abs/2207.01094) и [исходные таблицы](https://github.com/cushydom88/simple-lie-algebras/tree/f98fbf2eff538a74a8868272863040f851e96144). Сопоставление с каталогом в 17. Формы над конечным полем и классы над алгебраическим замыканием учитываются отдельно.
+
+<details>
+<summary>Полный перечень из каталога, 35 записей с исходными кодами</summary>
+
+- **Q** · [P. Zusmanovich, Questions about simple Lie algebras in characteristic 2 by Alexander Grishkov (2021)](https://web.osu.cz/~Zusmanovich/questions/grishkov-questions.pdf)
+- **PR** · [А. А. Премет, О подалгебрах Картана p-алгебр Ли (1986)](https://www.mathnet.ru/eng/im1535)
+- **SK** · [S. Skryabin, Toral Rank One Simple Lie Algebras of Low Characteristics, J. Algebra 200 (1998), 650–700](https://dspace.kpfu.ru/xmlui/handle/net/133351)
+- **GR** · [A. Grishkov, On the toral rank of simple Lie algebra over a field of characteristic 2](https://users.ime.usp.br/~grishkov/papers/sk.pdf)
+- **GG** · [A. Grichkov, M. Guerreiro, On simple Lie algebras of dimension seven over fields of characteristic 2 (2010), 93–107](https://pdfs.semanticscholar.org/7ae2/38bb99067ef868723a7beba9f5b6be48711b.pdf)
+- **GGA** · [A. Grishkov, M. Guerreiro, W. F. de Araujo, On the classification of simple Lie algebras of dimension seven over fields of characteristic 2 (2020)](https://doi.org/10.1007/s40863-020-00180-6)
+- **GZ** · [A. Grishkov, P. Zusmanovich, Deformations of current Lie algebras. I. Small algebras in characteristic 2 (2017)](https://arxiv.org/abs/1410.3645)
+- **GGRZ** · [A. Grishkov, H. Guzzo Jr., M. Rasskazova, P. Zusmanovich, On simple 15-dimensional Lie algebras in characteristic 2](https://arxiv.org/abs/2104.01400)
+- **VL** · [M. Vaughan-Lee, Simple Lie Algebras of Low Dimension Over GF(2) (2006)](https://doi.org/10.1112/S1461157000001248)
+- **EI** · [B. Eick, Some new simple Lie algebras in characteristic 2 (2010)](https://www.sciencedirect.com/science/article/pii/S0747717110000805)
+- **EM** · [B. Eick, T. Moede, Computing subalgebras and ℤ₂-gradings of simple Lie algebras over finite fields (2022)](https://doi.org/10.46298/cm.10193)
+- **CSS** · [D. Cushing, G. W. Stagg, D. I. Stewart, A Prolog assisted search for new simple Lie algebras](https://arxiv.org/pdf/2207.01094)
+- **DB** · [Cushing, Stagg, Stewart. Приложение с матрицами и таблицами](https://github.com/cushydom88/simple-lie-algebras/tree/f98fbf2eff538a74a8868272863040f851e96144)
+- **BE** · [T. Brough, B. Eick, Graded Lie algebras of Cartan type in characteristic 2](https://arxiv.org/abs/1510.02289)
+- **PA** · [C. R. Payares Guevara, F. A. Arias Amaya, Classical simple Lie 2-algebras of odd toral rank and a contragredient Lie 2-algebra of toral rank 4 (2021)](https://doi.org/10.33044/revuma.1555)
+- **BPQ** · [G. Benitez, C. R. Payares Guevara, E. O. Quintero Vanegas, Lie 2-algebras of toral rank 3 (версия 2026)](https://arxiv.org/abs/2406.07554)
+- **ST** · [R. Steinberg, Automorphisms of classical Lie algebras (1961)](https://msp.org/pjm/1961/11-3/pjm-v11-n3-p28-p.pdf)
+- **KL** · [A. Krutov, A. Lebedev, On Gradings Modulo 2 of Simple Lie Algebras in Characteristic 2 (2018)](https://doi.org/10.3842/SIGMA.2018.130)
+- **BM** · [D. Burde, W. Moens, A Zassenhaus conjecture and CPA-structures on simple modular Lie algebras](https://homepage.univie.ac.at/dietrich.burde/papers/burde_67_modular.pdf)
+- **AMM** · [P. Alberca, D. Martín, C. Martín, Inner derivations of exceptional Lie algebras in prime characteristic](https://arxiv.org/abs/1402.2212)
+- **WK** · [S. Bouarroudj, P. Grozman, D. Leites, Classification of finite dimensional modular Lie superalgebras with indecomposable Cartan matrix (2009)](https://www.diva-portal.org/smash/get/diva2%3A390756/FULLTEXT01.pdf)
+- **BLLS** · [S. Bouarroudj, A. Lebedev, D. Leites, I. Shchepochkina, Lie algebra deformations in characteristic 2 (2015)](https://arxiv.org/abs/1301.2781)
+- **B16** · [S. Bouarroudj, P. Grozman, A. Lebedev, D. Leites, I. Shchepochkina, New Simple Lie Algebras in Characteristic 2 (2016)](https://arxiv.org/abs/1307.1551)
+- **B20** · [S. Bouarroudj, P. Grozman, A. Lebedev, D. Leites, I. Shchepochkina, Simple Vectorial Lie Algebras in Characteristic 2 and their Superizations (2020)](https://arxiv.org/abs/1510.07255)
+- **KKC** · [А. В. Кондратьева, М. И. Кузнецов, Н. Г. Чебочко, Non-alternating Hamiltonian Lie algebras in characteristic 2. I](https://arxiv.org/abs/1812.11213)
+- **K3** · [А. В. Кондратьева, Non-alternating Hamiltonian Lie algebras in three variables](https://arxiv.org/abs/2101.00398)
+- **KK14** · [М. И. Кузнецов, А. В. Кондратьева, Н. Г. Чебочко, Простые 14-мерные алгебры Ли в характеристике 2 (2017)](https://www.mathnet.ru/rus/znsl6475)
+- **KK25** · [А. В. Кондратьева, М. И. Кузнецов, Фундаментальные представления ортогональной алгебры Ли и новые простые подалгебры неальтернирующих гамильтоновых алгебр Ли (2025)](https://doi.org/10.15507/2079-6900.27.202501.25-33)
+- **GG31** · [A. Grishkov, M. Guerreiro, New simple Lie algebras over fields of characteristic 2](https://revistas.usp.br/resenhasimeusp/pt_BR/article/download/75257/78804/101932)
+- **GM** · [A. N. Grishkov, New series of simple finite dimensional Lie algebras in characteristic 2 and 3](https://users.ime.usp.br/~grishkov/papers/adva.pdf)
+- **RKK** · [М. М. Рабиа, М. И. Кузнецов, А. В. Кондратьева, Простые подалгебры неальтернирующих гамильтоновых алгебр Ли характеристики 2 (2020)](https://lie-school.ru/2020/Thesis_full_2020.pdf#page=60)
+- **BR** · [G. Brown, Families of simple Lie algebras of characteristic two (1995)](https://doi.org/10.1080/00927879508825259)
+- **LIN** · [L. Lin, Non-alternating Hamiltonian algebra P(n,m) of characteristic two (1993)](https://doi.org/10.1080/00927879308824569)
+- **KC** · [М. И. Кузнецов, Н. Г. Чебочко, Deformations of classical Lie algebras with homogeneous root system in characteristic two. I](https://www.mathnet.ru/eng/sm1423)
+- **LW** · [B. Lancellotti, Th. Weigel, The projective indecomposable modules for the restricted Zassenhaus algebras in characteristic 2](https://arxiv.org/abs/1409.4310)
+
+</details>

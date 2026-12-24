@@ -1,0 +1,60 @@
+import LieCharTwo.Models
+
+/- Open targets only. Nothing in the verified library imports this file. -/
+namespace LieCharTwo.Targets
+open Module Model
+universe u
+variable (k : Type u) [Field k] [CharP k 2] [IsAlgClosed k]
+
+include k
+
+/-- 07. Equal multiplicity on the support, allowing missing weights. -/
+theorem uniform (A : Model k) {n : ℕ} (h : A.rank n) (T : Frame k A.V n) :
+    T.Uniform := by sorry
+
+/-- 19. Nine ordinary classes including all four classes of dimension 14. -/
+theorem through14 : ∃ R : Fin 9 → Model k,
+    ExactList (fun A => A.dim ≤ 14) R ∧
+    (∀ i, (R i).dim = ![3,7,7,8,10,14,14,14,14] i) ∧
+    ∀ i, (R i).rank (![2,3,3,2,4,2,3,3,3] i) := by sorry
+
+/-- 22. Necessary multiplicities. Sharpness comes from the last row of 26. -/
+theorem rankTwoBound (A : Model k) (h : A.rank 2) (T : Frame k A.V 2) :
+    ∃ d ∈ ({1, 2, 4, 8} : Finset ℕ), T.Full d := by sorry
+
+/-- 26. Four concrete models, existence, coverage and ordinary non-isomorphism. -/
+theorem rankTwo : RankTwoList k := by sorry
+
+/-- 35. Parameter relation and four isolated classes. -/
+theorem dim16 : ∃ R : Param16 k → Model k,
+    (∀ A : Model k, A.dim = 16 ↔ ∃ i, A.Iso (R i)) ∧
+    ∀ i j, (R i).Iso (R j) ↔ same16 i j := by sorry
+
+/-- 41. At least one maximal frame has trivial zero space. -/
+theorem rankThreeZero : ∃ R : Fin 7 → Model k,
+    ExactList (ZeroBranch 3) R ∧
+    (∀ i, (R i).dim = ![7,7,14,14,14,28,28] i) ∧
+    ∀ i, (R i).envDim = ![10,10,17,17,17,31,34] i := by sorry
+
+/-- 48. The rank and centralizer hypotheses are part of the class. -/
+theorem dim120 : ∃ R : Fin 3 → Model k,
+    ExactList (fun A => A.dim = 120 ∧ ZeroBranch 4 A) R ∧
+    ∀ i, (R i).envDim = ![124,127,128] i := by sorry
+
+/-- 39, 42. A numerical consequence, not a classification of parameters. -/
+theorem zeroMultiplicity (A : Model k) {n d : ℕ} (hn : 3 ≤ n) (hd : 3 ≤ d)
+    (hr : A.rank n) (T : Frame k A.V n) (hz : T.H = ⊥) (hf : T.Full d) :
+    d < n ∨ ∃ s : ℕ, 2 ≤ s ∧ s < n ∧ d = 2^s := by sorry
+
+/-- 71. Lower bounds, not exact counts. -/
+theorem fourExamples : ∀ n : ℕ, n = 4 ∨ n = 5 →
+    ∃ R : Fin (if n = 4 then 5 else 10) → Model k,
+      (∀ i, (R i).rank n ∧ ∃ T : Frame k (R i).V n, T.H = ⊥ ∧ T.Full 4) ∧
+      ∀ i j, (R i).Iso (R j) → i = j := by sorry
+
+/-- 82. Existence for each pair of integers. No claim of exhaustion. -/
+theorem oddExterior (n m : ℕ) (hm : 3 ≤ m) (hn : m ≤ n) :
+    ∃ A : Model k, A.rank n ∧ A.dim = 2^(n+m-1) - m%2 ∧ A.envDim = A.dim + n - m ∧
+    ∃ T : Frame k A.V n, T.Full (2^(m-1)) ∧ finrank k T.H = 2^(m-1) - m%2 := by sorry
+
+end LieCharTwo.Targets
