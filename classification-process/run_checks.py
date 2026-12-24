@@ -37,6 +37,7 @@ def main():
         ('check_global_switch.py',),
         ('check_global_growth.py',),
         ('check_global_counts.py',),
+        ('check_scalar63.py',),
     ]
     for command in commands:
         print(f'\n*** {command[0]} ***', flush=True)
