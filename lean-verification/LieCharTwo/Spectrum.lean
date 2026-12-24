@@ -35,16 +35,15 @@ theorem maximal_span (rank : HasRank k L n) (h : D ∈ T.C) (e : ∀ x, D (D x) 
 
 variable [IsAlgClosed k] [FiniteDimensional k L]
 
-/-- Separate two eigenvectors by a toral element, without Jordan decomposition.
-Maximize the kernel of D² − D under operations fixing the two prescribed values. -/
-theorem separate (h : D ∈ T.C) {x y : L} (hx : D x = 0) (hy : D y = y) :
-    ∃ B ∈ T.C, B x = 0 ∧ B y = y ∧ ∀ z, B (B z) = B z := by
+/-- Idempotent correction inside any family stable under the indicated updates. -/
+theorem toralize (P : LieDerivation k L L → Prop) (start : P D)
+    (step : ∀ A, P A → ∀ s : k, P (A + s • (square A - A))) :
+    ∃ B, P B ∧ ∀ z, B (B z) = B z := by
   classical
   let err (B : LieDerivation k L L) := (square B - B).toLinearMap
-  let P (B : LieDerivation k L L) := B ∈ T.C ∧ B x = 0 ∧ B y = y
-  have ex : ∃ m, ∃ B, P B ∧ finrank k (LinearMap.range (err B)) = m := ⟨_,D,⟨h,hx,hy⟩,rfl⟩
-  obtain ⟨A,⟨ha,ax,ay⟩,dim⟩ := Nat.find_spec ex
-  refine ⟨A,ha,ax,ay,?_⟩
+  have ex : ∃ m, ∃ B, P B ∧ finrank k (LinearMap.range (err B)) = m := ⟨_,D,start,rfl⟩
+  obtain ⟨A,ha,dim⟩ := Nat.find_spec ex
+  refine ⟨A,ha,?_⟩
   intro z
   by_contra hn
   let U := LinearMap.range (err A)
@@ -67,19 +66,7 @@ theorem separate (h : D ∈ T.C) {x y : L} (hx : D x = 0) (hy : D y = y) :
   let B := A + s • (square A - A)
   have q (u : L) : B u = A u + s • err A u := rfl
   have onKer (u : L) (g : err A u = 0) : B u = A u := by rw [q,g,smul_zero,add_zero]
-  have pb : P B := by
-    refine ⟨⟨(envelope k L).add_mem ha.1 ((envelope k L).smul_mem _
-      ((envelope k L).sub_mem (square_mem ha.1) ha.1)),?_⟩,?_,?_⟩
-    · intro i
-      have g (v : L) : T.op i (A v) = A (T.op i v) := by
-        have u := DFunLike.congr_fun (ha.2 i) v
-        rw [LieDerivation.lie_apply,LieDerivation.zero_apply] at u
-        exact sub_eq_zero.mp u
-      ext v
-      rw [LieDerivation.lie_apply, q, q, eval, eval, map_add, map_smul, map_sub, g, g, g,
-        sub_self, LieDerivation.zero_apply]
-    · rw [q,eval,ax,map_zero]; simp
-    · rw [q,eval,ay,ay]; simp
+  have pb : P B := step A ha s
   have lt : LinearMap.ker (err A) < LinearMap.ker (err B) := by
     apply lt_of_le_not_ge
     · intro u hu
@@ -105,6 +92,31 @@ theorem separate (h : D ∈ T.C) {x y : L} (hx : D x = 0) (hy : D y = y) :
   have r := (err B).finrank_range_add_finrank_ker
   have u : Nat.find ex ≤ finrank k (LinearMap.range (err B)) := Nat.find_min' ex ⟨B,pb,rfl⟩
   omega
+
+/-- Separate two eigenvectors by a toral element, without Jordan decomposition.
+Maximize the kernel of D² − D under operations fixing the two prescribed values. -/
+theorem separate (h : D ∈ T.C) {x y : L} (hx : D x = 0) (hy : D y = y) :
+    ∃ B ∈ T.C, B x = 0 ∧ B y = y ∧ ∀ z, B (B z) = B z := by
+  let P (B : LieDerivation k L L) := B ∈ T.C ∧ B x = 0 ∧ B y = y
+  obtain ⟨B,⟨hb,bx,by'⟩,id⟩ := toralize P (D := D) ⟨h,hx,hy⟩ (by
+    rintro A ⟨ha,ax,ay⟩ s
+    let err (B : LieDerivation k L L) := (square B - B).toLinearMap
+    have eval (v : L) : err A v = A (A v) - A v := rfl
+    let B := A + s • (square A - A)
+    have q (u : L) : B u = A u + s • err A u := rfl
+    refine ⟨⟨(envelope k L).add_mem ha.1 ((envelope k L).smul_mem _
+      ((envelope k L).sub_mem (square_mem ha.1) ha.1)),?_⟩,?_,?_⟩
+    · intro i
+      have g (v : L) : T.op i (A v) = A (T.op i v) := by
+        have u := DFunLike.congr_fun (ha.2 i) v
+        rw [LieDerivation.lie_apply,LieDerivation.zero_apply] at u
+        exact sub_eq_zero.mp u
+      ext v
+      rw [LieDerivation.lie_apply, q, q, eval, eval, map_add, map_smul, map_sub, g, g, g,
+        sub_self, LieDerivation.zero_apply]
+    · rw [q,eval,ax,map_zero]; simp
+    · rw [q,eval,ay,ay]; simp)
+  exact ⟨B,hb,bx,by',id⟩
 
 /-- On a nonzero joint weight, every centralizing derivation in the envelope
 has at most one eigenvalue for a maximal frame. This works in all ranks. -/
