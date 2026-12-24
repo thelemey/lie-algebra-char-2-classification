@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Notes 61-68. Construct d=4 tables and check them over F_1024."""
+"""Notes 61-69. Construct d=4 tables and check them over F_1024."""
 from functools import reduce
 from itertools import combinations, combinations_with_replacement
 from math import comb
@@ -211,6 +211,24 @@ def jacobi(W, T):
         assert not v.any(), (a, b, c)
 
 
+def square_growth(W, T):
+    # Successive squared blocks span each step modulo inner derivations.
+    # All initial blocks preserve weights, leaving only zero-weight matrices.
+    blocks = []
+    for i in W:
+        D = mat(T[i], T[i, np.arange(len(W)+1) ^ i])
+        blocks.extend(D.transpose(1, 0, 2, 3))
+    B = np.array(blocks)
+    stack, dims = [], []
+    while True:
+        stack.append(B.reshape(len(B), -1))
+        d = rank(np.vstack(stack))
+        if dims and dims[-1] == d:
+            return tuple(dims)
+        dims.append(d)
+        B = mat(B, B)
+
+
 def check_squares(W, T, L):
     I = np.eye(4, dtype=T.dtype)
     nil = []
@@ -293,12 +311,22 @@ def check(n, h, twist, qrank=None):
     nil = check_squares(W, T, L)
     assert nil == (3 + int(h == 2 and qrank == 1)) * int(twist), nil
     socles(W, T, L, h)
+    growth = square_growth(W, T)
+    if h == 2:
+        expected_growth = tuple(range(3 + qrank + nil, n + nil + 1))
+    elif h == 4:
+        expected_growth = (5,)
+    elif not twist:
+        expected_growth = tuple(range(4, n + 1))
+    else:
+        expected_growth = (6, n + 3)
+    assert growth == expected_growth, growth
     d0 = derivations(W, T, L, n)
     expected = {2: (9, 4, 0), 3: (7,), 4: (5,)}
     assert d0 == n + (4 if twist else expected[h][qrank or 0])
     d = 4 * len(W)
     print(f"n={n} h={h} Qrank={qrank} twist={int(twist)} Jacobi={comb(d, 3)} squares={d*d} "
-          f"flags={len(W)*(len(W)-1)//2} dim E={d+n+nil} dim Der={d+d0}", flush=True)
+          f"flags={len(W)*(len(W)-1)//2} dim E={d+n+nil} dim Der={d+d0} growth={growth}", flush=True)
     return d0
 
 
