@@ -220,3 +220,15 @@ import LieCharTwo
 #print axioms LieCharTwo.Targets.rankTwoCharacters
 #print axioms LieCharTwo.Targets.rankTwoFlag
 #print axioms LieCharTwo.Targets.rankTwoBound
+#print axioms LieCharTwo.Frame.extreme
+#print axioms LieCharTwo.Frame.coordinates
+#print axioms LieCharTwo.Frame.pencil
+#print axioms LieCharTwo.Frame.fourth_ne
+#print axioms LieCharTwo.Frame.three_powers
+#print axioms LieCharTwo.Frame.powers_line
+#print axioms LieCharTwo.Frame.SelfCentralizing.regular
+#print axioms LieCharTwo.Frame.SelfCentralizing.hasRank
+#print axioms LieCharTwo.Frame.dim_brackets
+#print axioms LieCharTwo.Frame.dim_zero_bound
+#print axioms LieCharTwo.Frame.full_eight
+#print axioms LieCharTwo.Model.row26

@@ -73,3 +73,19 @@ theorem rankTwoBound (A : Model k) (h : A.rank 2) (T : Frame k A.V 2) :
   (Frame.numeric (rankTwoCharacters k A h T)).2.2
 
 end LieCharTwo.Targets
+
+namespace LieCharTwo.Frame
+open Module LinearMap
+variable {k L : Type*} [Field k] [CharP k 2] [LieRing L] [LieAlgebra k L]
+  [FiniteDimensional k L] [IsAlgClosed k] [LieAlgebra.IsSimple k L]
+
+/-- The irreducibility conclusion of §4 with no root forms assumed. -/
+theorem extreme (T : Frame k L 2) (rank : HasRank k L 2) {a b c : Index 2}
+    (h : T.Full 8) (ha : a ≠ 0) (hb : b ≠ 0) (hc : c ≠ 0)
+    (e : a+b=c) (f : a+c=b) (U : Submodule k (T.X b × T.X c))
+    (hu : ∀ x : T.X a, ∀ z ∈ U, T.offDiag x e f z ∈ U) : U = ⊥ ∨ U = ⊤ := by
+  have act := (T.active_iff_restricted rank).mpr ((T.restricted_iff_big rank h).mpr (by decide))
+  obtain ⟨C⟩ := characters_of_sections rank (T.singular_sections rank) act
+  exact C.forms.extreme h ha hb hc e f U hu
+
+end LieCharTwo.Frame
