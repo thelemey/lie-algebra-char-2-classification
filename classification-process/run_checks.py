@@ -22,6 +22,7 @@ def main():
         ('check_twenty_eight.py',), ('check_sz.py',), ('check64.py',), ('check_sections.py',),
         ('check_exterior.py',), ('check_filtered120.py',),
         ('check_twists120.py',), ('check_extra248.py',),
+        ('check_five248.py',), ('check_kernels2032.py',),
     ]
     for command in commands:
         print(f'\n*** {command[0]} ***', flush=True)
