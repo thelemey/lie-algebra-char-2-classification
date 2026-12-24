@@ -35,6 +35,7 @@ def main():
         ('export_tables30_31.py',), ('verify_tables30_31.py',),
         ('check_global_four.py',),
         ('check_global_switch.py',),
+        ('check_global_growth.py',),
     ]
     for command in commands:
         print(f'\n*** {command[0]} ***', flush=True)
