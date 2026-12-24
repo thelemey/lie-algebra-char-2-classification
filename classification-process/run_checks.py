@@ -27,6 +27,7 @@ def main():
         ('check_outer_square.py',),
         ('check_odd_exterior.py',),
         ('check_filtered31.py',),
+        ('check_nil29.py',),
     ]
     for command in commands:
         print(f'\n*** {command[0]} ***', flush=True)
