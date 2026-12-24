@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+"""Run the nine independent checks, using either the repository zip or a supplied path."""
+from argparse import ArgumentParser
+from pathlib import Path
+import subprocess
+import sys
+
+def main():
+    directory = Path(__file__).resolve().parent
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument('archive', nargs='?', type=Path,
+                        default=directory.parent / 'Сводка текущих результатов' / 'Lie_char2_checks.zip')
+    archive = parser.parse_args().archive.resolve()
+    if not archive.is_file():
+        parser.error(f'Cannot find {archive}. Supply Lie_char2_checks.zip as the argument.')
+    commands = [
+        ('check_form.py',), ('check_ade.py',), ('check_thin.py',),
+        ('check_fourteen_symbolic.py',), ('check_fourteen.py',),
+        ('verify_catalogue14.py', str(archive)), ('verify_catalogue30.py', str(archive)),
+        ('check64.py',), ('check_sections.py',),
+    ]
+    for command in commands:
+        print(f'\n*** {command[0]} ***', flush=True)
+        subprocess.run([sys.executable, '-E', '-B', *command], cwd=directory, check=True)
+    print(f'\n{len(commands)} checks passed.')
+
+if __name__ == '__main__':
+    main()

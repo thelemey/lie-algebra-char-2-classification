@@ -54,6 +54,24 @@ def compute(twist):
     for i in range(n):
         for j in range(n):
             assert outer(i,table[i][j])==(table[i][j] if i<4 else 0)
+    if twist:
+        # Labels 1,...,6 in the note correspond to 0,...,5 here.
+        def bracket_vectors(x,y):
+            answer=0
+            for i in bits(x): answer ^= outer(i,y)
+            return answer
+        x=elem({0:1,1:1})
+        def switch(v):
+            return v ^ bracket_vectors(x,v)
+        z=switch(elem({4:1,5:1}))
+        y1=switch(elem({1:1,3:1}))
+        y2=switch(elem({1:0,3:1}))
+        p=bracket_vectors(y1,z)
+        q=bracket_vectors(y2,z)
+        assert p==(elem({0:0,2:0})^elem({1:1,2:0}))
+        assert q==elem({0:1,2:0})
+        assert p and q and p!=q
+        print("Switch at u=1: independent bracket values verified")
     # Full matrix D, D(e_j) = sum_i x[j,i] e_i. Each equation is a bitset.
     piv={}
     for i,j in it.combinations(range(n),2):
