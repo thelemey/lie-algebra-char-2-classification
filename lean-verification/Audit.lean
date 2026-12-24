@@ -123,3 +123,12 @@ import LieCharTwo
 #print axioms LieCharTwo.Frame.inactive_partner
 #print axioms LieCharTwo.Frame.uniform_inactive
 #print axioms LieCharTwo.Frame.uniform_of_sections
+#print axioms LieCharTwo.Frame.SelfCentralizing.abelian
+#print axioms LieCharTwo.Frame.square_central
+#print axioms LieCharTwo.Frame.restricted_of_central
+#print axioms LieCharTwo.Frame.SelfCentralizing.active
+#print axioms LieCharTwo.Frame.singular_of_commuting_squares
+#print axioms LieCharTwo.Frame.singular_of_abelian
+#print axioms LieCharTwo.Frame.uniform_of_abelian
+#print axioms LieCharTwo.Frame.SelfCentralizing.nonzero
+#print axioms LieCharTwo.Frame.SelfCentralizing.note22
