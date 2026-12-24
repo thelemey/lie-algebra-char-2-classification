@@ -318,3 +318,12 @@ import LieCharTwo
 #print axioms LieCharTwo.Series.quadratic
 #print axioms LieCharTwo.Series.growth
 #print axioms LieCharTwo.Series.punctured
+#print axioms LieCharTwo.Frame.Characters.mem_N
+#print axioms LieCharTwo.Frame.Characters.toral_lift
+#print axioms LieCharTwo.Frame.Characters.split
+#print axioms LieCharTwo.Frame.Characters.rho_onto
+#print axioms LieCharTwo.Frame.Characters.dim_at_eight
+#print axioms LieCharTwo.Frame.Characters.faithful
+#print axioms LieCharTwo.Frame.Characters.nil_iff
+#print axioms LieCharTwo.Frame.Characters.note23_one
+#print axioms LieCharTwo.Frame.Wall.nil_of_root_spectrum

@@ -162,10 +162,12 @@ theorem single_W (nilH : ∀ S : Frame k L 2, ¬S.Active) {t : L} (ht : t ∈ P.
     · change P.K x = scalar k 1 • x; rw [P.fix hx,map_one,one_smul]
     · change B x = scalar k 0 • x; rw [bx,map_zero,zero_smul]
 
-/-- For an inactive frame every zero-weight element acts nilpotently on all of L.
+/-- For a fixed zero-weight element it suffices to check the nonzero weights.
 At weight zero use maximality, since any centralizing idempotent kills H. -/
-theorem nil_zero (rank : HasRank k L 2) {S : Frame k L 2} (no : ¬S.Active)
-    {t : L} (ht : t ∈ S.H) : IsNilpotent (ad k L t).toLinearMap := by
+theorem nil_of_root_spectrum (rank : HasRank k L 2) {S : Frame k L 2}
+    {t : L} (ht : t ∈ S.H)
+    (h : ∀ b, b ≠ 0 → ∀ v ∈ S.X b, v ≠ 0 → ∀ c : k, ⁅t,v⁆ = c • v → c = 0) :
+    IsNilpotent (ad k L t).toLinearMap := by
   let D := ad k L t
   have cen : D ∈ S.C := ad_central ht
   apply nil_of_spectrum
@@ -189,7 +191,7 @@ theorem nil_zero (rank : HasRank k L 2) {S : Frame k L 2} (no : ¬S.Active)
         | add u w _ _ hu hw => rw [LieDerivation.add_apply,hu,hw,add_zero]
         | smul s u _ hu => rw [LieDerivation.smul_apply,hu,smul_zero]
       exact nv (fix.symm.trans (vanish B (maximal_span rank hB id)))
-    exact no ⟨b,hb,t,ht,v,hv,nv,c,nc,by rw [← ad_apply (k := k)]; exact e⟩
+    exact nc (h b hb v hv nv c (by rw [← ad_apply (k := k)]; exact e))
   have onto : range F = ⊤ := by
     rw [← S.span_weights]; apply le_antisymm (by rw [S.span_weights]; exact le_top)
     apply iSup_le
@@ -203,6 +205,15 @@ theorem nil_zero (rank : HasRank k L 2) {S : Frame k L 2} (no : ¬S.Active)
     exact ⟨u,congrArg Subtype.val hu⟩
   have inj := LinearMap.injective_iff_surjective.mpr (range_eq_top.mp onto)
   exact nx (inj (by rw [map_zero]; exact sub_eq_zero.mpr ex))
+
+/-- For an inactive frame every zero-weight element acts nilpotently on all of L.
+At weight zero use maximality, since any centralizing idempotent kills H. -/
+theorem nil_zero (rank : HasRank k L 2) {S : Frame k L 2} (no : ¬S.Active)
+    {t : L} (ht : t ∈ S.H) : IsNilpotent (ad k L t).toLinearMap := by
+  apply nil_of_root_spectrum rank ht
+  intro b hb v hv nv c e
+  by_contra nc
+  exact no ⟨b,hb,t,ht,v,hv,nv,c,nc,e⟩
 
 /-- A simple quotient of W for the action of N. -/
 structure TopFactor (V : Submodule k L) : Prop where

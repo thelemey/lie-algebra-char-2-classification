@@ -27,3 +27,4 @@ import LieCharTwo.Symplectic
 import LieCharTwo.Projective
 import LieCharTwo.Sharp
 import LieCharTwo.Series
+import LieCharTwo.Note23
