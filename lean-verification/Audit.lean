@@ -51,3 +51,7 @@ import LieCharTwo
 #print axioms LieCharTwo.jacobi14_coordinate
 #print axioms LieCharTwo.Model.linear_dimension
 #print axioms LieCharTwo.choose_budget
+#print axioms LieCharTwo.FlagPairs.restrict
+#print axioms LieCharTwo.dim_split_square
+#print axioms LieCharTwo.FlagPairs.dvd
+#print axioms LieCharTwo.FlagPairs.irreducible
