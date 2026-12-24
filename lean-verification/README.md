@@ -4,11 +4,11 @@
 
 ## Текущий статус
 
-**Классификация в Lean ещё не доказана.** [Targets.lean](Targets.lean) содержит открытые теоремы с явным `sorry`. Библиотека [LieCharTwo](LieCharTwo.lean) их не импортирует. [Audit.lean](Audit.lean) печатает аксиомы каждой теоремы библиотеки и конструкции `Characters.forms`.
+**Классификация в Lean ещё не доказана.** [Targets.lean](Targets.lean) содержит открытые теоремы с явным `sorry`. Библиотека [LieCharTwo](LieCharTwo.lean) их не импортирует. [Audit.lean](Audit.lean) печатает аксиомы каждой теоремы библиотеки и конструкций `Characters.forms`, `Series.punctured`.
 
 **[Теорема 22 и следствие при максимуме](../classification-process/22-flag.md) доказаны.** У любого максимального по размерности тора в абсолютном ранге 2 все ненулевые веса имеют общую кратность $d\in\{1,2,4,8\}$. При $d>1$ доказаны чётность, делимость $2^{d/2}\mid 2d$ и ограниченность. Точная граница $P_2=9$ получена на построенной модели $\mathfrak{sp}_8^{(2)}/Z$ размерности 26. См. [Targets.note22_least](LieCharTwo/Sharp.lean).
 
-Lean 4.37.1 с Mathlib проверил 301 декларацию (300 теорем и конструкцию `Characters.forms`). В файле целей остаются 11 прямых заглушек. В Lean Web проверен общий текст модулей без заглушек. Аудит всех доказанных теорем через `#print axioms` показал только `propext`, `Classical.choice`, `Quot.sound`. Сборка отдельных файлов через Lake в этой среде пока не запускалась.
+Lean 4.37.1 с Mathlib проверил 318 деклараций (316 теорем и две конструкции). В файле целей остаются 11 прямых заглушек. В Lean Web проверен общий текст модулей без заглушек. Аудит всех доказанных теорем через `#print axioms` показал только `propext`, `Classical.choice`, `Quot.sound`. Сборка отдельных файлов через Lake в этой среде пока не запускалась.
 
 | Файл | Доказано или определено |
 |---|---|
@@ -41,6 +41,7 @@ Lean 4.37.1 с Mathlib проверил 301 декларацию (300 теоре
 | [Symplectic](LieCharTwo/Symplectic.lean) | В §4 доказано матричное описание $\mathfrak{sp}_8^{(2)}$ из `Model.Symplectic26`. Вычислены полуслед, явный базис и размерность 27 до факторизации |
 | [Projective](LieCharTwo/Projective.lean) | Все собственные идеалы состоят из скалярных матриц. Центр равен $kI$. Построен простой фактор размерности 26 и доказано `Sp8.presentation` для `Model.Symplectic26` |
 | [Sharp](LieCharTwo/Sharp.lean) | В факторе построен самоцентрализующийся двумерный тор. Доказаны `Sp8.row`, `Targets.rankTwoSharp`, `Targets.note22_max`, `Targets.note22_least` |
+| [Series](LieCharTwo/Series.lean) | В [144](../classification-process/144-two-parameters.md) проверены замена параметров, подсчёт отмеченных разбиений, производящая функция, таблица и оценка остатка |
 | [Arithmetic](LieCharTwo/Arithmetic.lean) | Арифметическое следствие 22 и точная эквивалентность восьми строк [31](../classification-process/31-rank-three-sections.md) числовым условиям [check_sections.py](../classification-process/check_sections.py). Реализуемость строк и исключение одной из них в 78 требуют отдельных аргументов |
 | [Charts](LieCharTwo/Charts.lean) | Заданы одновременные переходы, рациональные карты и условия охвата. Доказаны нижняя граница размерности при $H\ne0$ и выбор меньшего из двух уже обоснованных ограничений |
 | [Jacobi14](LieCharTwo/Jacobi14.lean) | Тождество одной координаты из [14, §2](../classification-process/14-rank-three.md) после устранения знаменателей. Связь со скобкой (1), зависимые тройки и простота остаются открытыми |
@@ -150,6 +151,19 @@ $$
 
 **После записки 22** следует перейти к геометрии общих нулей в [23](../classification-process/23-extreme.md)–[25](../classification-process/25-endpoint.md) и идентификации таблиц в [26](../classification-process/26-rank-two.md). Для фиксированного $d$ при полном носителе [Weights](LieCharTwo/Weights.lean) уже даёт $\dim L=\dim H+(2^n-1)d$. При равнократности только на носителе $\Delta$ использовать $\dim L=\dim H+\#\Delta\,d$.
 
+### Записка 144
+
+[Series](LieCharTwo/Series.lean) не зависит от классификации. Для $u=4$ проверены полиномиальная замена координат $(\tau,\sigma)\leftrightarrow (a,b)$ и её ограничения на $b\ne0$ и $b=0$. В `Mark n` разбиение $n-2$ дополнено нулями до пяти частей, обязательна единица и отмечена длина $j\ge2$. Повторения одной длины не дают дополнительных меток. Теорема `mark_bijective` устанавливает биекцию с решениями $5+a+b+2c+3d=n$ в натуральных числах с нулём.
+
+Для $d_n=\#\mathrm{Mark}(n)$ доказаны
+
+$
+\left(\sum_{n\ge0} d_n X^n\right)(1-X)^2(1-X^2)(1-X^3)=X^5,
+\qquad 0\le n^3-36d_n\le6n^2.
+$
+
+Это теоремы `generating` и `growth`. В `small` ядро Lean проверяет все 12 значений таблицы для $4\le n\le15$. Чтобы отождествить $d_n$ с числом двухпараметрических серий, ещё нужно доказать переход от допустимых флагов типа III к отмеченным разбиениям.
+
 ## Как запустить
 
 Из корня репозитория при установленном [elan](https://github.com/leanprover/elan) выполнить
@@ -225,9 +239,9 @@ lake env lean Targets.lean
 | T. Инварианты произвольного ранга | [126](../classification-process/126-partial-frobenius.md)–[135](../classification-process/135-admissibility.md) | R, S | Ввести частичный Фробениус, графы вложений, радикал полярной формы и выбор компоненты. Проверить плотность переключений 131, обе стороны сравнения 133 и обратное построение 132. Отдельно вывести необходимость выбора в 134 и условие допустимости $\operatorname{rank}\mathfrak b\ge 2s$ из 135 |
 | U. Три типа | [136](../classification-process/136-three-types.md)–[140](../classification-process/140-four-rows.md) | T | Проверить редукцию по соотношению $q,z$, списки без повторов для типа II в 137 и типа I в 139. Для типа III проверить сравнение 138, допустимость флагов четырёх строк и перенос компоненты 140. В (7) учитывать квадрат коэффициента $\delta$ при $x$ |
 | V. Флаги типа III | [141](../classification-process/141-type-III.md)–[142](../classification-process/142-components-III.md) | T, U | Формализовать три случая приведения флага, ранги полярных форм и действия стабилизаторов на компонентах. Проверить параметры без повторов и появление двух независимых параметров в размерности 127 |
-| W. Подсчёт и сборка | [143](../classification-process/143-small-ranks.md)–[145](../classification-process/145-all-ranks.md) | Q–V | Проверить перегруппировку для 63, 127, 255, подсчёт разбиений с отмеченной длиной и производящую функцию 144. Для 145 доказать согласование вложений при малом $u$ с явной зависимостью от 127 §1, затем реализацию и единственность меток при $n>3$, полном носителе, невырожденных формах, $d=4$, $\dim [X_i,X_i]=2$ |
+| W. Подсчёт и сборка | [143](../classification-process/143-small-ranks.md)–[145](../classification-process/145-all-ranks.md) | Q–V | Проверить перегруппировку для 63, 127, 255 и соответствие серий типа III отмеченным разбиениям 144. Подсчёт самих разбиений доказан. Для 145 доказать согласование вложений при малом $u$ с явной зависимостью от 127 §1, затем реализацию и единственность меток при $n>3$, полном носителе, невырожденных формах, $d=4$, $\dim [X_i,X_i]=2$ |
 
-**Сверка плана от 25 декабря 2026 года.** Записки 92–145 включены в план по [состоянию 1219899](https://github.com/thelemey/lie-algebra-char-2-classification/tree/12198999e4529ebbcf0ba846673c2a910a5736eb/classification-process). Блоки Q–W пока не проверены в Lean. Проверочные программы [global_four.py](../classification-process/global_four.py), [classify63.py](../classification-process/classify63.py), [check_quadratic_graph.py](../classification-process/check_quadratic_graph.py), [check_orientation255.py](../classification-process/check_orientation255.py) и [check_lists.py](../classification-process/check_lists.py) дают тестовые данные для вычислительных лемм. Для каждой классификации отдельно потребуются доказательства существования, полноты и критерия обычного изоморфизма.
+**Сверка плана от 25 декабря 2026 года.** Записки 92–145 включены в план по [состоянию 1219899](https://github.com/thelemey/lie-algebra-char-2-classification/tree/12198999e4529ebbcf0ba846673c2a910a5736eb/classification-process). Для блоков Q–W открыта классификация. В W проверена комбинаторика 144. Проверочные программы [global_four.py](../classification-process/global_four.py), [classify63.py](../classification-process/classify63.py), [check_quadratic_graph.py](../classification-process/check_quadratic_graph.py), [check_orientation255.py](../classification-process/check_orientation255.py) и [check_lists.py](../classification-process/check_lists.py) дают тестовые данные для вычислительных лемм. Для каждой классификации отдельно потребуются доказательства существования, полноты и критерия обычного изоморфизма.
 
 ### Что требуется от вычислений
 
