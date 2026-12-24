@@ -33,6 +33,7 @@ def main():
         ('check_image31.py',), ('check_lift31.py',),
         ('check_special31.py',),
         ('export_tables30_31.py',), ('verify_tables30_31.py',),
+        ('check_global_four.py',),
     ]
     for command in commands:
         print(f'\n*** {command[0]} ***', flush=True)
