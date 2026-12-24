@@ -102,6 +102,13 @@ def compare(L, P, a, rho):
             h.update(x)
             h.update({(0, j): c for j, c in enumerate(pi) if c})
         images[0, t] = h
+    def transport(j, row, m):
+        y = {(j, u): c for u, c in enumerate(row) if c}
+        for k, c in bracket(L, x, y).items():
+            put(y, k, T[c][inv(m)])
+        return y
+
+    Q = {j: add(square(D.z[j]), L.R[j]) for j in D.V}
     for j in D.V:
         v = at(pi, j)
         m = 1 ^ v
@@ -111,11 +118,19 @@ def compare(L, P, a, rho):
             b = D.beta(1, j)
             block = [(m, 0, T[a][b], 0), (0, m, T[v][b], T[a][b]),
                      (0, 0, 1, 0), (0, 0, 0, 1)]
+            # Intermediate brackets before the new normalization, note 114.
+            e0 = transport(j, (1, 0, 0, 0), m)
+            s0 = transport(j, (0, 1, 0, 0), m)
+            u0 = transport(j, (0, 0, 0, 1), m)
+            coeff = sq[T[T[a][b]][inv(m)]]
+            for X, Y, c in [(e0, s0, coeff), (s0, u0, T[T[v][b]][inv(m)])]:
+                g = scale(D.z[j], c)
+                assert bracket(L, X, Y) == {(0, k): t for k, t in enumerate(g) if t}
+            # The identity used for the square of the s-vector.
+            rhs = add(add(Q[1], square(D.z[j])), D.h[1], T[at(Q[1], j)][inv(b)])
+            assert add(Q[j], Q[j ^ 1]) == rhs
         for t, row in enumerate(block):
-            y = {(j, u): c for u, c in enumerate(row) if c}
-            for k, c in bracket(L, x, y).items():
-                put(y, k, T[c][inv(m)])
-            images[j, t] = y
+            images[j, t] = transport(j, row, m)
     count = 0
     for b, c in combinations(images, 2):
         got = bracket(L, images[b], images[c])
