@@ -19,7 +19,7 @@ def main():
         ('verify_catalogue14.py', str(archive)), ('verify_catalogue30.py', str(archive)),
         ('check_sixteen.py',), ('check_sixteen_center.py',),
         ('verify_catalogue16.py', str(archive)), ('check_switch_and_projection.py',),
-        ('check64.py',), ('check_sections.py',),
+        ('check_twenty_eight.py',), ('check64.py',), ('check_sections.py',),
     ]
     for command in commands:
         print(f'\n*** {command[0]} ***', flush=True)
