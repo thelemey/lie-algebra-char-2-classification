@@ -40,6 +40,8 @@ def main():
         ('check_scalar63.py',),
         ('check_class63.py',),
         ('check_classify63.py',),
+        ('check_orientation255.py',),
+        ('check_quadratic_graph.py',),
     ]
     for command in commands:
         print(f'\n*** {command[0]} ***', flush=True)
