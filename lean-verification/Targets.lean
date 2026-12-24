@@ -18,19 +18,14 @@ theorem through14 : ∃ R : Fin 9 → Model k,
     (∀ i, (R i).dim = ![3,7,7,8,10,14,14,14,14] i) ∧
     ∀ i, (R i).rank (![2,3,3,2,4,2,3,3,3] i) := by sorry
 
-/-- 03 §1. Only needed for frames with non-nilpotent zero component action. -/
-theorem rankTwoSections (A : Model k) (h : A.rank 2) (T : Frame k A.V 2) :
-    T.Active → T.SingularSections := by sorry
-
 /-- 15 and the change of torus in 22 §3. Only needed for the numerical bound. -/
 theorem rankTwoActive (A : Model k) (h : A.rank 2) (T : Frame k A.V 2)
     (hz : T.H ≠ ⊥) : T.Active := by sorry
 
-/-- The two remaining structural inputs for a nonzero centralizer. -/
+/-- Only activity remains open in this conjunction. -/
 theorem rankTwoLocal (A : Model k) (h : A.rank 2) (T : Frame k A.V 2)
-    (hz : T.H ≠ ⊥) : T.SingularSections ∧ T.Active := by
-  have act := rankTwoActive k A h T hz
-  exact ⟨rankTwoSections k A h T act,act⟩
+    (hz : T.H ≠ ⊥) : T.SingularSections ∧ T.Active :=
+  ⟨rankTwoSections k A h T,rankTwoActive k A h T hz⟩
 
 /-- Scalar characters are constructed from the two local inputs. -/
 theorem rankTwoCharacters (A : Model k) (h : A.rank 2) (T : Frame k A.V 2)
@@ -38,11 +33,7 @@ theorem rankTwoCharacters (A : Model k) (h : A.rank 2) (T : Frame k A.V 2)
   obtain ⟨sec,act⟩ := rankTwoLocal k A h T hz
   exact Frame.characters_of_sections h sec act
 
-/-- Equal multiplicities do not require switching tori or the general result 07. -/
-theorem rankTwoUniform (A : Model k) (h : A.rank 2) (T : Frame k A.V 2) : T.Uniform :=
-  Frame.uniform_of_sections h (rankTwoSections k A h T)
-
-/-- 22. The flag argument is proved, the local inputs remain open. -/
+/-- 22. The flag argument is proved, activity remains open. -/
 theorem rankTwoFlag (A : Model k) (h : A.rank 2) (T : Frame k A.V 2) :
     ∀ d, T.Full d → d = 1 ∨ (Even d ∧ 2^(d/2) ∣ 2*d) :=
   (Frame.numeric (rankTwoCharacters k A h T)).2.1
