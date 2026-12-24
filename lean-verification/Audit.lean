@@ -289,3 +289,15 @@ import LieCharTwo
 #print axioms LieCharTwo.Sp8.dim_Q
 #print axioms LieCharTwo.Sp8.simple
 #print axioms LieCharTwo.Sp8.presentation
+#print axioms LieCharTwo.Sp8.root_sq
+#print axioms LieCharTwo.Sp8.tor_sq
+#print axioms LieCharTwo.Sp8.restricted
+#print axioms LieCharTwo.Sp8.coeff
+#print axioms LieCharTwo.Sp8.independent
+#print axioms LieCharTwo.Sp8.diagonal
+#print axioms LieCharTwo.Sp8.diagonal_span
+#print axioms LieCharTwo.Sp8.self
+#print axioms LieCharTwo.Sp8.row
+#print axioms LieCharTwo.Targets.rankTwoSharp
+#print axioms LieCharTwo.Targets.note22_max
+#print axioms LieCharTwo.Targets.note22_least

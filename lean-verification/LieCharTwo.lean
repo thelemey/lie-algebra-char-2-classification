@@ -25,3 +25,4 @@ import LieCharTwo.ToralRank
 import LieCharTwo.Extreme
 import LieCharTwo.Symplectic
 import LieCharTwo.Projective
+import LieCharTwo.Sharp
