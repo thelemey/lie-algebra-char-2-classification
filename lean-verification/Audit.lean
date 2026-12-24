@@ -61,3 +61,17 @@ import LieCharTwo
 #print axioms LieCharTwo.stable_power
 #print axioms LieCharTwo.odd_pair_le
 #print axioms LieCharTwo.odd_pair_eq
+#print axioms LieCharTwo.swap_lie
+#print axioms LieCharTwo.twice_lie
+#print axioms LieCharTwo.Frame.RootForms.selfAdj
+#print axioms LieCharTwo.Frame.RootForms.transfer
+#print axioms LieCharTwo.Frame.RootForms.scalar_action
+#print axioms LieCharTwo.Frame.RootForms.block_bracket
+#print axioms LieCharTwo.Frame.RootForms.even
+#print axioms LieCharTwo.Frame.RootForms.operators
+#print axioms LieCharTwo.Frame.RootForms.uniform
+#print axioms LieCharTwo.Frame.RootForms.flag
+#print axioms LieCharTwo.Frame.RootForms.bound
+#print axioms LieCharTwo.Frame.RootForms.inner
+#print axioms LieCharTwo.Frame.RootForms.extreme
+#print axioms LieCharTwo.Frame.RootForms.unit
