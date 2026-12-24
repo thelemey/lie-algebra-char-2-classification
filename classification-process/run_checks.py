@@ -42,6 +42,7 @@ def main():
         ('check_classify63.py',),
         ('check_orientation255.py',),
         ('check_quadratic_graph.py',),
+        ('check_lists.py',),
     ]
     for command in commands:
         print(f'\n*** {command[0]} ***', flush=True)
