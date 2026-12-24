@@ -80,3 +80,8 @@ import LieCharTwo
 #print axioms LieCharTwo.Frame.zero_mult
 #print axioms LieCharTwo.Frame.zero_full
 #print axioms LieCharTwo.Frame.zero_dim
+#print axioms LieCharTwo.Frame.two_generate
+#print axioms LieCharTwo.Frame.mixed_span
+#print axioms LieCharTwo.Frame.Compatible.cross
+#print axioms LieCharTwo.Frame.Compatible.kills
+#print axioms LieCharTwo.Frame.Compatible.nondegenerate

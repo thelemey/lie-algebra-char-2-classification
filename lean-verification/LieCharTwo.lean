@@ -7,3 +7,4 @@ import LieCharTwo.IsotropicFlag
 import LieCharTwo.OddPair
 import LieCharTwo.RootForms
 import LieCharTwo.ZeroTwo
+import LieCharTwo.Radical

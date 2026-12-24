@@ -37,32 +37,37 @@ variable {k L : Type*} [Field k] [CharP k 2] [LieRing L] [LieAlgebra k L]
 namespace Frame
 variable (T : Frame k L 2) {a b : Index 2}
 
+theorem two_generate (ha : a ≠ 0) (hb : b ≠ 0) (hab : a ≠ b) :
+    let W := T.X a ⊔ T.X b
+    W ⊔ brackets W = ⊤ := by
+  intro W
+  apply odd_span_top
+  · intro hw; exact T.rank_two_support a ha (bot_unique (hw ▸ (show T.X a ≤ W from le_sup_left)))
+  intro x w hw
+  have hx : x ∈ ⨆ j, T.X j := by rw [T.span_weights]; trivial
+  refine Submodule.iSup_induction T.X (motive := fun z => ⁅z,w⁆ ∈ W ⊔ brackets W) hx ?_ (by simp) ?_
+  · intro j z hz
+    have cases : ∀ i l j : Index 2, i ≠ 0 → l ≠ 0 → i ≠ l →
+        j = i ∨ j = l ∨ (j+i=i ∨ j+i=l) ∧ (j+l=i ∨ j+l=l) := by decide
+    rcases cases a b j ha hb hab with rfl | rfl | ⟨h,g⟩
+    · exact Submodule.mem_sup_right (pair_mem (Submodule.mem_sup_left hz) hw)
+    · exact Submodule.mem_sup_right (pair_mem (Submodule.mem_sup_right hz) hw)
+    have lift {r} (u : L) (hu : u ∈ T.X r) (hr : j+r=a ∨ j+r=b) : ⁅z,u⁆ ∈ W := by
+      have q := T.bracket_mem hz hu
+      rcases hr with e | e <;> rw [e] at q
+      · exact Submodule.mem_sup_left q
+      · exact Submodule.mem_sup_right q
+    obtain ⟨u,hu,v,hv,rfl⟩ := Submodule.mem_sup.mp hw
+    rw [lie_add]
+    exact Submodule.mem_sup_left (W.add_mem (lift u hu h) (lift v hv g))
+  · intro u v hu hv; rw [add_lie]; exact Submodule.add_mem _ hu hv
+
 /-- Stability under two distinct nonzero roots suffices for an ideal. -/
 theorem stable_two (ha : a ≠ 0) (hb : b ≠ 0) (hab : a ≠ b) (I : Submodule k L)
     (ne : I ≠ ⊥) (sa : ∀ x ∈ T.X a, ∀ y ∈ I, ⁅x,y⁆ ∈ I)
     (sb : ∀ x ∈ T.X b, ∀ y ∈ I, ⁅x,y⁆ ∈ I) : I = ⊤ := by
   let W := T.X a ⊔ T.X b
-  have ht : W ⊔ brackets W = ⊤ := by
-    apply odd_span_top
-    · intro hw; exact T.rank_two_support a ha (bot_unique (hw ▸ (show T.X a ≤ W from le_sup_left)))
-    intro x w hw
-    have hx : x ∈ ⨆ j, T.X j := by rw [T.span_weights]; trivial
-    refine Submodule.iSup_induction T.X (motive := fun z => ⁅z,w⁆ ∈ W ⊔ brackets W) hx ?_ (by simp) ?_
-    · intro j z hz
-      have cases : ∀ i l j : Index 2, i ≠ 0 → l ≠ 0 → i ≠ l →
-          j = i ∨ j = l ∨ (j+i=i ∨ j+i=l) ∧ (j+l=i ∨ j+l=l) := by decide
-      rcases cases a b j ha hb hab with rfl | rfl | ⟨h,g⟩
-      · exact Submodule.mem_sup_right (pair_mem (Submodule.mem_sup_left hz) hw)
-      · exact Submodule.mem_sup_right (pair_mem (Submodule.mem_sup_right hz) hw)
-      have lift {r} (u : L) (hu : u ∈ T.X r) (hr : j+r=a ∨ j+r=b) : ⁅z,u⁆ ∈ W := by
-        have q := T.bracket_mem hz hu
-        rcases hr with e | e <;> rw [e] at q
-        · exact Submodule.mem_sup_left q
-        · exact Submodule.mem_sup_right q
-      obtain ⟨u,hu,v,hv,rfl⟩ := Submodule.mem_sup.mp hw
-      rw [lie_add]
-      exact Submodule.mem_sup_left (W.add_mem (lift u hu h) (lift v hv g))
-    · intro u v hu hv; rw [add_lie]; exact Submodule.add_mem _ hu hv
+  have ht : W ⊔ brackets W = ⊤ := T.two_generate ha hb hab
   have sw (w : L) (hw : w ∈ W) (x : L) (hx : x ∈ I) : ⁅w,x⁆ ∈ I := by
     obtain ⟨u,hu,v,hv,rfl⟩ := Submodule.mem_sup.mp hw
     rw [add_lie]; exact I.add_mem (sa u hu x hx) (sb v hv x hx)
