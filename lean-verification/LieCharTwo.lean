@@ -9,3 +9,5 @@ import LieCharTwo.RootForms
 import LieCharTwo.ZeroTwo
 import LieCharTwo.Radical
 import LieCharTwo.Characters
+import LieCharTwo.Spectrum
+import LieCharTwo.Engel

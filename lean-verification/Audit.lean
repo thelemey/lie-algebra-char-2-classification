@@ -96,3 +96,10 @@ import LieCharTwo
 #print axioms LieCharTwo.Frame.Characters.nonzero
 #print axioms LieCharTwo.Frame.Characters.forms
 #print axioms LieCharTwo.Frame.numeric
+#print axioms LieCharTwo.Frame.maximal_span
+#print axioms LieCharTwo.Frame.separate
+#print axioms LieCharTwo.Frame.single
+#print axioms LieCharTwo.nil_of_spectrum
+#print axioms LieCharTwo.engel_strict
+#print axioms LieCharTwo.Frame.ad_central
+#print axioms LieCharTwo.Frame.strict_of_line
