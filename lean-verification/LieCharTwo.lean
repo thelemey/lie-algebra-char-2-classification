@@ -19,3 +19,5 @@ import LieCharTwo.Switch
 import LieCharTwo.Multiplicity
 import LieCharTwo.Restricted
 import LieCharTwo.Wall
+import LieCharTwo.NilTwo
+import LieCharTwo.Note22
