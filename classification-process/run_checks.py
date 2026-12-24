@@ -29,6 +29,8 @@ def main():
         ('check_filtered31.py',),
         ('check_nil29.py',),
         ('check_two_brackets.py',),
+        ('check_psl4_modules.py',), ('check_rank3_30.py',), ('check_sl4_cross.py',),
+        ('check_image31.py',), ('check_lift31.py',),
     ]
     for command in commands:
         print(f'\n*** {command[0]} ***', flush=True)
