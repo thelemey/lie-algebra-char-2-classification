@@ -116,3 +116,10 @@ import LieCharTwo
 #print axioms LieCharTwo.Frame.singular_of_solvable
 #print axioms LieCharTwo.Frame.numeric_active
 #print axioms LieCharTwo.Frame.numeric_inner
+#print axioms LieCharTwo.Frame.orbit_inner
+#print axioms LieCharTwo.Frame.square_detects
+#print axioms LieCharTwo.Frame.central_line
+#print axioms LieCharTwo.Frame.square_match
+#print axioms LieCharTwo.Frame.inactive_partner
+#print axioms LieCharTwo.Frame.uniform_inactive
+#print axioms LieCharTwo.Frame.uniform_of_sections

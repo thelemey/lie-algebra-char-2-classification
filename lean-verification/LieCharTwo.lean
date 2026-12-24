@@ -13,3 +13,4 @@ import LieCharTwo.Spectrum
 import LieCharTwo.Engel
 import LieCharTwo.Sections
 import LieCharTwo.LocalTwo
+import LieCharTwo.Inactive
