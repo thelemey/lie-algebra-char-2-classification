@@ -23,3 +23,4 @@ import LieCharTwo.NilTwo
 import LieCharTwo.Note22
 import LieCharTwo.ToralRank
 import LieCharTwo.Extreme
+import LieCharTwo.Symplectic
