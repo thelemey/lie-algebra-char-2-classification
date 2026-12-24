@@ -18,3 +18,4 @@ import LieCharTwo.Centralizer
 import LieCharTwo.Switch
 import LieCharTwo.Multiplicity
 import LieCharTwo.Restricted
+import LieCharTwo.Wall
