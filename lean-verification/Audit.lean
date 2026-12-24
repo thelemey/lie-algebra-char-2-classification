@@ -103,3 +103,16 @@ import LieCharTwo
 #print axioms LieCharTwo.engel_strict
 #print axioms LieCharTwo.Frame.ad_central
 #print axioms LieCharTwo.Frame.strict_of_line
+#print axioms LieCharTwo.Frame.normal
+#print axioms LieCharTwo.Frame.split_H
+#print axioms LieCharTwo.Frame.derived_le
+#print axioms LieCharTwo.Frame.nil_action
+#print axioms LieCharTwo.Frame.inter_singular
+#print axioms LieCharTwo.Frame.fixed_stable
+#print axioms LieCharTwo.Frame.common_fixed
+#print axioms LieCharTwo.Frame.root_line
+#print axioms LieCharTwo.Frame.characters_of_sections
+#print axioms LieCharTwo.Frame.active_of_inner
+#print axioms LieCharTwo.Frame.singular_of_solvable
+#print axioms LieCharTwo.Frame.numeric_active
+#print axioms LieCharTwo.Frame.numeric_inner

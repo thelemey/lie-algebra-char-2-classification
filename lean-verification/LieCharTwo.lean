@@ -11,3 +11,5 @@ import LieCharTwo.Radical
 import LieCharTwo.Characters
 import LieCharTwo.Spectrum
 import LieCharTwo.Engel
+import LieCharTwo.Sections
+import LieCharTwo.LocalTwo
