@@ -75,3 +75,8 @@ import LieCharTwo
 #print axioms LieCharTwo.Frame.RootForms.inner
 #print axioms LieCharTwo.Frame.RootForms.extreme
 #print axioms LieCharTwo.Frame.RootForms.unit
+#print axioms LieCharTwo.common_vector
+#print axioms LieCharTwo.Frame.stable_two
+#print axioms LieCharTwo.Frame.zero_mult
+#print axioms LieCharTwo.Frame.zero_full
+#print axioms LieCharTwo.Frame.zero_dim
