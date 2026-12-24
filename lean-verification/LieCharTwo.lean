@@ -17,3 +17,4 @@ import LieCharTwo.Inactive
 import LieCharTwo.Centralizer
 import LieCharTwo.Switch
 import LieCharTwo.Multiplicity
+import LieCharTwo.Restricted
