@@ -47,3 +47,5 @@ import LieCharTwo.BinaryForms
 import LieCharTwo.BinaryRadical
 import LieCharTwo.BinaryFlag
 import LieCharTwo.Witt
+import LieCharTwo.ProjectiveSL
+import LieCharTwo.LinearRows
