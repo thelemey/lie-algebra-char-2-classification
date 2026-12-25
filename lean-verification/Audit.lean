@@ -726,3 +726,14 @@ import LieCharTwo
 #print axioms LieCharTwo.Chains.sum_lengths
 #print axioms LieCharTwo.Chains.normal
 #print axioms LieCharTwo.Chains.iterate
+#print axioms LieCharTwo.OuterSquares.bracket
+#print axioms LieCharTwo.OuterSquares.lift
+#print axioms LieCharTwo.OuterSquares.stable
+#print axioms LieCharTwo.OuterSquares.exhaustive
+#print axioms LieCharTwo.OuterSquares.sum_parts
+#print axioms LieCharTwo.OuterSquares.dim_stage
+#print axioms LieCharTwo.OuterSquares.transport
+#print axioms LieCharTwo.OuterSquares.conjugate
+#print axioms LieCharTwo.OuterSquares.factor
+#print axioms LieCharTwo.OuterSquares.invariant
+#print axioms LieCharTwo.OuterSquares.parts_invariant
