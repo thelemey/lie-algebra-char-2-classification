@@ -650,3 +650,13 @@ import LieCharTwo
 #print axioms LieCharTwo.Polar.one
 #print axioms LieCharTwo.Polar.preserve
 #print axioms LieCharTwo.Polar.isotope
+#print axioms LieCharTwo.Frame.Characters.layout
+#print axioms LieCharTwo.Frame.Characters.Layout.pull
+#print axioms LieCharTwo.Frame.Characters.Layout.xz
+#print axioms LieCharTwo.Frame.Characters.Layout.yz
+#print axioms LieCharTwo.Frame.Characters.Layout.sur
+#print axioms LieCharTwo.Frame.Characters.Layout.equiv
+#print axioms LieCharTwo.Frame.Characters.Layout.bracket
+#print axioms LieCharTwo.Frame.Characters.common_layout
+#print axioms LieCharTwo.Frame.Characters.unique_big
+#print axioms LieCharTwo.Targets.rankTwo

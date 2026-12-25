@@ -18,9 +18,6 @@ theorem through14 : ∃ R : Fin 9 → Model k,
     (∀ i, (R i).dim = ![3,7,7,8,10,14,14,14,14] i) ∧
     ∀ i, (R i).rank (![2,3,3,2,4,2,3,3,3] i) := by sorry
 
-/-- 26. Four concrete models, existence, coverage and ordinary non-isomorphism. -/
-theorem rankTwo : RankTwoList k := by sorry
-
 /-- 35. Parameter relation and four isolated classes. -/
 theorem dim16 : ∃ R : Param16 k → Model k,
     (∀ A : Model k, A.dim = 16 ↔ ∃ i, A.Iso (R i)) ∧

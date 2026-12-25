@@ -54,3 +54,5 @@ import LieCharTwo.Hurwitz
 import LieCharTwo.Doubling
 import LieCharTwo.RootNorm
 import LieCharTwo.Isotope
+import LieCharTwo.RootTable
+import LieCharTwo.ClassificationTwo
