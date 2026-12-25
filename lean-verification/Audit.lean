@@ -881,3 +881,15 @@ import LieCharTwo
 #print axioms LieCharTwo.SemiCounts.model_asymptotic
 #print axioms LieCharTwo.SemiCounts.classify
 #print axioms LieCharTwo.SemiCounts.modelEquiv
+#print axioms LieCharTwo.Quadric124.quad_monic
+#print axioms LieCharTwo.Quadric124.quad_degree
+#print axioms LieCharTwo.Quadric124.residue
+#print axioms LieCharTwo.Quadric124.normal
+#print axioms LieCharTwo.Quadric124.eval_normal
+#print axioms LieCharTwo.Quadric124.square_rule
+#print axioms LieCharTwo.Quadric124.reduce_power
+#print axioms LieCharTwo.Quadric124.diag_mem
+#print axioms LieCharTwo.Quadric124.diag_three
+#print axioms LieCharTwo.Quadric124.diag_two
+#print axioms LieCharTwo.Quadric124.dimensions
+#print axioms LieCharTwo.Quadric124.complete_point
