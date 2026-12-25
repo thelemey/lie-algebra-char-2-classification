@@ -38,3 +38,4 @@ import LieCharTwo.SmallOrbit
 import LieCharTwo.DerivedN
 import LieCharTwo.CenterThree
 import LieCharTwo.Note24
+import LieCharTwo.Note25

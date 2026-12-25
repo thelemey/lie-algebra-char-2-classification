@@ -455,3 +455,13 @@ import LieCharTwo
 #print axioms LieCharTwo.biv_comm
 #print axioms LieCharTwo.Frame.Characters.center_biv
 #print axioms LieCharTwo.Frame.Characters.note24
+#print axioms LieCharTwo.Frame.Characters.central_kill
+#print axioms LieCharTwo.Frame.Characters.central_first
+#print axioms LieCharTwo.Frame.Characters.central_second
+#print axioms LieCharTwo.Frame.Characters.orbit_le_central
+#print axioms LieCharTwo.Frame.Characters.action_even
+#print axioms LieCharTwo.Frame.Characters.common_image_bound
+#print axioms LieCharTwo.Frame.Characters.exclude_three
+#print axioms LieCharTwo.Frame.Characters.exclude_four
+#print axioms LieCharTwo.Frame.Characters.N_bot
+#print axioms LieCharTwo.Frame.Characters.note25
