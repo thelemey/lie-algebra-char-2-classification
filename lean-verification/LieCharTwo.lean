@@ -32,3 +32,4 @@ import LieCharTwo.Pairing
 import LieCharTwo.Alternating
 import LieCharTwo.BoundEight
 import LieCharTwo.GlobalForm
+import LieCharTwo.SquareEight

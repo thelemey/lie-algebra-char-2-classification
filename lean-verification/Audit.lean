@@ -383,3 +383,16 @@ import LieCharTwo
 #print axioms LieCharTwo.Frame.Characters.Graded.on_N
 #print axioms LieCharTwo.Frame.Characters.Graded.on_axis
 #print axioms LieCharTwo.Frame.Characters.note23_three
+#print axioms LieCharTwo.Frame.Characters.sqH_act
+#print axioms LieCharTwo.Frame.Characters.sqH_add
+#print axioms LieCharTwo.Frame.Characters.sqH_smul
+#print axioms LieCharTwo.Frame.Characters.sqH_own
+#print axioms LieCharTwo.Frame.Characters.q_add
+#print axioms LieCharTwo.Frame.Characters.q_smul
+#print axioms LieCharTwo.Frame.Characters.eta_add
+#print axioms LieCharTwo.Frame.Characters.K_comm
+#print axioms LieCharTwo.Frame.Characters.eta_act
+#print axioms LieCharTwo.Frame.Characters.eta_kills
+#print axioms LieCharTwo.Frame.Characters.eta_nonzero
+#print axioms LieCharTwo.Frame.Characters.N_ge_four
+#print axioms LieCharTwo.Frame.Characters.dimensions_without_28
