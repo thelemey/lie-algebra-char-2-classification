@@ -50,3 +50,5 @@ import LieCharTwo.Witt
 import LieCharTwo.ProjectiveSL
 import LieCharTwo.LinearRows
 import LieCharTwo.RankIso
+import LieCharTwo.Hurwitz
+import LieCharTwo.Doubling
