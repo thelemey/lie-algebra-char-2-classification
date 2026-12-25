@@ -74,3 +74,5 @@ import LieCharTwo.SemiFormula
 import LieCharTwo.SemiGrowth
 import LieCharTwo.SemiColumns
 import LieCharTwo.SemiRealization
+import LieCharTwo.SemiRecovery
+import LieCharTwo.SemiModels
