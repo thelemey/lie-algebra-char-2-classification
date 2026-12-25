@@ -46,3 +46,4 @@ import LieCharTwo.BinaryLines
 import LieCharTwo.BinaryForms
 import LieCharTwo.BinaryRadical
 import LieCharTwo.BinaryFlag
+import LieCharTwo.Witt
