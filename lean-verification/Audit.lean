@@ -772,3 +772,16 @@ import LieCharTwo
 #print axioms LieCharTwo.Matchings.scaled
 #print axioms LieCharTwo.Matchings.equal_ranks
 #print axioms LieCharTwo.Matchings.complete
+#print axioms LieCharTwo.SemiCounts.cells_once
+#print axioms LieCharTwo.SemiCounts.cell_iff
+#print axioms LieCharTwo.SemiCounts.spend
+#print axioms LieCharTwo.SemiCounts.take_cell
+#print axioms LieCharTwo.SemiCounts.enum_spec
+#print axioms LieCharTwo.SemiCounts.enum_once
+#print axioms LieCharTwo.SemiCounts.profile_card
+#print axioms LieCharTwo.SemiCounts.quota_iff
+#print axioms LieCharTwo.SemiCounts.sum_range
+#print axioms LieCharTwo.SemiCounts.weight_card
+#print axioms LieCharTwo.SemiCounts.capacity
+#print axioms LieCharTwo.SemiCounts.fits_iff
+#print axioms LieCharTwo.SemiCounts.weights
