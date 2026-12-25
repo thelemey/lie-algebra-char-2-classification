@@ -28,3 +28,4 @@ import LieCharTwo.Projective
 import LieCharTwo.Sharp
 import LieCharTwo.Series
 import LieCharTwo.Note23
+import LieCharTwo.Pairing
