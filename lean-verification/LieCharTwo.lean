@@ -35,3 +35,5 @@ import LieCharTwo.GlobalForm
 import LieCharTwo.SquareEight
 import LieCharTwo.CommonKernel
 import LieCharTwo.SmallOrbit
+import LieCharTwo.DerivedN
+import LieCharTwo.CenterThree
