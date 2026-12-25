@@ -33,3 +33,5 @@ import LieCharTwo.Alternating
 import LieCharTwo.BoundEight
 import LieCharTwo.GlobalForm
 import LieCharTwo.SquareEight
+import LieCharTwo.CommonKernel
+import LieCharTwo.SmallOrbit
