@@ -43,3 +43,6 @@ import LieCharTwo.ActionsFour
 import LieCharTwo.DimensionsTwo
 import LieCharTwo.Hyperplane
 import LieCharTwo.BinaryLines
+import LieCharTwo.BinaryForms
+import LieCharTwo.BinaryRadical
+import LieCharTwo.BinaryFlag
