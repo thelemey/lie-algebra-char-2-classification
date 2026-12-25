@@ -39,3 +39,5 @@ import LieCharTwo.DerivedN
 import LieCharTwo.CenterThree
 import LieCharTwo.Note24
 import LieCharTwo.Note25
+import LieCharTwo.ActionsFour
+import LieCharTwo.DimensionsTwo
