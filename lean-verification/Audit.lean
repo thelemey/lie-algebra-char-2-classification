@@ -701,3 +701,16 @@ import LieCharTwo
 #print axioms LieCharTwo.TenTriples.separate
 #print axioms LieCharTwo.TenTriples.extension
 #print axioms LieCharTwo.TenTriples.realize
+#print axioms LieCharTwo.Chains.increasing
+#print axioms LieCharTwo.Chains.block_le
+#print axioms LieCharTwo.Chains.inside
+#print axioms LieCharTwo.Chains.same_block
+#print axioms LieCharTwo.Chains.fresh_dim
+#print axioms LieCharTwo.Chains.grow
+#print axioms LieCharTwo.Chains.exhausted
+#print axioms LieCharTwo.Chains.zero_width
+#print axioms LieCharTwo.Chains.chains
+#print axioms LieCharTwo.Chains.size
+#print axioms LieCharTwo.Chains.starts
+#print axioms LieCharTwo.Chains.generated
+#print axioms LieCharTwo.Chains.array_basis

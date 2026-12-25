@@ -60,3 +60,4 @@ import LieCharTwo.SquareFree
 import LieCharTwo.BivectorAction
 import LieCharTwo.TenTriples
 import LieCharTwo.TenExtension
+import LieCharTwo.FrobeniusChains
