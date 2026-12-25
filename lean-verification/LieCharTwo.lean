@@ -65,3 +65,4 @@ import LieCharTwo.ChainClassification
 import LieCharTwo.OuterSquares
 import LieCharTwo.TenRecognition
 import LieCharTwo.MatchingRanks
+import LieCharTwo.MatchingOrbits

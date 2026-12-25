@@ -754,3 +754,10 @@ import LieCharTwo
 #print axioms LieCharTwo.Matchings.difference
 #print axioms LieCharTwo.Matchings.diagonal_pairs
 #print axioms LieCharTwo.Matchings.necessary
+#print axioms LieCharTwo.Matchings.align
+#print axioms LieCharTwo.Matchings.fiber
+#print axioms LieCharTwo.Matchings.match_edges
+#print axioms LieCharTwo.Matchings.distinct
+#print axioms LieCharTwo.Matchings.adjacency
+#print axioms LieCharTwo.Matchings.permute
+#print axioms LieCharTwo.Matchings.orbit_iff
