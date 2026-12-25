@@ -49,3 +49,4 @@ import LieCharTwo.BinaryFlag
 import LieCharTwo.Witt
 import LieCharTwo.ProjectiveSL
 import LieCharTwo.LinearRows
+import LieCharTwo.RankIso

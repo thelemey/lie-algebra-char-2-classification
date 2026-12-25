@@ -600,3 +600,8 @@ import LieCharTwo
 #print axioms LieCharTwo.PSL.self
 #print axioms LieCharTwo.PSL.row
 #print axioms LieCharTwo.PSL.middle_rows
+#print axioms LieCharTwo.Model.transport
+#print axioms LieCharTwo.Model.transfer
+#print axioms LieCharTwo.Model.rank_iso
+#print axioms LieCharTwo.Model.dim_iso
+#print axioms LieCharTwo.Model.rankTwo_of_unique
