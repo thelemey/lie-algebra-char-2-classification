@@ -820,3 +820,15 @@ import LieCharTwo
 #print axioms LieCharTwo.SemiCounts.den_unit
 #print axioms LieCharTwo.SemiCounts.fraction_eq
 #print axioms LieCharTwo.SemiCounts.formula
+#print axioms LieCharTwo.SemiCounts.partial_bound
+#print axioms LieCharTwo.SemiCounts.partial_series
+#print axioms LieCharTwo.SemiCounts.tower_series
+#print axioms LieCharTwo.SemiCounts.line_tower
+#print axioms LieCharTwo.SemiCounts.pow_bounds
+#print axioms LieCharTwo.SemiCounts.step_lower
+#print axioms LieCharTwo.SemiCounts.step_upper
+#print axioms LieCharTwo.SemiCounts.tower_bounds
+#print axioms LieCharTwo.SemiCounts.line_upper
+#print axioms LieCharTwo.SemiCounts.six_lower
+#print axioms LieCharTwo.SemiCounts.estimate
+#print axioms LieCharTwo.SemiCounts.asymptotic

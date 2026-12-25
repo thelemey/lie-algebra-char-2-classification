@@ -71,3 +71,4 @@ import LieCharTwo.SemiProfiles
 import LieCharTwo.SemiCounts
 import LieCharTwo.SemiSeries
 import LieCharTwo.SemiFormula
+import LieCharTwo.SemiGrowth
