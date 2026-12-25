@@ -41,3 +41,5 @@ import LieCharTwo.Note24
 import LieCharTwo.Note25
 import LieCharTwo.ActionsFour
 import LieCharTwo.DimensionsTwo
+import LieCharTwo.Hyperplane
+import LieCharTwo.BinaryLines
