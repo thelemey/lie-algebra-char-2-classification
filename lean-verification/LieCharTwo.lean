@@ -68,3 +68,4 @@ import LieCharTwo.MatchingRanks
 import LieCharTwo.MatchingOrbits
 import LieCharTwo.FlagReduction
 import LieCharTwo.SemiProfiles
+import LieCharTwo.SemiCounts

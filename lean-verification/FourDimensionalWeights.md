@@ -4,7 +4,7 @@
 
 ## Первые модули для записки 203
 
-[Сборку по файлам через Lake](README.md#как-запустить) нужно воспроизвести отдельно. Модули в строках 2–5 проверены в Lean Web с Mathlib. Подробности и границы доказанного указаны в [текущем статусе](README.md#текущий-статус).
+[Сборку по файлам через Lake](README.md#как-запустить) нужно воспроизвести отдельно. Модули в строках 2–6 проверены в Lean Web с Mathlib. Подробности и границы доказанного указаны в [текущем статусе](README.md#текущий-статус).
 
 | Порядок | Предлагаемый модуль | Что должно быть доказано в Lean |
 |---|---|---|
@@ -13,7 +13,7 @@
 | 3 | [FrobeniusChains](LieCharTwo/FrobeniusChains.lean), [ChainClassification](LieCharTwo/ChainClassification.lean) | Доказаны 164 §§1–2 для произвольного числа начал, включая полноту инварианта длин для тройки. Применить в 164, 171, 181, 191, 198 |
 | 4 | [TenTriples](LieCharTwo/TenTriples.lean), [TenExtension](LieCharTwo/TenExtension.lean), [TenRecognition](LieCharTwo/TenRecognition.lean) | Линейная лемма 196 §§1–3 доказана с продолжением меток. §4 выведен из формул 187–189. Проверить эти формулы для подтаблиц 153 и затем перенос в 197 |
 | 5 | [MatchingRanks](LieCharTwo/MatchingRanks.lean), [MatchingOrbits](LieCharTwo/MatchingOrbits.lean) | В 200 §1 доказана эквивалентность равенства меток и проективной конгруэнции двух паросочетаний. [FlagReduction](LieCharTwo/FlagReduction.lean) даёт приведение произвольной формы и критерий орбит по рангам. Следующий шаг — реализация допустимых меток |
-| 6 | `SemiCounts` | В [199](../classification-process/199-semi-three-flag.md)–[201](../classification-process/201-semi-counts.md) посчитать **метки**. Получить $9,19,38,67$ при $n=5,6,7,8$, затем четыре числителя ряда и асимптотику. Для рядов использовать `Series.step` и `Series.diff_step` из [Series](LieCharTwo/Series.lean). Условия на отметки в 144 и 200 различны |
+| 6 | [SemiProfiles](LieCharTwo/SemiProfiles.lean), [SemiCounts](LieCharTwo/SemiCounts.lean) | В [199](../classification-process/199-semi-three-flag.md)–[201](../classification-process/201-semi-counts.md) доказаны рекурсия подсчёта **меток** и все восемь итогов для $5\le n\le12$. Далее получить четыре числителя ряда и асимптотику. Для рядов использовать `Series.step` и `Series.diff_step` из [Series](LieCharTwo/Series.lean). Условия на отметки в 144 и 200 различны |
 
 **Десять троек.** Модули 196 доказывают ранги 9 и 14, одномерность ядра второй системы, существование допустимого продолжения на 20 индексов и реализацию всех десяти троек. Для распознавания по скобкам осталось вывести гипотезу `TenTriples.Local` для конкретных подтаблиц из 187–189.
 

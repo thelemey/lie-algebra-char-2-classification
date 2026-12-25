@@ -785,3 +785,14 @@ import LieCharTwo
 #print axioms LieCharTwo.SemiCounts.capacity
 #print axioms LieCharTwo.SemiCounts.fits_iff
 #print axioms LieCharTwo.SemiCounts.weights
+#print axioms LieCharTwo.SemiCounts.decode
+#print axioms LieCharTwo.SemiCounts.encode
+#print axioms LieCharTwo.SemiCounts.bijective
+#print axioms LieCharTwo.SemiCounts.label_card
+#print axioms LieCharTwo.SemiCounts.paths_zero
+#print axioms LieCharTwo.SemiCounts.paths_succ
+#print axioms LieCharTwo.SemiCounts.count_labels
+#print axioms LieCharTwo.SemiCounts.marked_card
+#print axioms LieCharTwo.SemiCounts.line_card
+#print axioms LieCharTwo.SemiCounts.total_card
+#print axioms LieCharTwo.SemiCounts.table
