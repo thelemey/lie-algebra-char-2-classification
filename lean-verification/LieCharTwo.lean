@@ -52,3 +52,5 @@ import LieCharTwo.LinearRows
 import LieCharTwo.RankIso
 import LieCharTwo.Hurwitz
 import LieCharTwo.Doubling
+import LieCharTwo.RootNorm
+import LieCharTwo.Isotope
