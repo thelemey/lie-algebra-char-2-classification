@@ -66,3 +66,4 @@ import LieCharTwo.OuterSquares
 import LieCharTwo.TenRecognition
 import LieCharTwo.MatchingRanks
 import LieCharTwo.MatchingOrbits
+import LieCharTwo.FlagReduction

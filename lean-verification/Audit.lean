@@ -761,3 +761,14 @@ import LieCharTwo
 #print axioms LieCharTwo.Matchings.adjacency
 #print axioms LieCharTwo.Matchings.permute
 #print axioms LieCharTwo.Matchings.orbit_iff
+#print axioms LieCharTwo.Matchings.upper_mul
+#print axioms LieCharTwo.Matchings.follow
+#print axioms LieCharTwo.Matchings.rows
+#print axioms LieCharTwo.Matchings.cols
+#print axioms LieCharTwo.Matchings.involution
+#print axioms LieCharTwo.Matchings.peel
+#print axioms LieCharTwo.Matchings.reduce
+#print axioms LieCharTwo.Matchings.reverse
+#print axioms LieCharTwo.Matchings.scaled
+#print axioms LieCharTwo.Matchings.equal_ranks
+#print axioms LieCharTwo.Matchings.complete
