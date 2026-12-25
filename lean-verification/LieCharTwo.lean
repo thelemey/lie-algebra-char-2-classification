@@ -59,3 +59,4 @@ import LieCharTwo.ClassificationTwo
 import LieCharTwo.SquareFree
 import LieCharTwo.BivectorAction
 import LieCharTwo.TenTriples
+import LieCharTwo.TenExtension

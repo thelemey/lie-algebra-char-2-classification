@@ -691,3 +691,13 @@ import LieCharTwo
 #print axioms LieCharTwo.TenTriples.rank20
 #print axioms LieCharTwo.TenTriples.standard
 #print axioms LieCharTwo.TenTriples.rigid
+#print axioms LieCharTwo.TenTriples.bit_add
+#print axioms LieCharTwo.TenTriples.extend_labels
+#print axioms LieCharTwo.TenTriples.pivot
+#print axioms LieCharTwo.TenTriples.triples
+#print axioms LieCharTwo.TenTriples.total
+#print axioms LieCharTwo.TenTriples.lam_sq
+#print axioms LieCharTwo.TenTriples.exceptional
+#print axioms LieCharTwo.TenTriples.separate
+#print axioms LieCharTwo.TenTriples.extension
+#print axioms LieCharTwo.TenTriples.realize
