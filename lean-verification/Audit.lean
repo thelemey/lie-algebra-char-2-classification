@@ -737,3 +737,10 @@ import LieCharTwo
 #print axioms LieCharTwo.OuterSquares.factor
 #print axioms LieCharTwo.OuterSquares.invariant
 #print axioms LieCharTwo.OuterSquares.parts_invariant
+#print axioms LieCharTwo.TenTriples.radical3
+#print axioms LieCharTwo.TenTriples.rank3
+#print axioms LieCharTwo.TenTriples.full3
+#print axioms LieCharTwo.TenTriples.wedge
+#print axioms LieCharTwo.TenTriples.detect
+#print axioms LieCharTwo.TenTriples.recognize
+#print axioms LieCharTwo.TenTriples.signatures
