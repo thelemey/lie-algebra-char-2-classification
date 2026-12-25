@@ -744,3 +744,13 @@ import LieCharTwo
 #print axioms LieCharTwo.TenTriples.detect
 #print axioms LieCharTwo.TenTriples.recognize
 #print axioms LieCharTwo.TenTriples.signatures
+#print axioms LieCharTwo.Matchings.cut_entry
+#print axioms LieCharTwo.Matchings.upper
+#print axioms LieCharTwo.Matchings.lower
+#print axioms LieCharTwo.Matchings.decrease
+#print axioms LieCharTwo.Matchings.ranks
+#print axioms LieCharTwo.Matchings.partial_cut
+#print axioms LieCharTwo.Matchings.rank_hits
+#print axioms LieCharTwo.Matchings.difference
+#print axioms LieCharTwo.Matchings.diagonal_pairs
+#print axioms LieCharTwo.Matchings.necessary

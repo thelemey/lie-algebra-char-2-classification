@@ -64,3 +64,4 @@ import LieCharTwo.FrobeniusChains
 import LieCharTwo.ChainClassification
 import LieCharTwo.OuterSquares
 import LieCharTwo.TenRecognition
+import LieCharTwo.MatchingRanks
