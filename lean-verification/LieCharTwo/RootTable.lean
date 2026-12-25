@@ -1,5 +1,6 @@
 import LieCharTwo.RootNorm
 import LieCharTwo.Isotope
+import LieCharTwo.Doubling
 
 namespace LieCharTwo.Frame.Characters
 open Module LinearMap

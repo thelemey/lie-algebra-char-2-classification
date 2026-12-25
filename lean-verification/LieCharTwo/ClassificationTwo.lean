@@ -1,5 +1,4 @@
 import LieCharTwo.RootTable
-import LieCharTwo.Doubling
 import LieCharTwo.RankIso
 
 namespace LieCharTwo.Frame.Characters
