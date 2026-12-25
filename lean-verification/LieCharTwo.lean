@@ -31,3 +31,4 @@ import LieCharTwo.Note23
 import LieCharTwo.Pairing
 import LieCharTwo.Alternating
 import LieCharTwo.BoundEight
+import LieCharTwo.GlobalForm
