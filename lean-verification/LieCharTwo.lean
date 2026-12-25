@@ -61,3 +61,4 @@ import LieCharTwo.BivectorAction
 import LieCharTwo.TenTriples
 import LieCharTwo.TenExtension
 import LieCharTwo.FrobeniusChains
+import LieCharTwo.ChainClassification

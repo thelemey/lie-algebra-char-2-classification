@@ -714,3 +714,15 @@ import LieCharTwo
 #print axioms LieCharTwo.Chains.starts
 #print axioms LieCharTwo.Chains.generated
 #print axioms LieCharTwo.Chains.array_basis
+#print axioms LieCharTwo.Chains.preserve
+#print axioms LieCharTwo.Chains.carry
+#print axioms LieCharTwo.Chains.descend
+#print axioms LieCharTwo.Chains.iso_iff_width
+#print axioms LieCharTwo.Chains.cell
+#print axioms LieCharTwo.Chains.classify
+#print axioms LieCharTwo.Chains.partition
+#print axioms LieCharTwo.Chains.count_min
+#print axioms LieCharTwo.Chains.dimension
+#print axioms LieCharTwo.Chains.sum_lengths
+#print axioms LieCharTwo.Chains.normal
+#print axioms LieCharTwo.Chains.iterate
