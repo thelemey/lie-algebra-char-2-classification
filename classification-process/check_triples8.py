@@ -94,3 +94,33 @@ if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run without -O")
     verify()
+
+
+def coordinate_changes():
+    """Two local identities for note 219."""
+    for a, b, c in product(range(8), repeat=3):
+        def q(i):
+            return int(i < 4) ^ int(i % 4 < 2)
+
+        # lambda coefficients evaluated on the three letter offsets Q
+        assert all(not (f & 31) for _, f in triple(q(a), a, q(b), b, q(c), c))
+
+        # Inverse and forward shear are equal. Blocks of ten bits index
+        # successive powers of the formal shear parameter.
+        def shear(i):
+            return (i, i + 4) if i in (1, 2) else (i,)
+
+        total = [0] * 8
+        for A, B, C in product(shear(a), shear(b), shear(c)):
+            power = (A != a) + (B != b) + (C != c)
+            for u, f in triple(1, A, 2, B, 4, C):
+                for v in shear(u):
+                    total[v] ^= f << (10 * (power + (v != u)))
+        for u, f in triple(1, a, 2, b, 4, c):
+            total[u] ^= f ^ ((f >> 5) << 10)  # mu -> mu + parameter * lambda
+        assert not any(total), (a, b, c, total)
+    print("512 triples: letter offsets and polynomial shear identity")
+
+
+if __name__ == "__main__":
+    coordinate_changes()
