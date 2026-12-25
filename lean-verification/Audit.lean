@@ -446,3 +446,12 @@ import LieCharTwo
 #print axioms LieCharTwo.Frame.Characters.central_eq
 #print axioms LieCharTwo.Frame.Characters.three_dims
 #print axioms LieCharTwo.Frame.Characters.central_products_zero
+#print axioms LieCharTwo.biv_apply
+#print axioms LieCharTwo.biv_le
+#print axioms LieCharTwo.altInto_bound
+#print axioms LieCharTwo.dual_test
+#print axioms LieCharTwo.biv_lower
+#print axioms LieCharTwo.bivSpan_eq
+#print axioms LieCharTwo.biv_comm
+#print axioms LieCharTwo.Frame.Characters.center_biv
+#print axioms LieCharTwo.Frame.Characters.note24
