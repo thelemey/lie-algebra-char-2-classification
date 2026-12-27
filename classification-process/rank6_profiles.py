@@ -88,6 +88,7 @@ expected = {
     ('A',3,0,0): (2,14,12),
     ('A',1,2,3): (2,18,12),
     ('E',1): (2,21,14),
+    'D': (2,21,14),
     ('A',1,3,4): (3,19,0),
     ('A',2,3,4): (3,21,0),
     'A234+': (3,22,0),
@@ -108,7 +109,9 @@ def run():
     if not __debug__:
         raise RuntimeError("Run without -O")
     assert set(cases[5]) <= set(expected)
-    assert len(set(expected.values())) == len(expected)
+    # 242 separates these two by e in D, not by a fourth numerical rank.
+    assert expected[('E',1)] == expected['D']
+    assert len(set(expected.values())) == len(expected)-1
     with tempfile.TemporaryDirectory(dir='.') as folder:
         exe = Path(folder).resolve()/'check'
         subprocess.run(['g++','-std=c++17','-O3','-Wall','-Wextra','check_eight_table.cpp',
