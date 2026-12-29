@@ -1,0 +1,434 @@
+% !TeX program = xelatex
+% Сборка: xelatex (дважды). Внешние файлы проекта не требуются.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=21mm,top=22.5mm,bottom=22mm,headheight=15pt,headsep=13pt,footskip=27pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,mathtools,booktabs,array,tabularx,longtable,fancyhdr}
+\usepackage[table]{xcolor}
+\usepackage{hyperref}
+\setmainfont{Liberation Serif}
+\setsansfont{IBM Plex Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=0.80]
+\newfontfamily\catalogfont{DejaVu Sans}
+\definecolor{ink}{HTML}{152F43}
+\definecolor{teal}{HTML}{006862}
+\definecolor{muted}{HTML}{465E70}
+\definecolor{pale}{HTML}{EDF5F4}
+\definecolor{rust}{HTML}{8F4124}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,bookmarksopen=true,bookmarksdepth=1,pdftitle={Простые алгебры Ли в характеристике 2. Результаты и идеи},pdfsubject={Материалы для экспертизы А. Н. Гришкова}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}\bfseries АЛГЕБРЫ ЛИ\enspace /\enspace ХАРАКТЕРИСТИКА 2}
+\fancyhead[R]{\small\sffamily\color{muted}Результаты и идеи}
+\fancyfoot[L]{\footnotesize\sffamily\color{muted}Для А. Н. Гришкова\enspace •\enspace 29 декабря 2026 г.\enspace •\enspace Версия для проверки}
+\fancyfoot[R]{\sffamily\color{teal}\bfseries \thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}
+\setlength{\emergencystretch}{4em}\rightskip=0pt plus 3em\relax\raggedbottom
+\renewcommand{\arraystretch}{1.16}
+\setlength{\tabcolsep}{4pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\TR}{\operatorname{TR}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\Der}{\operatorname{Der}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ad}{\operatorname{ad}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\pcl}[1]{\langle #1\rangle_{[2]}}
+\newcommand{\slie}{\mathfrak{sl}}
+\newcommand{\psl}{\mathfrak{psl}}
+\newcommand{\kap}{\operatorname{Kap}}
+\newcommand{\lieo}{\mathfrak{o}_I}
+\newcommand{\spal}{\mathfrak{sp}}
+\newcommand{\mnote}[1]{{\sffamily\footnotesize\color{muted}#1\par}}
+\newcommand{\pg}[3]{\clearpage\pdfbookmark[1]{#3}{#1}\phantomsection\label{#1}{\sffamily\bfseries\color{teal}\small #2\par}\vspace{1pt}{\sffamily\bfseries\color{ink}\fontsize{19}{22}\selectfont #3\par}\vspace{2pt}}
+\newcommand{\sect}[1]{\par\addvspace{6pt}{\sffamily\bfseries\large\color{ink}#1\par}\nobreak}
+\newcommand{\claim}[2]{\par\addvspace{6pt}{\sffamily\bfseries\color{teal}#1.}\enspace{\bfseries #2.}\enspace}
+\newcommand{\idea}{\par{\itshape\color{teal}Идея.}\enspace}
+\newcommand{\proofx}{\par{\itshape\color{teal}Доказательство.}\enspace}
+\newcommand{\gap}[1]{\par{\sffamily\bfseries\small\color{rust}Граница вывода.}\enspace #1\par}
+\newcommand{\qedx}{\unskip\nobreak\hfill\(\square\)}
+\newcommand{\ttx}[1]{{\ttfamily\footnotesize #1}}
+\newcommand{\bref}[1]{\hyperlink{bib-#1}{[#1]}}
+\newcommand{\go}[2]{\hyperref[#1]{#2, с.~\pageref*{#1}}}
+\newcommand{\rowhead}{\rowcolor{pale}}
+\renewcommand{\baselinestretch}{1.055}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}
+
+\pg{lit}{01 \quad ЛИТЕРАТУРА И ПОСТАНОВКА}{Простые алгебры Ли в характеристике 2}
+{\sffamily\color{muted}Записка I. Результаты и идеи\par}
+
+\textbf{Что известно из литературы.} Пусть $k$ алгебраически замкнуто, $\operatorname{char} k=2$. Рассматриваем конечномерные простые неабелевы алгебры Ли с $[x,x]=0$. Изоморфизмы обычные, $k$-линейные. Минимальную ограниченную оболочку $E=\pcl{\ad L}\subseteq\Der L$ отличаем от $L$ и от всей $\Der L$. Пишем $n=\TR(L)$ для наибольшей размерности тора в $E$.
+
+\claim{Теорема Л1}{Ранг один}
+По Скрябину, при абсолютном торальном ранге один алгебра разрешима \bref{SK}, \bref{GR}. Для простой $L$ с \emph{картановской подалгеброй} торального ранга один остаются алгебры Цассенхауза, гамильтоновы алгебры и определённые фильтрованные деформации \bref{GZ}, теорема 1.1. При дополнительном условии $\TR(L)=2$ получается только трёхмерная $W'(1;2)$ \bref{GZ}, теорема 5.1.
+\idea Анализ фильтрации приводит к тензорному идеалу с разделёнными степенями. Для младшего случая низкие когомологии и уравнения на деформации исключают другие возможности нужного ранга. Условие на одну картановскую подалгебру само по себе не задаёт ранг $L$.
+
+\claim{Теорема Л2}{Размерность семь}
+Среди семимерных простых алгебр абсолютного ранга три над $k$ список состоит из $W_1=W'(1;3)$ и $H_2$ \bref{GGA}, \bref{Q}, §2.1. В \bref{GG} исследованы их автоморфизмы и тороидальные элементы оболочек.
+\idea Семь ненулевых двоичных весов дают тонкую таблицу. Выбор базиса в прямых и соотношения Якоби сводят сравнение к малому числу констант. Область применения классификации здесь указана по обзору \bref{Q}.
+
+\claim{Теорема Л3}{Равенство кратностей в ограниченном случае}
+У простой ограниченной алгебры ранга три с триангулируемой картановской подалгеброй все семь ненулевых весовых пространств имеют одну размерность \bref{BPQ}, теорема 3.5.
+\idea Если квадрат однородного оператора имеет ненулевое собственное значение на соседней паре, оператор отождествляет две компоненты. В общем случае $E$ может иметь собственный идеал $L$, поэтому применение этой теоремы к $E$ требует отдельного обоснования.
+
+\claim{Сообщённый результат Л4}{Ранг два}
+А.~Н.~Гришков и А.~А.~Премет получили список размерностей $3,8,14,26$ и $P_2=9$. Здесь это сообщение авторов, см. также анонс в \bref{GG}. Предлагаемый в проекте путь к результату отделён от опубликованной части.
+
+\mnote{Далее буква Л указывает на литературу. Результаты проекта предлагаются для экспертизы. Если вывод опирается на внешнюю записку, её утверждения приняты как предпосылки. Ссылки вида §07 ведут к исходным запискам. В работе использовалась помощь ИИ. Ссылки и контрольные расчёты приведены для независимой проверки.}
+
+
+\pg{atlas}{01 \quad ЛИТЕРАТУРА И ПОСТАНОВКА}{Какие примеры известны}
+\claim{Утверждение Л5}{Основные серии}
+Здесь $M=\sum m_i$ для высот разделённых степеней. Размерности относятся к указанным простым факторам. В столбце ранга прочерк означает, что единое значение здесь не приводится. Названия серий могут пересекаться.
+\par
+{\small\begin{tabularx}{\linewidth}{@{}YllP{41mm}@{}}
+\rowhead Алгебра & $\dim L$ & $\TR$ & Основание\\
+$\slie_m$, $m\ge3$ нечётно & $m^2-1$ & $m-1$ & \bref{PA}, \bref{ST}\\
+$\psl_m$, $m\ge4$ чётно & $m^2-2$ & $m-2$ & \bref{PA}, \bref{ST}\\
+$\spal_{2m}^{(2)}/Z$, $m\ge 3$ & $m(2m-1)-\gcd(m,2)$ & $m-\gcd(m,2)$ & \bref{PA}, \bref{BM}\\
+$E_6,\ E_7/Z,\ E_8$ & $78,\ 132,\ 248$ & $6,\ 6,\ 8$ & \bref{PA}, \bref{AMM}\\
+$W'(1;m)$, $m\ge 2$ & $2^m-1$ & $m$ & \bref{BE}, \bref{LW}\\
+$W(s;\mathbf m)$, $s\ge2$ & $s\,2^M$ & $M$ & \bref{BE}, расчёт оболочки\\
+$S(s;\mathbf m)$, $s\ge3$ & $(s-1)(2^M-1)$ & — & \bref{BE}, рис. 1\\
+$H(2;a,b)$, $a,b>1$ & $2^{a+b}-2$ & $a+b-1$ & \bref{GZ}, \bref{BE}\\
+$H(2s;\mathbf m)$, $s\ge2$ & $2^M-2$ & — & \bref{BE}\\
+Неальтернирующие $P$, $P'$ & $2^M-1$ или $2^M-2$ & — & \bref{KKC}, \bref{K3}\\
+$\kap_2(2s)$ & $2^{2s}-1$ & $2s$ & \bref{BLLS}, \bref{CSS}\\
+$\kap_{4,\pm}(2s)$, $s\ge3$ & $2^{2s-1}\pm2^{s-1}$ & $2s$ & \bref{BLLS}\\
+$\mathfrak{wk}(3;a)'/Z,\ \mathfrak{wk}(4;a)$ & $16,\ 34$ & — & \bref{WK}, $a\ne0,1$\\
+Алгебра Скрябина & $15$ & $4$ & \bref{GGRZ}\\
+$P_1(6),P_2(6)$ & $31,\ 63$ & $5,\ 6$ & \bref{KK25}, расчёт проекта\\
+\bottomrule\end{tabularx}}
+\idea Для классических моделей учитываются центр и производные ряды. Для векторных серий считают мономы и ядра операторов. У неальтернирующих гамильтоновых алгебр существенны флаг высот и класс формы. Описание автоморфизмов через допустимые замены в \bref{KKC}, теорема 5.2, требует условий (5.1) той работы.
+
+\claim{Утверждение Л6}{Границы компьютерных списков}
+Поиск \bref{VL}, \bref{EI}, \bref{EM}, \bref{CSS} и данные \bref{DB} относятся к определённым полям и способам задания. В \bref{CSS}, замечание 2.2, у тонкой $\kap_2(4)$ размерности 15 имеется 20 независимых дифференцирований вместо ожидаемых 19.
+\idea Для тонкой таблицы переменные индексируются парами двоичных весов. Якоби существенно сокращает перебор. После расширения поля рациональные орбиты могут сливаться.
+
+\mnote{В первой задаче важны также $\Der$, $\Aut$, все размерности и орбиты картановских подалгебр, орбиты идемпотентов и поле определения. Обзор этих данных дан далее. Обзор не претендует на полный учёт неопубликованных конструкций.}
+
+
+\pg{small}{02 \quad КАТАЛОГ}{Малые размерности и орбиты}
+\claim{Утверждение 1}{Охват исходных данных}
+Собраны 42 строки серий и отдельных конструкций, 52 координатные модели над $\F$ и для 26 из них полные конечные переборы. Эти три числа не складываются. Проверены 60 технических записей, включая повторы, и 1\,718 сохранённых представителей орбит. См. \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/\%D0\%A1\%D0\%B2\%D0\%BE\%D0\%B4\%D0\%BA\%D0\%B0\%20\%D1\%82\%D0\%B5\%D0\%BA\%D1\%83\%D1\%89\%D0\%B8\%D1\%85\%20\%D1\%80\%D0\%B5\%D0\%B7\%D1\%83\%D0\%BB\%D1\%8C\%D1\%82\%D0\%B0\%D1\%82\%D0\%BE\%D0\%B2/Lie_char2_RU.html}{Lie\_char2\_RU.html}, включая 35 отдельно отмеченных ограничений скаляров.
+\idea Базис в $\End L$ замыкается относительно квадрата. Дифференцирования получаются из линейной системы. Для доказательства абсолютной простоты достаточно получить все матричные единицы в ассоциативной алгебре образа. При подсчёте орбит над $\F$ берётся группа рациональных автоморфизмов конкретной формы.
+
+\claim{Утверждение 2}{Три модели над $k$}
+Здесь $\mathfrak h$ обозначает произвольную картановскую подалгебру в самой $L$. Считаем только ненулевые $x$ с $(\ad x)^2=\ad x$. В последнем столбце указаны орбиты картановских подалгебр по размерности. Группы $G_1,G_2$ заданы формулами \bref{GG}, предложения 2.1 и 3.1.
+\par
+{\small\begin{tabularx}{\linewidth}{@{}lccccY@{}}
+\rowhead $L$ & $\dim L,n$ & $\dim\Der=\dim E$ & $\Aut_k$ & Орбит $x$ & $\mathfrak h/\Aut_k$\\
+$W'(1;2)$ & $3,2$ & 5 & $\mathrm{SL}_2$ & 1 & Прямые, две орбиты\\
+$W_1$ & $7,3$ & 10 & $G_1$, $\dim 5$ & 2 & $1\colon k$\quad $3\colon k\sqcup\{*,**\}$\\
+$H_2$ & $7,3$ & 10 & $G_2$, $\dim 3$ & 1 & $1\colon$ три семейства, $3\colon$ две орбиты\\
+\bottomrule\end{tabularx}}
+\idea В первом случае $[e,f]=h,\ [h,e]=e,\ [h,f]=f$. Группа фиксирует $h$ и транзитивна на ненулевых векторах плоскости $\langle e,f\rangle$. Представители $kh$ и $k(h+e)$. В размерности семь классифицируются нулевые компоненты Фиттинга регулярных элементов. Для $H_2$ отдельно проверяется идемпотент оболочки, который требует сверки с \bref{GG}.
+
+\claim{Утверждение 3}{Два совпадения моделей}
+В обозначениях \bref{CSS}, \bref{KK25} предложены
+\[
+ N_1(n)'\simeq\kap_1(n)\quad(n\ge5\ \text{нечётно}),\qquad
+ P_1(6)\simeq\mathrm{PO}\quad(\dim=31).
+\]
+\idea В первом случае к одному из двух блоков мономов прибавляется второй. Во втором случае проверена матрица замены базиса на всех парах. В архиве это соответственно M53 $\to$ M39 при $n=5$ и M45 $\to$ M55.
+
+\gap{Над $\F$ у $H_2$ найдено 10 орбит прямых и 3 орбиты трёхмерных картановских подалгебр. Перенос этих чисел на $k$ дал бы неверный ответ.}
+
+
+\pg{rank}{03 \quad ВОПРОС О РАНГЕ ТРИ}{Кратность и строгая граница}
+Пусть $T\subset E$ есть тор наибольшей размерности. В тороидальном базисе веса отождествлены с $V=\F^n$. Пишем
+\[
+ C=C_E(T),\quad H=C_L(T),\quad X_a=L_a,\quad
+ J_a=[X_a,X_a],\qquad L=H\oplus\bigoplus_{a\ne0}X_a.
+\]
+Для данной картановской подалгебры $\mathfrak h$ ранга $n$ выбираем $T\subseteq\pcl{\mathfrak h}$. Тогда $H=\mathfrak h$. Без этого условия возможно $H=0$.
+
+\claim{Теорема 4}{Ответ на вопрос а)}
+Пусть $n=3$ и $\mathfrak h$ имеет относительный торальный ранг три. Все семь ненулевых весов встречаются, их кратности равны одному и тому же числу $d$. В частности,
+\[
+ \dim L=7d+\dim H,\qquad 0<\dim H\le 2d(d-1).
+\]
+\idea Если в паре $X_b,X_{a+b}$ размеры различны, нильпотентное односечение вынуждает исчезнуть значение $b$ на полупростой части $J_a$. В плоскости Фано минимальный класс одинаковой кратности занимает не более трёх точек, если классов несколько. Выбор плоскости через их разности даёт противоречие с $T\subseteq\pcl H$. См. \href{https://github.com/thelemey/lie-algebra-char-2-classification/tree/f2333285451b63ab2ff5817395ba7be13dc725a1/\%D0\%A2\%D0\%BE\%D1\%80\%D0\%B0\%D0\%BB\%D1\%8C\%D0\%BD\%D1\%8B\%D0\%B9\%20\%D1\%80\%D0\%B0\%D0\%BD\%D0\%B3\%203}{«Торальный ранг 3»} и \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/07-arbitrary-torus.md}{§\kern.08em07} для усиления на произвольный тор.
+
+\claim{Теорема 5}{Ответ на вопрос б) в одну сторону}
+В конструкции Пёрслоу \bref{PU}, предложение 5.3.3, простая ограниченная алгебра размерности 118 имеет абсолютный ранг три, $\dim H=6$ и $d=16$. Любая универсальная строгая целочисленная граница $d<P_3$ удовлетворяет $P_3\ge17$.
+\idea На алгебре функций от восьми переменных с квадратами нуль используем образ $\Delta=\sum_i\partial_{x_i}\partial_{y_i}$. Гомология размерности 16 не допускает тора ранга четыре. Веса отмечают пары, в которых взята одна переменная.
+
+\claim{Теорема 6}{Достаточный критерий для $d\le16$}
+В условиях теоремы 4 достаточно обычного знакопеременного 2-коцикла $b$ на $E$ с тривиальными коэффициентами, $\rk b\le8$, $b|_{L\times L}\ne0$. Другие достаточные условия из проекта — ограниченная подалгебра в $E$ коразмерности не более пяти, не содержащая $L$, либо симплектическая реализация на восьми переменных высоты один.
+\idea Фильтрация по радикалу формы ограничивает число переменных, их высоты и возможные старшие символы. В граничной модели существует коцикл ранга 8, тогда как для ненулевых точных форм проекта минимум равен 14.
+
+\gap{Доказательства универсального существования такого коцикла нет. Равенство $P_3=17$ остаётся гипотезой.}
+
+
+\pg{fano}{03 \quad ВОПРОС О РАНГЕ ТРИ}{Семь сечений и препятствие при 18}
+В условиях теоремы 4 для плоскости $P\le\F^3$ возьмём ненулевую тороидальную нормаль $t_P$ и положим
+\[
+ Q_P=C_E(t_P),\qquad R_P=\rad Q_P,\quad S_P=Q_P/R_P,\qquad
+ W_P=\bigoplus_{a\notin P} X_a .
+\]
+Здесь $\rad$ обозначает разрешимый радикал. Пишем $\bar T$ для образа $T$ в $S_P$. Ниже сформулированы результаты рабочих текстов серии \href{https://github.com/thelemey/lie-algebra-char-2-classification/tree/f2333285451b63ab2ff5817395ba7be13dc725a1/\%D0\%A2\%D0\%BE\%D1\%80\%D0\%B0\%D0\%BB\%D1\%8C\%D0\%BD\%D1\%8B\%D0\%B9\%20\%D1\%80\%D0\%B0\%D0\%BD\%D0\%B3\%203}{«Торальный ранг 3»}.
+
+\claim{Теорема 7}{Критерий одного сечения}
+Пусть $\dim L\ge107$. Если $[Q_P,R_P]$ состоит из 2-нильпотентных элементов и $C_{S_P}(\bar T)=\bar T$ имеет размерность два, то $\dim S_P=26$. Проект выводит существование простого восьмимерного фактора $W_P$ с инвариантной невырожденной знакопеременной формой. Следовательно, $d\le16$.
+\idea Форму с фактора поднимают на $W_P$ и продолжают нулём по $Q_P$. Проверка коцикла сводится к инвариантности. Именно существование фактора составляет трудную часть. В модели 118 единственная подходящая плоскость выделяется среди семи.
+
+\claim{Теорема 8}{Строгий максимум в плоскости Фано}
+Пусть $\rho:C\to T$, $h\mapsto h_s$, является ограниченным гомоморфизмом и все 21 формы
+\[
+ B_a^P(x,y)=b\bigl(\rho([x,y])\bigr),\quad 0\ne a\in P,\quad
+ b\in P\setminus\{0,a\},\quad x,y\in X_a
+\]
+ненулевые. Три ранга на $P$ совпадают, обозначим их $r_P$. Если $d>8$ и среди трёх плоскостей через одну точку имеется строгий максимум величины не менее восьми, то набор рангов есть $(8,4,4,4,4,4,4)$ и $d\le16$.
+\idea При $K_a^P=\rad B_a^P$ тождество Якоби переносит эти ядра между точками одной плоскости. На пересечениях используются три формы, сумма которых равна нулю. Выделенная плоскость удовлетворяет критерию 7.
+
+\claim{Утверждение 9}{Оставшиеся кратности}
+По совокупности расчётов о нечётных кратностях и рукописи \ttx{p3\_d18.tex} предложено необходимое условие
+\[
+                 d>16\quad\Longrightarrow\quad 4\mid d .
+\]
+\idea При $d\equiv2\bmod4$ возникает простой подфактор с размерностью $8l$, $l$ нечётно. Согласование действий на четырёхмерных факторах и переход к двумерным блокам должны дать коцикл ранга восемь. Вывод для $d=18$ требует проверки и этой редукции, и снятия предположения о $\rho$.
+
+\gap{При принятии этих редукций первая оставшаяся кратность выше 16 равна 20. Это не утверждение о существовании примера.}
+
+
+\pg{general}{04 \quad ОБЩАЯ РЕДУКЦИЯ}{От носителя весов к полной группе}
+\claim{Теорема 10}{Произвольный максимальный по размерности тор}
+Согласно \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/03-support-dichotomy.md}{§\kern.08em03}–\href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/07-arbitrary-torus.md}{§\kern.08em07} для любого такого $T$ все \emph{присутствующие} ненулевые веса простой $L$ имеют одну кратность $d$. В случае неполного носителя предполагаемый список исчерпывается первыми двумя строками таблицы ниже.
+\idea Квадраты элементов $X_a$ и действие $J_a$ дают трансвекции, сохраняющие функцию кратностей, включая её нули. Ключевой шаг — исключение инвариантного подпространства, вначале для большей группы всех разрешённых трансвекций. Затем используется классификация двоичных геометрий и распознавание скобок.
+
+\claim{Теорема 11}{Редукция в общем положении}
+Принимая \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/08-switching.md}{§\kern.08em08} и \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/27-isotropic.md}{§\kern.08em27}–\href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/30-reduction.md}{§\kern.08em30}, после ранга два остаются следующие возможности. Знак $/Z$ означает фактор по центру указанной алгебры.
+\par
+{\small\begin{tabularx}{\linewidth}{@{}P{55mm}Y@{}}
+\rowhead Носитель и действие & Алгебры или оставшаяся задача\\
+Треугольный, неполный & $\lieo(m)',\ \slie_m/Z,\ \spal_{2m}^{(2)}/Z$, где $m=5$ или $m\ge7$\\
+Ортогональный, неполный & $\kap_{4,\pm}(2s)$, $s\ge3$, а также $E_6,E_8$. Учитывать совпадение $O_6^+=T_8$ на уровне геометрий\\
+Полный, симплектическая альтернатива & $\kap_2(n)$ при чётном $n$, $\psl_6,\ \spal_{12}^{(2)}/Z,\ E_7/Z$\\
+Полный, линейная альтернатива & Для общего выбора тора $G_0=\GL_n(\F)$. На этой ветви сосредоточена дальнейшая классификация\\
+\bottomrule\end{tabularx}}
+\idea Переключения тора позволяют одновременно максимизировать конечное число открытых условий. В последней строке для каждого $a\ne0$ есть $x\in X_a$, для которого $\ad x:X_b\to X_{a+b}$ обратимо при всех $b\ne0,a$. Перестановка названий весов в семействе не означает автоморфизма данной таблицы.
+
+\claim{Теорема 12}{Восстановление ранга два}
+Предлагаемое доказательство \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/19-through-fourteen.md}{§\kern.08em19}–\href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/26-rank-two.md}{§\kern.08em26} приводит к $W'(1;2),\slie_3,\psl_4,\spal_8^{(2)}/Z$ с кратностями $1,2,4,8$. Отсюда следует строгая граница $P_2=9$.
+\idea При нильпотентном действии $H$ в общем положении остаётся размерность три. В другой ветви флаг операторов даёт $2^{d/2}\mid 2d$, где $d$ чётно. В предельном случае $d=8$ неприводимость на пространстве размерности 16 и анализ общего ядра исключают нильпотентную часть централизатора.
+
+\mnote{Заявка на новую классификацию ранга два не делается. Цель работы в этом месте — получить проверяемый путь к сообщённому Гришковым и Преметом результату.}
+
+
+\pg{thin}{05 \quad НУЛЕВАЯ КОМПОНЕНТА}{Тонкие разложения и случай нулевого H}
+\claim{Лемма 13}{Два разных соглашения}
+Из $[L,L]=L$ следует $H=\sum_a J_a$. При $\dim X_a=1$ для всех ненулевых весов имеем $H=0$. Значит, при $n>0$ одновременно требовать здесь $\dim C_L(T)=n$ нельзя. В тонком разложении по \bref{Q}, §3.3, тор лежит в $E$, а $\dim L=2^n-1$.
+\idea Скобка прямой с собой нулевая. Централизатор в оболочке действует диагонально на всех прямых, поэтому $C_E(T)=T$. Так получаем $E=L\oplus T$ как векторное пространство.
+
+\claim{Теорема 14}{Тонкий случай}
+По \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/09-thin.md}{§\kern.08em09}–\href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/11-unmarked.md}{§\kern.08em11} либо можно выбрать разложение со всеми ненулевыми смешанными скобками, и тогда $\Der L=E$, либо при чётном $n\ge4$ получается $\kap_2(n)$ с $\dim(\Der L/E)=1$. При $n=2$ действует первая формула.
+\idea Ненулевые весовые дифференцирования внутренние. Диагональные коэффициенты удовлетворяют уравнениям аддитивности на рёбрах. В симплектическом случае добавляется функция $1+q(a)$ для двоичного квадратичного уточнения. При наличии инвариантной неальтернирующей симметрической формы и $C_E(T)=T$ действует модель \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/01-form-and-torus.md}{§\kern.08em01}. В остальных тонких таблицах \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/10-reconstruction.md}{§\kern.08em10} достаточно $n(n-2)+\binom n3$ скаляров и не более одного двоичного выбора на каждую четвёрку, с последующей проверкой. Для обычного сравнения \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/11-unmarked.md}{§\kern.08em11} даёт не более $2^n-1$ переключений с каждой стороны.
+
+\claim{Теорема 15}{Нулевой централизатор в $L$, $d>1$}
+В ранге три возможны три класса размерности 14 и два размерности 28. Вместе с двумя семимерными получаются семь классов при $H=0$. В произвольном ранге общий трёхмерный по индексам срез имеет простой фактор размерности 14 или 28 (\href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/38-seven-planes.md}{§\kern.08em38}–\href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/42-doubling.md}{§\kern.08em42}).
+\idea В первом случае при $d\ge3$ восстанавливается $S(Z)$ с $d\le n-1$. Во втором локальная кратность на $q$-мерном пространстве индексов равна $\min(2^{q-1},d)$, откуда $d=2^s,\ 2\le s\le n-1$. Фильтрация ведёт к внешним формам и их общим ядрам.
+
+\claim{Утверждение 16}{Полнота конструкций и повторы}
+Для $d=4$ при $n>3$ в \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/71-summary-four.md}{§\kern.08em71} перечислены четыре типа построений. Для $d\ge8$ в случае фактора 28 предложены списки \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/57-list-after-doubling.md}{§\kern.08em57}–\href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/60-summary-doublings.md}{§\kern.08em60} с возможными повторениями. При $n=4,d=8$ выделены три класса размерности 120 с $\dim E=124,127,128$.
+\idea Слои фильтрации фиксируют градуированную скобку. Затем решаются уравнения поправок по степеням. При стабилизации кратности необходимы дополнительные параметры, см. \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/54-extra-family.md}{§\kern.08em54}.
+
+
+\pg{nonzero}{06 \quad НЕНУЛЕВОЙ ЦЕНТРАЛИЗАТОР}{Как сократить число неизвестных}
+Здесь и далее, если не оговорено иное, предполагаются полная линейная альтернатива теоремы 11 и общий выбор тора. «В общем положении» относится к выбору тора данной алгебры. Условие не означает отбрасывания специальных значений параметров алгебры.
+
+\claim{Теорема 17}{Централизатор и ранги форм}
+При $n\ge3$ в \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/72-centralizer.md}{§\kern.08em72} предложено доказательство одновременной триангулируемости $C$ на $L$. Если $H\ne0$ действует не нильпотентно, то
+\[
+ m=\dim\rho H,\qquad
+ r=\rk B_i^j,\quad B_i^j(x,y)=j(\rho([x,y])),\quad j\ne0,i,
+ \qquad r\in\{2,4,8\},\quad r\le d .
+\]
+При $r=d$ имеем $C=T$. Если $H\ne0$ действует нильпотентно в общем положении, проект даёт $d\ge5$.
+\idea Ранг читается на простом факторе плоскости. Доказательство триангулируемости должно предшествовать использованию линейности $\rho$. Существенны \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/26-rank-two.md}{§\kern.08em26}, \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/72-centralizer.md}{§\kern.08em72}, \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/85-nil-kernel.md}{§\kern.08em85}, \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/87-nil-four.md}{§\kern.08em87} и \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/88-coprime.md}{§\kern.08em88}. Число $r$ зависит от выбора разложения, так что разделять им обычные классы без дополнительного аргумента нельзя.
+
+\claim{Теорема 18}{Две параметризации при $H\ne0$}
+При фиксированных $n,d$ в \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/75-matrix-list.md}{§\kern.08em75} и \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/89-two-brackets.md}{§\kern.08em89} получены два списка с проверками допустимости. Число входных скаляров можно ограничить меньшей из величин
+\[
+ \begin{aligned}
+ N_1&=((n+d-3)2^{n-1}+1)d^2+(n+d-2)d-1,\\
+ N_2&=(2^n-1-n)(d^3-d^2)+n(n-1)d^3 .
+ \end{aligned}
+\]
+При $r=d$ вторая оценка снижается до $2d^2(2^n-1-n)$.
+\idea Первый способ использует действие на внешнем классе весов и один квадрат. Второй восстанавливает две скобки одновременно из Якоби. Затем одновесовые скобки восстанавливаются как операторы, а $H$ получается их линейной оболочкой. Сравнение без сохранения разметки дано в \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/86-matrix-isomorphism.md}{§\kern.08em86}.
+
+\claim{Утверждение 19}{Случай $r=2,\ d>2$}
+По \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/78-rank-two-pencils.md}{§\kern.08em78}–\href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/84-gluing31.md}{§\kern.08em84} имеем $3\le m\le n$ и либо $d=m$, либо $d=2^{m-1}$.
+\idea Исследуются пучки форм ранга два и их общий линейный множитель. В первом случае получена формула типа Витта. Во втором есть модели на нечётных внешних формах. При $m=3$ согласование идёт через сечения размерности 31.
+
+\gap{Уравнения и тесты дают способ порождения таблиц. При $m\ge4$ полнота второй явной конструкции не установлена.}
+
+
+\pg{smallrank}{07 \quad ПЕРЕЧНИ КЛАССОВ}{Ранг три и малые размерности}
+\claim{Теорема 20}{До размерности 14}
+В \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/19-through-fourteen.md}{§\kern.08em19} предлагаются всего девять обычных классов над $k$. По размерностям это $3$ (один), $7$ (два), $8$ (один), $10$ (один) и $14$ (четыре). При $10$ получается $\lieo(5)'$. При $14$ кроме $\psl_4$ получаются три класса ранга три, сопоставленные с $\mathrm{Bro}_2(2;1,1)$, $H(2;2,2)$ и $\kap_1(4)$.
+\idea Возможные носители и кратности ограничиваются размерностью. Для трёх неклассических таблиц размерности 14 есть единая скобка на семи плоскостях ковекторов \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/14-rank-three.md}{§\kern.08em14} и явное сопоставление \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/17-catalogue14.md}{§\kern.08em17}.
+
+\claim{Теорема 21}{Ранг три, $d\le4$}
+В рамках \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/104-rank-three-four.md}{§\kern.08em104} это одновременно полный список при $n=3$ и $\dim L\le35$. В таблице $H=C_L(T)$, а $T$ выбирается в оболочке. Поэтому строки с $H=0$ здесь уместны. Всего получается одно семейство и 16 отдельных меток.
+\par
+{\small\begin{tabularx}{\linewidth}{@{}rrrYl@{}}
+\rowhead $\dim L$ & $d$ & $\dim H$ & Предлагаемые обычные классы & Основание\\
+7 &1&0& $W_1,H_2$ & \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/41-rank-three-zero.md}{§\kern.08em41}\\
+14 &2&0& Три указанных выше класса & \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/14-rank-three.md}{§\kern.08em14}\\
+16 &2&2& Семейство и четыре отдельные метки & \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/35-classification-sixteen.md}{§\kern.08em35}\\
+24 &3&3& $W(3;\mathbf 1)$ & \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/80-witt-parameters.md}{§\kern.08em80}\\
+28 &4&0& Два класса, $\dim E=31,34$ & \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/37-rank-three-28.md}{§\kern.08em37}\\
+30 &4&2& Два класса N и S & \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/94-classification30.md}{§\kern.08em94}\\
+31 &4&3& Два класса, $\lambda=0,1$ & \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/100-lift31.md}{§\kern.08em100}\\
+\bottomrule\end{tabularx}}
+\idea Случай $d=5,\dim L\le35$ означал бы $H=0$ вопреки теореме 15. При $d=4$ одни сечения дают модули над $\psl_4$, другие — центральные расширения. В размерности 31 восстанавливается дифференцирование с квадратом нуль и образом размерности 14, затем фильтрация со слоями $7,17,7$. Модель на нечётных формах при другом выборе тора совпадает с $\lambda=1$ (\href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/101-special31.md}{§\kern.08em101}).
+
+\claim{Утверждение 22}{Параметр размерности 16}
+У семейства из \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/35-classification-sixteen.md}{§\kern.08em35} параметр $b\in k\setminus\{0,1\}$ рассматривается по модулю
+\[
+ b,\quad 1+b,\quad 1/b,\quad 1/(1+b),\quad b/(1+b),\quad (1+b)/b .
+\]
+\idea Инвариантом служит неупорядоченная тройка $\{1,b,1+b\}$ с точностью до общего множителя. Перебор всех способов выбрать первые два элемента даёт эти шесть дробей, при специальных $b$ они могут совпадать.
+
+
+\pg{four}{08 \quad ЧЕТЫРЁХМЕРНЫЕ ВЕСА}{Классификация при равенстве d и r}
+В этом разделе $d=r=4$, $n>3$ и $C_E(T)=T$. Фиксируем $p=\dim J_i$ в общем положении. Здесь $p$ обозначает размерность, характеристика поля всегда равна двум.
+
+\claim{Теорема 23}{Случаи $p=2,3$}
+По \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/103-sections-four.md}{§\kern.08em103}, \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/113-global-summary.md}{§\kern.08em113}, \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/145-all-ranks.md}{§\kern.08em145} и \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/146-no-three.md}{§\kern.08em146} величина $p$ не превосходит трёх, случай $p=3$ исключается. При $p=2$ получаем $\dim H=3,\ \dim L=2^{n+2}-1$. Для каждого $n$ достаточно конечного числа типов с не более чем двумя свободными скалярами. Первые перечни обычных классов имеют вид
+\[
+\begin{array}{c|c|l}
+ n&\dim L&\text{пространство меток}\\\hline
+ 4&63&\{1,\ldots,8\}\sqcup k\\
+ 5&127&\{1,\ldots,26\}\sqcup k\sqcup k^2\\
+ 6&255&\{1,\ldots,60\}\sqcup 4k\sqcup 2k^2 .
+\end{array}
+\]
+Коэффициент перед $k^j$ означает число непересекающихся копий.
+\idea При $p=3$ несовместимы четыре ограничения на квадраты. При $p=2$ слои каждого веса имеют размеры $1,2,1$. Поправки задаются кубическим тождеством, затем классифицируются цепи Фробениуса и флаги. При $\dim L=63$ скаляр $\tau(L_t)=t$ из \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/120-switch-invariant.md}{§\kern.08em120} различает даже таблицы с одинаковыми рядами роста.
+
+\claim{Теорема 24}{Случай $p=1,\ n\ge5$}
+При условиях \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/147-plane-characters.md}{§\kern.08em147}, \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/203-branch-classification.md}{§\kern.08em203} имеем $\dim H=2,\ \dim L=2^{n+2}-2$. В размерности 126 получается 19 классов, из них 10 нильпотентного и 9 полупростого типа. В размерности 254 получаются 29 отдельных нильпотентных меток, одно семейство и 19 полупростых меток.
+\idea Выбор плоскости выделяет $\psl_4$ и 16-мерные модули. Нильпотентные характеры без общей прямой дают разбиения $n-2$ на три положительные части. При общей прямой существенны две формы и флаг. В полупростом случае используются отмеченная цепь и проективный бивектор с числами пар между блоками флага. Это классификация типов характеров, сами алгебры просты.
+
+\claim{Утверждение 25}{Исключение при $n=4,\ p=1$}
+При $\dim H=4$ в \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/149-orthogonal64.md}{§\kern.08em149} выделен один класс размерности 64. При $\dim H=2$ получены таблицы размерности 62 с возможными повторами (\href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/150-star-tensors.md}{§\kern.08em150}).
+\idea Ортогональная конфигурация допускает снятие параметра переключением. В размерности 62 при фиксированных модулях остаются один или два скаляра в зависимости от пропорциональности характеров.
+
+
+\pg{eight}{09 \quad ВОСЬМИМЕРНЫЕ ВЕСА}{Фильтрация и глобальные поднятия}
+Предполагаем полный носитель, $d=r=8$ и $C_E(T)=T$. Все формы $B_i^j$ при $j\ne0,i$ невырожденны. Для переноса на исходную ветвь при $n>3$ используется общее положение \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/215-eight-sections.md}{§\kern.08em215}.
+
+\claim{Теорема 26}{Ранг три}
+В \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/204-spin58.md}{§\kern.08em204}–\href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/214-classification59.md}{§\kern.08em214} выделены два обычных класса размерностей 58 и 59 с $\dim H=2,3$ соответственно.
+\idea В первом случае 26 операторов действуют на внешнем модуле размерности 32. Во втором случае выделяется специальный тор, восстанавливаются слои $3,16,21,16,3$ и вычисляется орбита допустимых поправок. Для устранения параметра меняют тор. Проверка 42 форм проводится уже в новом разложении.
+
+\claim{Теорема 27}{Серии и необходимая фильтрация}
+При $n\ge3$ построены модели размерностей $8\cdot2^n-6$ и $8\cdot2^n-5$ (\href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/218-eight-models.md}{§\kern.08em218}, \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/222-eight-growth.md}{§\kern.08em222}). При $n>3,\ p=2$ редукция \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/215-eight-sections.md}{§\kern.08em215}–\href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/217-eight-grading.md}{§\kern.08em217} приводит к $\dim H=3$ и второй размерности. Полученная градуированная оболочка имеет степени от $-2$ до $2$. По \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/220-quadric124.md}{§\kern.08em220}–\href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/221-eight-gluing.md}{§\kern.08em221} подъёмы определяются совместимыми поправками на сечениях ранга четыре.
+\idea В чётных весах размеры слоёв равны $1,6,1$, в нечётных — $4,4$. При фиксированной разметке на каждом локальном сечении остаётся одна квадрика в 12 переменных. Для склейки надо согласовать первые поправки, включая выходы в тор. Последующие поправки контролируются вычислением однородных когомологий.
+
+\claim{Теорема 28}{Одно глобальное условие}
+В обозначениях \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/230-eight-one-equation.md}{§\kern.08em230} берём $P=\F^{n-1}$ с выделенной меткой $1$, аддитивное вложение $\lambda:P\to k$, $\lambda_1=1$. На $P/\langle1\rangle$ берём аддитивные $\mu,\nu_0,\ldots,\nu_3$, квадратичную над $\F$ функцию $\sigma$ с $\sigma(0)=0$. Пишем $X=\lambda^2+\lambda$, $K(v)=v_0v_1+v_2v_3$. Требуется аддитивная функция $R$ с
+\[
+ \boxed{\quad K(\nu)+\sigma^2+\mu\sigma=XR .\quad}
+\]
+Все операции здесь поточечные. Для второй размерности берём $\mu\ne0$.
+\idea Квадрат чётного подъёма определяет $R$. После смены оси равенство на каждой тройке меток эквивалентно локальной квадрике. Подъёмы фильтрации и обычные классы различаются. При переходе к последним \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/232-eight-ordinary.md}{§\kern.08em232} даёт конечный тест сравнения.
+
+\gap{Для $p=1$ остаётся доказать необходимость фильтрации, для $p\ge3$ общей редукции к списку пока нет.}
+
+
+\pg{orbits}{10 \quad ОБЫЧНЫЕ ИЗОМОРФИЗМЫ}{Двенадцать классов в размерности 507}
+\claim{Теорема 29}{Число классов в образе построения}
+На квадрике для ранга четыре из \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/220-quadric124.md}{§\kern.08em220} получено три класса размерности 122 и три размерности 123 (\href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/226-ordinary-quadric.md}{§\kern.08em226}). При $\mu\ne0$ для рангов пять и шесть в образе теоремы 28 получено соответственно шесть и двенадцать классов размерностей 251 и 507 (\href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/237-rank5-six.md}{§\kern.08em237}, \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/243-rank6-twelve.md}{§\kern.08em243}). Для полноты при $p=2$ в исходной ветви дополнительно нужны \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/215-eight-sections.md}{§\kern.08em215}–\href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/217-eight-grading.md}{§\kern.08em217} и \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/220-quadric124.md}{§\kern.08em220}–\href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/221-eight-gluing.md}{§\kern.08em221}.
+\idea Для верхней оценки разрешённые смены фильтрации двигают $X$ и часть матрицы Фробениуса. После приведения в ранге шесть остаются не более восьми классов с нулевой поляризацией $\sigma$ и четырёх с ненулевой. Нижнюю оценку дают численные инварианты скобки.
+
+\claim{Лемма 30}{Разделяющие инварианты}
+В минимальной оболочке положим $P_0=L$, $P_{j+1}=P_j+\langle x^{[2]}:x\in P_j\rangle$ и
+\[
+ \begin{aligned}
+ g&=\dim(P_1/L),\qquad \psi_j=\codim_L K_j,\qquad j=1,2,\\
+ K_j&=\{x\in L\mid [x,y]^{[2^j]}\in P_{j-1}\text{ для всех }y\in L\},\\
+ a&=\dim\im\big(K_1\xrightarrow{\ad}\End(L/K_1)\big).
+ \end{aligned}
+\]
+Эти числа сохраняются обычным изоморфизмом. В двенадцати строках ниже прочерк означает, что значение $a$ для разделения не нужно.
+\par
+{\small\begin{tabularx}{\linewidth}{@{}Yrrrr@{\qquad}Yrrrr@{}}
+\rowhead Представитель & $g$ & $\psi_1$ & $\psi_2$ & $a$ & Представитель & $g$ & $\psi_1$ & $\psi_2$ & $a$\\
+$A(1,0,0)$ &1&8&8&—& $E_1$ &2&21&14&52\\
+$A(4,0,0)$ &1&12&12&—& $D_{\rm out}$ &2&21&14&54\\
+$C$ &1&14&14&—& $A(1,3,4)$ &3&19&0&—\\
+$A(2,0,0)$ &2&14&8&—& $A(2,3,4)$ &3&21&0&—\\
+$A(3,0,0)$ &2&14&12&—& $A^+(2,3,4)$ &3&22&0&—\\
+$A(1,2,3)$ &2&18&12&—& $B(2,3,2)$ &3&26&0&—\\
+\bottomrule\end{tabularx}}
+\idea Сопряжение переносит ограниченные оболочки. Проекция квадрата по модулю $L$ после извлечения квадратных корней линейна. Композиция со скобкой имеет радикал $K_1$, замкнутый относительно скобки по Якоби. Действие этой подалгебры на факторпространстве разделяет оставшуюся пару.
+
+\mnote{Здесь $A(a,b,c)$ имеет $\mu=f_a$, $\nu=(f_b,0,f_c,0)$, $\sigma=0$, где $f_j(i)=i^{2^j}+i$ на $\mathbb F_{32}$. При $A^+$ берётся $\sigma=\mu$. Остальные координаты даны в \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/243-rank6-twelve.md}{§\kern.08em243} и в записке II.}
+
+\gap{При $g=1,2,3$ получены $3,5,4$ класса. Прежняя гипотеза о девяти опровергнута уже нижней оценкой. Последовательность $3,6,12$ сама по себе не даёт формулы в больших рангах.}
+
+\pg{check}{11 \quad ДЛЯ ЭКСПЕРТИЗЫ}{Какие шаги определяют вывод}
+\textbf{Приоритет 1. Ранг три.} Проверить теорему 4 именно для $\mathfrak h$ исходной задачи и доказательство $\TR(L_*)=3$. Это два сравнительно коротких рассуждения, которые не зависят от классификации в ранге два. В задаче о $P_3$ отдельно важны переход от коцикла к фильтрации, сужение радикала на внешнем модуле и исключение $d\equiv2\bmod4$. Достаточность критерия одного сечения не даёт его существования.
+
+\textbf{Приоритет 2. Общий выбор тора.} Проверить неприводимость группы в \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/07-arbitrary-torus.md}{§\kern.08em07}–\href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/08-switching.md}{§\kern.08em08}, переход к полному линейному случаю в \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/28-orthogonal-pairs.md}{§\kern.08em28}–\href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/30-reduction.md}{§\kern.08em30} и триангулируемость в \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/72-centralizer.md}{§\kern.08em72}. Для ранга два наиболее чувствительны исключение нильпотентной части при $d=8$ (\href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/24-common-kernel.md}{§\kern.08em24}–\href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/25-endpoint.md}{§\kern.08em25}) и распознавание последней модели.
+
+\textbf{Приоритет 3. Изоморфизмы.} Для $d=r=4$ проверить восстановление фильтрации, исчерпывающий характер замен и отсутствие слияния типов (\href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/108-cubic-quotient.md}{§\kern.08em108}, \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/116-unmarking.md}{§\kern.08em116}, \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/145-all-ranks.md}{§\kern.08em145}, \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/198-semi-completeness.md}{§\kern.08em198}). Для $d=r=8$ разделить три задачи. Сначала проверить существование фильтрации \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/215-eight-sections.md}{§\kern.08em215}–\href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/217-eight-grading.md}{§\kern.08em217}, затем точность локальных вычислений и склейки \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/213-rigidity59.md}{§\kern.08em213}, \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/220-quadric124.md}{§\kern.08em220}–\href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/221-eight-gluing.md}{§\kern.08em221}, наконец перенос параметров и доминантность \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/235-rank5-frames.md}{§\kern.08em235}, \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/240-rank6-movement.md}{§\kern.08em240}–\href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/241-rank6-upper.md}{§\kern.08em241}. Нижняя оценка 12 в ранге шесть допускает отдельную проверку.
+
+\textbf{Приоритет 4. Сопоставление с литературой.} Особо полезна сверка обозначений $H_2$ с \bref{GG}, а также идентификация классов размерностей 30, 31, 58 и 59 с известными реализациями. Отдельная метка в списке не означает приоритета конструкции.
+
+\sect{Что осталось открытым}
+Универсальная граница для $P_3$, все тонкие орбиты, большие кратности при нильпотентном действии $H$, случаи $r<d$ вне разобранных подсемейств, необходимость фильтрации при $d=r=8,\ p=1$ и ветвь $p\ge3$. При $p=2$ ещё нужен общий подсчёт орбит в рангах выше шести. Полная классификация и полнота всех серий с конечным числом исключений не установлены.
+
+\sect{Как проверить исходные материалы}
+Номера § относятся к файлам \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/classification-process/README.md}{classification-process}. Ссылки закреплены за состоянием \ttx{f2333285} до добавления отчётов. Первые четыре исследования ранга три находятся в разделе \href{https://github.com/thelemey/lie-algebra-char-2-classification/tree/f2333285451b63ab2ff5817395ba7be13dc725a1/\%D0\%A2\%D0\%BE\%D1\%80\%D0\%B0\%D0\%BB\%D1\%8C\%D0\%BD\%D1\%8B\%D0\%B9\%20\%D1\%80\%D0\%B0\%D0\%BD\%D0\%B3\%203}{«Торальный ранг 3»}. Локальная рукопись о $d=18$ учитывается отдельно. Каталог \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/\%D0\%A1\%D0\%B2\%D0\%BE\%D0\%B4\%D0\%BA\%D0\%B0\%20\%D1\%82\%D0\%B5\%D0\%BA\%D1\%83\%D1\%89\%D0\%B8\%D1\%85\%20\%D1\%80\%D0\%B5\%D0\%B7\%D1\%83\%D0\%BB\%D1\%8C\%D1\%82\%D0\%B0\%D1\%82\%D0\%BE\%D0\%B2/Lie_char2_RU.html}{Lie\_char2\_RU.html} и архив \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/f2333285451b63ab2ff5817395ba7be13dc725a1/\%D0\%A1\%D0\%B2\%D0\%BE\%D0\%B4\%D0\%BA\%D0\%B0\%20\%D1\%82\%D0\%B5\%D0\%BA\%D1\%83\%D1\%89\%D0\%B8\%D1\%85\%20\%D1\%80\%D0\%B5\%D0\%B7\%D1\%83\%D0\%BB\%D1\%8C\%D1\%82\%D0\%B0\%D1\%82\%D0\%BE\%D0\%B2/Lie_char2_checks.zip}{Lie\_char2\_checks.zip} содержат таблицы и программы проверок.
+
+\mnote{Численные проверки удостоверяют конкретные матрицы, равенства и ранги. Полнота редукций, равенство орбит над алгебраическим замыканием и оценки для произвольных параметров требуют математического чтения.}
+
+\pg{refs0}{ИСТОЧНИКИ 1 / 2}{Ранг, примеры и вычислительные списки}
+\mnote{Код каждой позиции ведёт к статье, препринту или библиографической записи. Указатель объединяет источники, использованные на разных этапах проекта. Для [GGA] использовано изложение [Q].}
+{\fontsize{10.7}{13.1}\selectfont\setlength{\parskip}{5.5pt}
+\par\hangindent=16mm\noindent\makebox[16mm][l]{\hypertarget{bib-Q}{}\href{https://web.osu.cz/~Zusmanovich/questions/grishkov-questions.pdf}{\textsf{\textbf{Q}}}}P. Zusmanovich, Questions about simple Lie algebras in characteristic 2 by Alexander Grishkov (2021).
+\par\hangindent=16mm\noindent\makebox[16mm][l]{\hypertarget{bib-PR}{}\href{https://www.mathnet.ru/eng/im1535}{\textsf{\textbf{PR}}}}А. А. Премет, О подалгебрах Картана p-алгебр Ли (1986).
+\par\hangindent=16mm\noindent\makebox[16mm][l]{\hypertarget{bib-SK}{}\href{https://dspace.kpfu.ru/xmlui/handle/net/133351}{\textsf{\textbf{SK}}}}S. Skryabin, Toral Rank One Simple Lie Algebras of Low Characteristics, J. Algebra 200 (1998), 650–700.
+\par\hangindent=16mm\noindent\makebox[16mm][l]{\hypertarget{bib-GR}{}\href{https://users.ime.usp.br/~grishkov/papers/sk.pdf}{\textsf{\textbf{GR}}}}A. Grishkov, On the toral rank of simple Lie algebra over a field of characteristic 2.
+\par\hangindent=16mm\noindent\makebox[16mm][l]{\hypertarget{bib-GG}{}\href{https://pdfs.semanticscholar.org/7ae2/38bb99067ef868723a7beba9f5b6be48711b.pdf}{\textsf{\textbf{GG}}}}A. Grichkov, M. Guerreiro, On simple Lie algebras of dimension seven over fields of characteristic 2 (2010), 93–107.
+\par\hangindent=16mm\noindent\makebox[16mm][l]{\hypertarget{bib-GGA}{}\href{https://doi.org/10.1007/s40863-020-00180-6}{\textsf{\textbf{GGA}}}}A. Grishkov, M. Guerreiro, W. F. de Araujo, On the classification of simple Lie algebras of dimension seven over fields of characteristic 2 (2020).
+\par\hangindent=16mm\noindent\makebox[16mm][l]{\hypertarget{bib-GZ}{}\href{https://arxiv.org/abs/1410.3645}{\textsf{\textbf{GZ}}}}A. Grishkov, P. Zusmanovich, Deformations of current Lie algebras. I. Small algebras in characteristic 2 (2017).
+\par\hangindent=16mm\noindent\makebox[16mm][l]{\hypertarget{bib-GGRZ}{}\href{https://arxiv.org/abs/2104.01400}{\textsf{\textbf{GGRZ}}}}A. Grishkov, H. Guzzo Jr., M. Rasskazova, P. Zusmanovich, On simple 15-dimensional Lie algebras in characteristic 2.
+\par\hangindent=16mm\noindent\makebox[16mm][l]{\hypertarget{bib-VL}{}\href{https://doi.org/10.1112/S1461157000001248}{\textsf{\textbf{VL}}}}M. Vaughan-Lee, Simple Lie Algebras of Low Dimension Over GF(2) (2006).
+\par\hangindent=16mm\noindent\makebox[16mm][l]{\hypertarget{bib-EI}{}\href{https://www.sciencedirect.com/science/article/pii/S0747717110000805}{\textsf{\textbf{EI}}}}B. Eick, Some new simple Lie algebras in characteristic 2 (2010).
+\par\hangindent=16mm\noindent\makebox[16mm][l]{\hypertarget{bib-EM}{}\href{https://doi.org/10.46298/cm.10193}{\textsf{\textbf{EM}}}}B. Eick, T. Moede, Computing subalgebras and Z/2-gradings of simple Lie algebras over finite fields (2022).
+\par\hangindent=16mm\noindent\makebox[16mm][l]{\hypertarget{bib-CSS}{}\href{https://arxiv.org/pdf/2207.01094}{\textsf{\textbf{CSS}}}}D. Cushing, G. W. Stagg, D. I. Stewart, A Prolog assisted search for new simple Lie algebras.
+\par\hangindent=16mm\noindent\makebox[16mm][l]{\hypertarget{bib-DB}{}\href{https://github.com/cushydom88/simple-lie-algebras/tree/f98fbf2eff538a74a8868272863040f851e96144}{\textsf{\textbf{DB}}}}Cushing, Stagg, Stewart. Приложение с матрицами и таблицами.
+\par\hangindent=16mm\noindent\makebox[16mm][l]{\hypertarget{bib-BE}{}\href{https://arxiv.org/abs/1510.02289}{\textsf{\textbf{BE}}}}T. Brough, B. Eick, Graded Lie algebras of Cartan type in characteristic 2.
+\par}
+\pg{refs1}{ИСТОЧНИКИ 2 / 2}{Конструкции и структурные результаты}
+\mnote{Анонсы, препринты и тексты авторов отделены от доказательств проекта. Объём использования отдельных работ указан в references.csv исходного каталога.}
+{\fontsize{10.7}{13.1}\selectfont\setlength{\parskip}{5.5pt}
+\par\hangindent=16mm\noindent\makebox[16mm][l]{\hypertarget{bib-PA}{}\href{https://doi.org/10.33044/revuma.1555}{\textsf{\textbf{PA}}}}C. R. Payares Guevara, F. A. Arias Amaya, Classical simple Lie 2-algebras of odd toral rank and a contragredient Lie 2-algebra of toral rank 4 (2021).
+\par\hangindent=16mm\noindent\makebox[16mm][l]{\hypertarget{bib-BPQ}{}\href{https://arxiv.org/abs/2406.07554}{\textsf{\textbf{BPQ}}}}G. Benitez, C. R. Payares Guevara, E. O. Quintero Vanegas, Lie 2-algebras of toral rank 3 (версия 2026).
+\par\hangindent=16mm\noindent\makebox[16mm][l]{\hypertarget{bib-ST}{}\href{https://msp.org/pjm/1961/11-3/pjm-v11-n3-p28-p.pdf}{\textsf{\textbf{ST}}}}R. Steinberg, Automorphisms of classical Lie algebras (1961).
+\par\hangindent=16mm\noindent\makebox[16mm][l]{\hypertarget{bib-BM}{}\href{https://homepage.univie.ac.at/dietrich.burde/papers/burde_67_modular.pdf}{\textsf{\textbf{BM}}}}D. Burde, W. Moens, A Zassenhaus conjecture and CPA-structures on simple modular Lie algebras.
+\par\hangindent=16mm\noindent\makebox[16mm][l]{\hypertarget{bib-AMM}{}\href{https://arxiv.org/abs/1402.2212}{\textsf{\textbf{AMM}}}}P. Alberca, D. Martín, C. Martín, Inner derivations of exceptional Lie algebras in prime characteristic.
+\par\hangindent=16mm\noindent\makebox[16mm][l]{\hypertarget{bib-WK}{}\href{https://www.diva-portal.org/smash/get/diva2\%3A390756/FULLTEXT01.pdf}{\textsf{\textbf{WK}}}}S. Bouarroudj, P. Grozman, D. Leites, Classification of finite dimensional modular Lie superalgebras with indecomposable Cartan matrix (2009).
+\par\hangindent=16mm\noindent\makebox[16mm][l]{\hypertarget{bib-BLLS}{}\href{https://arxiv.org/abs/1301.2781}{\textsf{\textbf{BLLS}}}}S. Bouarroudj, A. Lebedev, D. Leites, I. Shchepochkina, Lie algebra deformations in characteristic 2 (2015).
+\par\hangindent=16mm\noindent\makebox[16mm][l]{\hypertarget{bib-KKC}{}\href{https://arxiv.org/abs/1812.11213}{\textsf{\textbf{KKC}}}}А. В. Кондратьева, М. И. Кузнецов, Н. Г. Чебочко, Non-alternating Hamiltonian Lie algebras in characteristic 2. I.
+\par\hangindent=16mm\noindent\makebox[16mm][l]{\hypertarget{bib-K3}{}\href{https://arxiv.org/abs/2101.00398}{\textsf{\textbf{K3}}}}А. В. Кондратьева, Non-alternating Hamiltonian Lie algebras in three variables.
+\par\hangindent=16mm\noindent\makebox[16mm][l]{\hypertarget{bib-KK25}{}\href{https://doi.org/10.15507/2079-6900.27.202501.25-33}{\textsf{\textbf{KK25}}}}А. В. Кондратьева, М. И. Кузнецов, Фундаментальные представления ортогональной алгебры Ли и новые простые подалгебры неальтернирующих гамильтоновых алгебр Ли (2025).
+\par\hangindent=16mm\noindent\makebox[16mm][l]{\hypertarget{bib-LW}{}\href{https://arxiv.org/abs/1409.4310}{\textsf{\textbf{LW}}}}B. Lancellotti, Th. Weigel, The projective indecomposable modules for the restricted Zassenhaus algebras in characteristic 2.
+\par\hangindent=16mm\noindent\makebox[16mm][l]{\hypertarget{bib-PU}{}\href{https://pure.manchester.ac.uk/ws/portalfiles/portal/66045052/FULL_TEXT.PDF\#page=136}{\textsf{\textbf{PU}}}}T. Purslow. Maximal Subalgebras of the Exceptional Lie Algebras in Low Characteristic. PhD thesis, Manchester, 2018. Prop. 5.3.3, Appendix B.4.
+\par\hangindent=16mm\noindent\makebox[16mm][l]{\hypertarget{bib-STR}{}\href{https://api.pageplace.de/preview/DT0400.9783110197945_A19083985/preview-9783110197945_A19083985.pdf}{\textsf{\textbf{STR}}}}H. Strade. Simple Lie Algebras over Fields of Positive Characteristic. I. Structure Theory. De Gruyter, 2004. Lemma 1.2.6.
+\par}
+\end{document}
