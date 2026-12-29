@@ -893,3 +893,13 @@ import LieCharTwo
 #print axioms LieCharTwo.Quadric124.diag_two
 #print axioms LieCharTwo.Quadric124.dimensions
 #print axioms LieCharTwo.Quadric124.complete_point
+#print axioms LieCharTwo.ActionRank.mem_rad
+#print axioms LieCharTwo.ActionRank.lie_mem
+#print axioms LieCharTwo.ActionRank.act_apply
+#print axioms LieCharTwo.ActionRank.mem_ker_act
+#print axioms LieCharTwo.ActionRank.first_zero
+#print axioms LieCharTwo.ActionRank.ker_first
+#print axioms LieCharTwo.ActionRank.second_zero
+#print axioms LieCharTwo.ActionRank.mem_stack
+#print axioms LieCharTwo.ActionRank.rank_stack
+#print axioms LieCharTwo.ActionRank.act_lie

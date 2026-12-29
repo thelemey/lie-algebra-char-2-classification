@@ -77,3 +77,4 @@ import LieCharTwo.SemiRealization
 import LieCharTwo.SemiRecovery
 import LieCharTwo.SemiModels
 import LieCharTwo.Quadric124
+import LieCharTwo.ActionRank
