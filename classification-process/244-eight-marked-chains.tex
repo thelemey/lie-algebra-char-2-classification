@@ -1,0 +1,90 @@
+% !TeX program = xelatex
+% Сборка xelatex, два запуска. Внешние таблицы не нужны.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,mathtools,booktabs,array,longtable,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{DejaVu Serif}}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\definecolor{bluegreen}{HTML}{02625C}
+\definecolor{navy}{HTML}{163240}
+\hypersetup{colorlinks=true,urlcolor=bluegreen,linkcolor=bluegreen,bookmarksopen=true}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{5em}
+\rightskip=0pt plus 2em\relax\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{bluegreen}\bfseries АЛГЕБРЫ ЛИ\enspace / \enspace ХАРАКТЕРИСТИКА 2}
+\fancyhead[R]{\small\sffamily\color{navy}Исследовательская записка 244}
+\fancyfoot[L]{\small\sffamily\color{navy}30 декабря 2026 г.\enspace •\enspace Для проверки}
+\fancyfoot[R]{\sffamily\color{bluegreen}\bfseries\thepage}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}}
+\newcommand{\real}[1]{#1}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2ex}{1ex}{\sffamily\LARGE\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.6ex}{0.7ex}{\sffamily\large\bfseries\color{bluegreen}}}
+\makeatother
+\setcounter{secnumdepth}{-1}
+\begin{document}
+\color{navy}
+\section{244. Полулинейные цепи с одной отметкой}\label{ux43fux43eux43bux443ux43bux438ux43dux435ux439ux43dux44bux435-ux446ux435ux43fux438-ux441-ux43eux434ux43dux43eux439-ux43eux442ux43cux435ux442ux43aux43eux439}
+
+Поле \(k\) алгебраически замкнуто, его характеристика равна 2. Цель этой записки --- решить задачу линейной алгебры, возникшую в \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/240-rank6-movement.md}{240} и \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/241-rank6-upper.md}{241}, без ограничений на ранг. Никакая гипотеза о классификации алгебр Ли в доказательство не входит.
+
+\subsection{1. Два типа данных}\label{ux434ux432ux430-ux442ux438ux43fux430-ux434ux430ux43dux43dux44bux445}
+
+Пусть \(\dim U=h\), \(0\ne W\subset U\), \(\pi:U\to U/W\), \(T:U\to U/W\) аддитивно и \(T(cu)=c^2 T(u)\). Предположим \[
+ W\subseteq Z\subseteq U,\quad T(Z)\subseteq\pi Z\quad\Longrightarrow\quad Z=U. \tag{1}
+\] Добавим один из двух наборов меток.
+
+\begin{itemize}
+\tightlist
+\item
+  Тип 0. Отмечаем \(0\ne m\in W\).
+\item
+  Тип 1. Отмечаем \(0\ne m\in W\) с \(T(m)=0\) и класс \(e\bmod km\ne0\), удовлетворяющий \(T(e)=\pi e\).
+\end{itemize}
+
+Изоморфизм --- линейная биекция \(U\to U'\) с естественной совместимостью на факторах, переносящая все данные. В типе 1 уравнение для \(e\) не зависит от выбора представителя.
+
+\textbf{Теорема 1.} В типе \(\delta=0,1\) полный инвариант есть разбиение числа \(h-\delta\) на \(s=\dim W-\delta\) положительных частей с одним отмеченным \textbf{значением} части. Равные части при отметке не различаются. Ответ тот же, если \(m\) задан с точностью до ненулевого множителя. В типе 1 класс \(e\) при этом не надо масштабировать.
+
+\subsection{2. Построение цепей и их длин}\label{ux43fux43eux441ux442ux440ux43eux435ux43dux438ux435-ux446ux435ux43fux435ux439-ux438-ux438ux445-ux434ux43bux438ux43d}
+
+\textbf{Лемма 2.} Существует базис \(u_{i,t}\), \(0\le t<b_i\), в котором начала \(u_{i,0}\) дают базис \(W\), а \[
+ T(u_{i,t})=\pi u_{i,t+1}\quad(t+1<b_i),\qquad T(u_{i,b_i-1})=0. \tag{2}
+\]
+
+\textbf{Доказательство.} Если \(W=U\), все длины равны единице. Иначе в \(U'=U/W\) берём \(W'=T(W)\) и \(T'(\pi u)=T(u)\bmod W'\). Это корректно, так как поле совершенно. Условие (1) переходит на фактор по взятию полного прообраза, в частности \(W'\ne0\). По индукции выбираем цепи в \(U'\).
+
+Для каждого начала цепи в \(U'\) выбираем его прообраз при \(T|_W\) и ставим перед этой цепью. Каждый вектор цепи из \(U'\) поднимаем в \(U\) и корректируем добавкой из \(W\) так, чтобы его \(T\) был в точности следующим вектором в \(U'\) либо нулём на конце. Ошибка принадлежит \(W'=T(W)\), а поправки независимы, поскольку следующий вектор нужен лишь по модулю \(W\). Базис ядра \(T|_W\) даёт оставшиеся единичные цепи. Полученные векторы образуют базис по построению и биективности квадрата на \(k\). Это доказывает (2).
+
+\textbf{Лемма 3.} Положим \(J_0=0\) и \(J_{a+1}=\pi^{-1}T(J_a)\). Тогда \[
+ \dim J_a=\sum_i\min(a,b_i).
+\] В частности, число цепей длины не меньше \(a\) равно \(\dim J_a-\dim J_{a-1}\).
+
+\textbf{Доказательство.} В базисе (2) пространство \(J_a\) состоит из первых \(a\) мест всех цепей с обрезанием по длине. Это видно индукцией. Если \(\phi\) есть любое полулинейное поднятие \(T\), то \(J_{a+1}=W+\phi J_a\). Поднятие не обязано быть обратимым.
+
+\subsection{3. Перенос отметки}\label{ux43fux435ux440ux435ux43dux43eux441-ux43eux442ux43cux435ux442ux43aux438}
+
+В цепях (2) допустимы произвольные обратимые смешивания цепей одной длины с матрицей \(G\) на началах и покоординатными степенями \(G^{(2^t)}\) на месте \(t\). Из цепи длины \(b\) в другую длины \(c\le b\) действует сдвиг базиса \[
+ u_{i,t}\longmapsto u_{i,t}+z^{2^t}u_{j,t}\quad(0\le t<c)
+\] при неизменных остальных векторах. При \(t=c-1\) совместимость следует из нулевого выхода короткой цепи. Эти преобразования достаточны для приведения.
+
+\textbf{Доказательство теоремы 1 в типе 0.} В разложении \(m\) по началам выбираем наибольшую длину \(\ell\) с ненулевым коэффициентом. Смешиванием цепей этой длины оставляем одно начало с коэффициентом 1. Сдвигами убираем все более короткие вклады. Значение длины инвариантно, поскольку \[
+ \ell=\min\{a\ge1:\phi^a m\in J_a\}. \tag{3}
+\] В самом деле, при замене поднятия разность \(a\)-х итераций лежит в \(J_a\) по индукции. В цепном поднятии с нулевым концом \(\phi^a m\) имеет только координаты на месте \(a\), не входящие в \(J_a\), пока не закончилась последняя активная цепь.
+
+\textbf{Доказательство в типе 1.} По \(T(m)=0\) вектор \(m\) лежит в пространстве единичных цепей. Выделим одну из них с началом \(m\). Вектор \(e\) по модулю \(km\) имеет единственную запись на остальных цепях \[
+ e=\sum_{i}\sum_{t=0}^{b_i-1} c_i^{\,2^t}u_{i,t}\pmod{km}. \tag{4}
+\] Это ровно уравнение \(T(e)=\pi e\) покоординатно. Матрицы и сдвиги выше, действующие только на оставшихся цепях, приводят столбец \((c_i)\) точно так же, как в типе 0. Получаем сумму всех мест одной цепи длины \(\ell\). Здесь \[
+ \ell=\min\{a\ge1:e\in J_a\}. \tag{5}
+\] Формула корректна по модулю \(km\), так как \(m\in J_1\). Удаление одной единичной цепи уменьшает на единицу и размерность, и число цепей. В обоих типах любые требуемые длины и отметка реализуются в (2). Условие (1) очевидно из построения цепей. Теорема доказана.
+
+\subsection{4. Подсчёт}\label{ux43fux43eux434ux441ux447ux451ux442}
+
+\textbf{Следствие 4.} При ровно \(s\) оставшихся цепях производящая функция по \(h\) равна \[
+ C_{s,\delta}(x)=\frac{x^{s+\delta}}{(1-x)\prod_{j=1}^{s-1}(1-x^j)}. \tag{6}
+\] Действительно, убираем отмеченную часть и оставляем произвольное разбиение на \(s-1\) частей. Убранная длина даёт множитель \(x/(1-x)\), единичная цепь в типе 1 даёт \(x^\delta\). Обратно, вставленная длина и есть отмеченное значение даже при совпадении с другой частью.
+
+\textbf{Область применения.} В обозначениях 240 для \(\omega=0\) требуется \(W=V\), без автоматического присоединения \(\phi m\). Для \(\omega\ne0\) требуется \(W=D\). Тогда \(X\in W\) цикличен, что даёт (1), а в типе 1 равенства \(\phi m,\phi e+e\in W\) дают требуемые условия. Теорема сама по себе классифицирует полулинейные данные. Для обычных алгебр Ли надо доказать переносимость этих данных, установить мощность слоя и проверить реализацию.
+
+\end{document}
