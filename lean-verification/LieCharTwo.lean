@@ -173,3 +173,7 @@ import LieCharTwo.PlaneFrame
 import LieCharTwo.PlaneRecognition
 import LieCharTwo.PlaneSection
 import LieCharTwo.PlaneQuotient
+import LieCharTwo.PlaneRows
+import LieCharTwo.PlaneEven
+import LieCharTwo.PlaneRadical
+import LieCharTwo.SpecialFactor
