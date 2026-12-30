@@ -1,0 +1,135 @@
+% !TeX program = xelatex
+% Сборка xelatex, два запуска. Внешние таблицы не нужны.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,mathtools,booktabs,array,longtable,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{DejaVu Serif}}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\definecolor{bluegreen}{HTML}{02625C}
+\definecolor{navy}{HTML}{163240}
+\hypersetup{colorlinks=true,urlcolor=bluegreen,linkcolor=bluegreen,bookmarksopen=true}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{5em}
+\rightskip=0pt plus 2em\relax\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{bluegreen}\bfseries АЛГЕБРЫ ЛИ\enspace / \enspace ХАРАКТЕРИСТИКА 2}
+\fancyhead[R]{\small\sffamily\color{navy}Исследовательская записка 274}
+\fancyfoot[L]{\small\sffamily\color{navy}30 декабря 2026 г.\enspace •\enspace Для проверки}
+\fancyfoot[R]{\sffamily\color{bluegreen}\bfseries\thepage}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}}
+\newcommand{\real}[1]{#1}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2ex}{1ex}{\sffamily\LARGE\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.6ex}{0.7ex}{\sffamily\large\bfseries\color{bluegreen}}}
+\makeatother
+\setcounter{secnumdepth}{-1}
+\begin{document}
+\color{navy}
+\section{274. Все ненулевые пятикоординатные характеры и их орбиты}\label{ux432ux441ux435-ux43dux435ux43dux443ux43bux435ux432ux44bux435-ux43fux44fux442ux438ux43aux43eux43eux440ux434ux438ux43dux430ux442ux43dux44bux435-ux445ux430ux440ux430ux43aux442ux435ux440ux44b-ux438-ux438ux445-ux43eux440ux431ux438ux442ux44b}
+
+Сохраняем обозначения \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/272-five-characters.md}{272}. Поле \(k\) алгебраически замкнуто характеристики 2. В каждой из двух таблиц \(S=A,B\) рассмотрим пятимерное пространство \[
+ P=\left\{\chi=\alpha\ell_0+\sum_{j=2}^4\beta_j\ell_j+\sigma\ell_{59}\right\},
+ \qquad \beta=(\beta_2,\beta_3,\beta_4).
+\]
+
+\textbf{Теорема 1 с конечной проверкой.} Пространство \(P\) инвариантно относительно полной группы обычных автоморфизмов \(S\). Орбиты ненулевых характеров в \(P\) имеют следующий вид. \[
+\begin{array}{c|l|l}
+ S&\text{условие}&\text{представитель}\\ \hline
+ A&\beta=0&\ell_{59}\\
+ A&\beta\ne0&\ell_4+\ell_{59}\\ \hline
+ B&\sigma=0&\ell_0\\
+ B&\sigma\ne0&\sigma\ell_{59}
+\end{array}
+\] В последней строке разным \(\sigma\) соответствуют разные орбиты. В первой строке при \(\beta=0\) требуется \((\alpha,\sigma)\ne(0,0)\), в третьей исключается нулевой характер.
+
+\textbf{Теорема 2.} При каждом \(0\ne\chi\in P\) минимальная размерность ненулевого модуля с этим характером равна 128. В размерности 128 имеются ровно два класса модулей, простых и взаимно двойственных. Для каждого из них \[
+ \dim\operatorname{Hom}_S(\bigwedge^2Y,S)=1 .
+\] Каждая ненулевая скобка даёт простую алгебру Ли. Имеются ровно два продолжения с точностью до изоморфизма, тождественного на \(S\).
+
+Для строки \(B,\sigma=0\) теорема 2 использует результат \(B\simeq L_0\) из \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/265-classification124.md}{265}, включая его предпосылки. Теорема 1 и остальные случаи теоремы 2 не требуют этого отождествления. Характер \(0\) не рассматривается.
+
+\subsection{1. Четыре дополнительных семейства автоморфизмов}\label{ux447ux435ux442ux44bux440ux435-ux434ux43eux43fux43eux43bux43dux438ux442ux435ux43bux44cux43dux44bux445-ux441ux435ux43cux435ux439ux441ux442ux432ux430-ux430ux432ux442ux43eux43cux43eux440ux444ux438ux437ux43cux43eux432}
+
+В \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/orbits274.py}{orbits274.py} выписаны четыре матрицы \(C\) для преобразований \[
+ G(t)=I+t\operatorname{ad}x+t^2 C .
+\] Для каждого столбца проверяется \(G(t)^2=I\), для каждой пары \(G(t)[u,v]=[G(t)u,G(t)v]\) над \(\mathbb F_8[t]\). В следующей таблице указано полное изменение координат обратного образа характера. Остальные координаты не меняются. \[
+\begin{array}{c|l|l}
+ S&x&\text{замена}\\ \hline
+ A&e_0+3e_{122}&\sigma\mapsto\sigma+t\alpha\\
+ A&e_{26}&\alpha\mapsto\alpha+t\sigma\\
+ B&e_1+4e_{91}&\beta_4\mapsto\beta_4+5t\alpha\\
+ B&e_{10}+3e_{81}&\beta_3\mapsto\beta_3+2t\sigma
+\end{array} \tag{1}
+\] Коэффициенты --- коды 260. Для поиска \(C\) решалось линейное уравнение \(\delta C(u,v)=[[x,u],[x,v]]\) вместе с \(C^*P=0\), \(Cx=0\) и коммутированием с \(\operatorname{ad}x\). Коэффициенты третьей и четвёртой степеней проверялись отдельно. Для доказательства достаточно выписанных матриц.
+
+В \(A\) получаем \(\operatorname{SL}_2(k)\) на паре \((\alpha,\sigma)\). При \(\beta\ne0\) добавления к \(\alpha\) из леммы 1 записки 272 сопряжением дают также произвольное добавление к \(\sigma\). Вместе с действием \(\operatorname{SL}_3(k)\) это даёт транзитивность на каждом из двух указанных множеств. Их не может склеить никакой автоморфизм по рангам 10 и 14 из 272.
+
+В \(B\) имеем все элементарные прибавления на четвёрке \((\alpha,\beta)\) и все сдвиги этой четвёрки на произвольный вектор, умноженный на \(\sigma\). В частности, при \(\sigma=0\) группа транзитивна на ненулевых четвёрках. При \(\sigma\ne0\) она транзитивна на каждом фиксированном уровне.
+
+Пока установлена транзитивность подгрупп. Для полной группы докажем внутреннее определение \(P\) и инвариантность самого числа \(\sigma\) в \(B\).
+
+\subsection{2. Подпространство, определяемое скобкой}\label{ux43fux43eux434ux43fux440ux43eux441ux442ux440ux430ux43dux441ux442ux432ux43e-ux43eux43fux440ux435ux434ux435ux43bux44fux435ux43cux43eux435-ux441ux43aux43eux431ux43aux43eux439}
+
+В любой алгебре \(S\) обозначим \[
+ \begin{aligned}
+ (\delta C)(x,y)&=C[x,y]+[Cx,y]+[x,Cy],\\
+ Q_u(x,y)&=[[u,x],[u,y]],\\
+ J&=\{u\in S:Q_u\in\operatorname{im}\delta\},\qquad R=J^\perp\subset S^* .
+ \end{aligned}
+\] Здесь перпендикуляр означает аннулятор. Как в §2 записки 265, \[
+ Q_{u+v}+Q_u+Q_v=\delta((\operatorname{ad}u)(\operatorname{ad}v)).
+\] Следовательно, класс \(Q_u\) по модулю \(\operatorname{im}\delta\) полулинеен по Фробениусу. Пространства \(J,R\) определяются обычной скобкой и переносятся при всяком изоморфизме.
+
+\href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/intrinsic274.py}{Проверка intrinsic274.py} вычисляет \(R\) следующим образом. Диагонализуются действия \(6e_7+7e_8,e_8,e_9,z\). На каждой из трёх таблиц \(A,B,L_0\) проверяются размеры компонент и совместимость полученной двоичной градуировки со скобкой. Для каждого однородного \(u\) отображение \(Q_u\) имеет вес нуль. Поэтому для решения \(\delta C=\sum t_i Q_{u_i}\) в однородном базисе достаточно эндоморфизмов веса нуль. После исключения переменных \(C\) извлекаются покоординатные квадратные корни коэффициентов оставшихся строк на \(t_i\). Эти строки порождают \(R\), поскольку \(t_i\) --- квадраты координат искомого вектора.
+
+Для всех трёх таблиц проверяется устойчивость \(R\) относительно двойственного действия \(J\). Равносильно этому \([J,J]\subset J\). Получены размеры \[
+\begin{array}{c|rrr}
+ &A&B&L_0\\ \hline
+ \dim J&113&110&110\\
+ \dim R&11&14&14
+\end{array}
+\]
+
+\subsection{3. Внутреннее определение пяти координат в A}\label{ux432ux43dux443ux442ux440ux435ux43dux43dux435ux435-ux43eux43fux440ux435ux434ux435ux43bux435ux43dux438ux435-ux43fux44fux442ux438-ux43aux43eux43eux440ux434ux438ux43dux430ux442-ux432-a}
+
+Для \(A\) проверяется \(P\subset R\) и устойчивость \(P\) под \(J\). На шестимерном факторе \(R/P\) линейная оболочка операторов действия имеет размерность 12, порождённая ими ассоциативная алгебра --- 36. Последнее число получено добавлением произведений найденных матриц на исходные образующие до стабилизации ранга. Следовательно, эта алгебра равна \(\operatorname{End}(R/P)\) и фактор прост даже после расширения поля.
+
+Всякое пятимерное \(J\)-устойчивое подпространство в \(R\) проектируется в нуль, так как его образ не может быть всем шестимерным фактором. Значит, \(P\) --- единственное такое подпространство. Это доказывает инвариантность относительно всех автоморфизмов.
+
+\subsection{4. Внутренний флаг в B и L₀}\label{ux432ux43dux443ux442ux440ux435ux43dux43dux438ux439-ux444ux43bux430ux433-ux432-b-ux438-lux2080}
+
+Пусть \(\mathcal A\) --- ассоциативная алгебра в \(\operatorname{End}(R)\), линейно порождённая непустыми произведениями операторов действия \(J\). Положим \[
+ N=\{X\in\mathcal A:\operatorname{tr}(XY)=0
+                   \text{ для всех }Y\in\mathcal A\},
+ \qquad P_4=\bigcap_{X\in N}\ker X\subset R.
+\] Эти определения используют только скобку. Не требуется отождествлять \(N\) с радикалом Якобсона. На \(B\) и \(L_0\) соответственно получены одни и те же размеры \[
+\begin{array}{c|r}
+ \text{линейная оболочка действий }J&50\\
+ \dim\mathcal A&132\\
+ \text{ранг следовой формы}&68\\
+ \dim N&64\\
+ \dim P_4&4
+\end{array}
+\] В \(B\) непосредственная проверка даёт \(P_4=\langle\ell_0,\ell_2,\ell_3,\ell_4\rangle\). В \(L_0\) в \(P_4\) входит ненулевая форма \[
+ f_{59}+f_{90}+f_{105}+f_{111}. \tag{2}
+\] Это именно строка \(L_0\) из \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/270-modules128.md}{270}.
+
+Для \(B\) положим \(K=P_4^\perp\subset B\). Проверяются равенства \[
+ [J,K]=P^\perp,\qquad
+ \dim[J,K]=119,\qquad
+ [J,J]=J\cap\ker f_{59},\qquad \dim[J,J]=109 .
+\] Тем самым \(P\) определяется внутренне. Кроме того, \(J\) замкнуто по ограниченному квадрату и \[
+ f_{59}(y^{[2]})=f_{59}(y)^2,\qquad y\in J.
+\] Достаточно проверить на базисе \(J\), поскольку \(f_{59}\) исчезает на \([J,J]\). Квадраты выражаются из квадратов присоединённых матриц по нулевому центру \(B\).
+
+Следовательно, \(J/[J,J]\) --- одномерный тор. Любой обычный автоморфизм \(B\) сохраняет квадрат по нулевому центру. На этом торе он действует тождественно, поскольку ненулевой коэффициент должен удовлетворять \(c^2=c\). Так как \(P_4\) обнуляется на \(J\), имеем \(\chi|_J=\sigma f_{59}|_J\). Отсюда полная инвариантность \(\sigma\) даже без фиксации \(F\) и \(z\). Теорема 1 доказана.
+
+\subsection{5. Завершение классификации модулей}\label{ux437ux430ux432ux435ux440ux448ux435ux43dux438ux435-ux43aux43bux430ux441ux441ux438ux444ux438ux43aux430ux446ux438ux438-ux43cux43eux434ux443ux43bux435ux439}
+
+При \(\sigma\ne0\) применима \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/272-five-characters.md}{272}. В \(A\) обе ненулевые орбиты имеют представителей с этим свойством. Остаётся \(B\) при \(0\ne\chi\in P_4\).
+
+Изоморфизм \(B\simeq L_0\) из 265 переводит \(P_4\) в соответствующее пространство \(L_0\) по §4. Обратный образ (2) ненулевой и лежит в \(P_4\) таблицы \(B\). По транзитивности из §1 можно дополнительно подобрать автоморфизм \(B\), переводящий этот обратный образ в заданный \(\chi\). Поэтому достаточна классификация на прямой (2) из 270. Перенос через изоморфизм сохраняет размерность, неприводимость, двойственность, пространство эквивариантных скобок и Якоби. Поскольку после переноса фиксируется одна и та же алгебра \(S\), различие двух отмеченных продолжений также сохраняется. Это доказывает теорему 2.
+
+\textbf{Воспроизведение.} После 272 выполнить \texttt{python3\ -B\ orbits274.py} и \texttt{python3\ -B\ intrinsic274.py}. Обе программы используют исходные таблицы проекта. Проверка 265 нужна для переноса в последнем абзаце. Вопрос об обычных изоморфизмах полных продолжений разобран отдельно.
+
+\end{document}
