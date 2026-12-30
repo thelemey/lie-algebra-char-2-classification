@@ -997,3 +997,9 @@ import LieCharTwo
 #print axioms LieCharTwo.PairCount.table
 #print axioms LieCharTwo.PairCount.both
 #print axioms LieCharTwo.PairCount.both_table
+#print axioms LieCharTwo.CentreBound.wedge_rank
+#print axioms LieCharTwo.CentreBound.line_bound
+#print axioms LieCharTwo.CentreBound.full
+#print axioms LieCharTwo.CentreBound.polarization
+#print axioms LieCharTwo.CentreBound.codes
+#print axioms LieCharTwo.CentreBound.bound

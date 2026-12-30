@@ -84,3 +84,4 @@ import LieCharTwo.EightEquation
 import LieCharTwo.PairMinor
 import LieCharTwo.PairFlags
 import LieCharTwo.PairCount
+import LieCharTwo.CentreBound
