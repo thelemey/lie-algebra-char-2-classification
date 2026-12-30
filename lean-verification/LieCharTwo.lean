@@ -156,3 +156,4 @@ import LieCharTwo.SpecialVector
 import LieCharTwo.SpecialShift
 import LieCharTwo.SpecialGrading
 import LieCharTwo.SpecialDerivation
+import LieCharTwo.SpecialPencil

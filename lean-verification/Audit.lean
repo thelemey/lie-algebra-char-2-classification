@@ -1602,3 +1602,14 @@ import LieCharTwo
 #print axioms LieCharTwo.SpecialDerivation.preserve
 #print axioms LieCharTwo.SpecialDerivation.center
 #print axioms LieCharTwo.SpecialDerivation.tor
+#print axioms LieCharTwo.SpecialPencil.transfer
+#print axioms LieCharTwo.SpecialPencil.pair_i
+#print axioms LieCharTwo.SpecialPencil.d_pair
+#print axioms LieCharTwo.SpecialPencil.delta_pair
+#print axioms LieCharTwo.SpecialPencil.old
+#print axioms LieCharTwo.SpecialPencil.calc_label
+#print axioms LieCharTwo.SpecialPencil.moved
+#print axioms LieCharTwo.SpecialPencil.nil
+#print axioms LieCharTwo.SpecialPencil.adj
+#print axioms LieCharTwo.SpecialPencil.pencil
+#print axioms LieCharTwo.SpecialPencil.sum
