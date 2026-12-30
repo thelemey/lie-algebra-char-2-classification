@@ -1800,3 +1800,10 @@ import LieCharTwo
 #print axioms LieCharTwo.OddLayers.odd_mem
 #print axioms LieCharTwo.OddLayers.make
 #print axioms LieCharTwo.OddLayers.construct
+#print axioms LieCharTwo.OddGlobal.on_blocks
+#print axioms LieCharTwo.OddGlobal.ym
+#print axioms LieCharTwo.OddGlobal.stab
+#print axioms LieCharTwo.OddGlobal.um
+#print axioms LieCharTwo.OddGlobal.faithful
+#print axioms LieCharTwo.OddGlobal.kernel
+#print axioms LieCharTwo.OddGlobal.exact_action

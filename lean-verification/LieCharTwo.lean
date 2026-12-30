@@ -190,3 +190,4 @@ import LieCharTwo.OddStabilizer
 import LieCharTwo.OddBrackets
 import LieCharTwo.WeightBlocks
 import LieCharTwo.OddLayers
+import LieCharTwo.OddGlobal
