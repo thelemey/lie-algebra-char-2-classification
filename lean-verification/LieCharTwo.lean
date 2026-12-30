@@ -182,3 +182,6 @@ import LieCharTwo.Note209
 import LieCharTwo.SpinScalar
 import LieCharTwo.SpinPair
 import LieCharTwo.SpinLift
+import LieCharTwo.OddNeighbors
+import LieCharTwo.OddAction
+import LieCharTwo.OddRigid
