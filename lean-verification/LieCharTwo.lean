@@ -364,3 +364,5 @@ import LieCharTwo.EvenPlane
 import LieCharTwo.PlaneCharacter
 import LieCharTwo.WeylBridge
 import LieCharTwo.WeylBasis
+import LieCharTwo.SpinCore
+import LieCharTwo.CoreComm

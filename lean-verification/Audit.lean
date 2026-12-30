@@ -2786,3 +2786,10 @@ import LieCharTwo
 #print axioms LieCharTwo.WeylBasis.square
 #print axioms LieCharTwo.WeylBasis.commute
 #print axioms LieCharTwo.WeylBasis.equivalent
+#print axioms LieCharTwo.SpinCore.shift
+#print axioms LieCharTwo.SpinCore.irreducible
+#print axioms LieCharTwo.SpinCore.compare
+#print axioms LieCharTwo.CoreComm.zero
+#print axioms LieCharTwo.CoreComm.one
+#print axioms LieCharTwo.CoreComm.killed
+#print axioms LieCharTwo.CoreComm.impossible
