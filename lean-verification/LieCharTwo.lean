@@ -265,3 +265,6 @@ import LieCharTwo.FourCycle
 import LieCharTwo.FourValues
 import LieCharTwo.FourGauge
 import LieCharTwo.FourExact
+import LieCharTwo.FirstPolar
+import LieCharTwo.FirstClass
+import LieCharTwo.FirstRank

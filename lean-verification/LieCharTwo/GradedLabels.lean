@@ -24,9 +24,8 @@ variable (q : Atlas G p X) (j : J G t) (ha : G.χ a t = 1)
 local notation "E" => range (N i)
 variable (u v : range (N i))
 
-theorem proportional (l : J G t) : ∃ c : k, ∀ u v, B G p q l u v = c * B G p q j u v := by
-  by_cases e : j = l
-  · subst l; exact ⟨1,fun u v => (one_mul _).symm⟩
+include p in
+theorem pencil_free (l : J G t) (e : j ≠ l) : PencilLabels.Free i (j.val+i) l.val := by
   have al := odd G p.data j.property.2 p.data.torus.2.1 rfl
   have jl : Pair j.val l.val := ⟨j.property.1,l.property.1,fun h => e (Subtype.ext h)⟩
   have ij := (even G p.data j.property.1 j.property.2).1
@@ -35,7 +34,12 @@ theorem proportional (l : J G t) : ∃ c : k, ∀ u v, B G p q l u v = c * B G p
     have g := line (PencilTwist.flip ij) rfl
     exact ⟨ij.1,g.1.2.1,il.2.1,g.1.2.2,fun e => zero_ne_one (l.property.2.symm.trans (e ▸ al)),il.2.2,
       by rw [add_left_comm,PencilSwitch.cancel,add_zero]; exact jl.2.2⟩
-  refine ⟨d (j.val+i) l.val,fun u v => ?_⟩
+  exact f
+
+theorem pencil_scale (l : J G t) (e : j ≠ l) (u v : E) :
+    B G p q l u v = d (j.val+i) l.val * B G p q j u v := by
+  have al := odd G p.data j.property.2 p.data.torus.2.1 rfl
+  have f := pencil_free G p j l e
   let a := j.val+i
   let w : W a := ⟨Z G p q a v,wt G p q al v⟩
   have g : (w : L) ∈ (range (N a)).map (W a).subtype := by
@@ -50,6 +54,11 @@ theorem proportional (l : J G t) : ∃ c : k, ∀ u v, B G p q l u v = c * B G p
   have h := G.add _ (GradedPair.tor G p q al u v) j.val i
   rw [GradedPair.van G p q al u v,eq_comm,← eq_neg_iff_add_eq_zero,PencilTable.minus] at h
   exact (GradedForm.eval G p q l al u v).symm.trans (r.trans (congrArg (_ * ·) (h.symm.trans (GradedForm.eval G p q j al u v))))
+
+theorem proportional (l : J G t) : ∃ c : k, ∀ u v, B G p q l u v = c * B G p q j u v := by
+  by_cases e : j = l
+  · subst l; exact ⟨1,fun u v => (one_mul _).symm⟩
+  exact ⟨d (j.val+i) l.val,pencil_scale G p q j l e⟩
 
 structure Label (j : J G t) (w : L) : Prop where
   tor : w ∈ W 0
