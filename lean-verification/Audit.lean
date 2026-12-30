@@ -1460,3 +1460,11 @@ import LieCharTwo
 #print axioms LieCharTwo.PencilZero.good
 #print axioms LieCharTwo.PencilZero.note207
 #print axioms LieCharTwo.PencilZero.unique
+#print axioms LieCharTwo.Note207.value
+#print axioms LieCharTwo.Note207.preserve
+#print axioms LieCharTwo.Note207.tor
+#print axioms LieCharTwo.Note207.homogeneous
+#print axioms LieCharTwo.Note207.leibniz
+#print axioms LieCharTwo.Note207.nil
+#print axioms LieCharTwo.Note207.for_base
+#print axioms LieCharTwo.Note207.note
