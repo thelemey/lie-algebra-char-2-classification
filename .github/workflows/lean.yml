@@ -47,7 +47,7 @@ jobs:
       - name: Operator identities in the revised Note 207
         run: lake env python3 ci.py build LieCharTwo.PencilEvaluations LieCharTwo.PencilImage LieCharTwo.PencilPolarization
       - name: Pencils, special torus and odd weights (206–211)
-        run: lake env python3 ci.py build LieCharTwo.Note208 LieCharTwo.SpecialPoint LieCharTwo.SpecialNil LieCharTwo.PlaneEven LieCharTwo.PlaneRegular LieCharTwo.PlaneRadical LieCharTwo.GradedAlt LieCharTwo.GradedDerived
+        run: lake env python3 ci.py build LieCharTwo.Note208 LieCharTwo.SpecialPoint LieCharTwo.SpecialNil LieCharTwo.PlaneEven LieCharTwo.PlaneRegular LieCharTwo.PlaneRadical LieCharTwo.GradedTable
       - name: Spectral certificates (257)
         run: lake env python3 ci.py build LieCharTwo.SixSpectrum
       - name: Characters and centralizers
@@ -61,7 +61,7 @@ jobs:
       - name: Large weight case
         run: lake env python3 ci.py build LieCharTwo.CenterThree
       - name: Absolute toral rank two (23–26)
-        run: lake env python3 ci.py build LieCharTwo.ClassificationTwo LieCharTwo.Note210
+        run: lake env python3 ci.py build LieCharTwo.ClassificationTwo LieCharTwo.Note211
       - name: Chains, profiles and counting
         run: lake env python3 ci.py build LieCharTwo.SemiModels LieCharTwo.SemiCounts LieCharTwo.PairCount
       - name: Remaining modules and the aggregate import

@@ -217,3 +217,5 @@ import LieCharTwo.GradedEven
 import LieCharTwo.GradedOuter
 import LieCharTwo.GradedScale
 import LieCharTwo.GradedDerived
+import LieCharTwo.GradedTable
+import LieCharTwo.Note211

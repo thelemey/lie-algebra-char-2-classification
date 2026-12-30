@@ -1969,3 +1969,7 @@ import LieCharTwo
 #print axioms LieCharTwo.GradedDerived.dimension
 #print axioms LieCharTwo.GradedDerived.proper
 #print axioms LieCharTwo.GradedDerived.nonzero
+#print axioms LieCharTwo.GradedTable.table
+#print axioms LieCharTwo.GradedTable.exists_table
+#print axioms LieCharTwo.Note211.recover
+#print axioms LieCharTwo.Note211.note
