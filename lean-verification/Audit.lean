@@ -1855,3 +1855,7 @@ import LieCharTwo
 #print axioms LieCharTwo.OddMoves.comp
 #print axioms LieCharTwo.OddMoves.square
 #print axioms LieCharTwo.OddMoves.normalize
+#print axioms LieCharTwo.OddTransport.pair
+#print axioms LieCharTwo.OddTransport.cover
+#print axioms LieCharTwo.OddTransport.invol
+#print axioms LieCharTwo.OddTransport.shift
