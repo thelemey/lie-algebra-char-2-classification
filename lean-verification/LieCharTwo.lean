@@ -373,3 +373,6 @@ import LieCharTwo.ProportionalForms
 import LieCharTwo.PartForms
 import LieCharTwo.MomentScale
 import LieCharTwo.MomentGlue
+import LieCharTwo.PlaneData
+import LieCharTwo.PlaneBits
+import LieCharTwo.PlaneLie
