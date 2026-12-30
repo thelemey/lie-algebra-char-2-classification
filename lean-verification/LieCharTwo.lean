@@ -96,3 +96,5 @@ import LieCharTwo.GeneralRank
 import LieCharTwo.CubicTorus
 import LieCharTwo.PackedEight
 import LieCharTwo.SixSpectrum
+import LieCharTwo.CubicCriterion
+import LieCharTwo.WeightIdeals
