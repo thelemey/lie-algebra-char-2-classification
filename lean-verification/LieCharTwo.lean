@@ -147,3 +147,4 @@ import LieCharTwo.CentralLie
 import LieCharTwo.CentralSpace
 import LieCharTwo.CentralBlocks
 import LieCharTwo.CentralRadical
+import LieCharTwo.CentralLocal

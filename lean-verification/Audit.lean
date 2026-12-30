@@ -1533,3 +1533,10 @@ import LieCharTwo
 #print axioms LieCharTwo.CentralRadical.component
 #print axioms LieCharTwo.CentralRadical.coordinates
 #print axioms LieCharTwo.CentralRadical.heisenberg
+#print axioms LieCharTwo.CentralLocal.diagonal
+#print axioms LieCharTwo.CentralLocal.sep
+#print axioms LieCharTwo.CentralLocal.square
+#print axioms LieCharTwo.CentralLocal.exterior
+#print axioms LieCharTwo.CentralLocal.dims
+#print axioms LieCharTwo.CentralLocal.test
+#print axioms LieCharTwo.CentralLocal.all
