@@ -362,3 +362,5 @@ import LieCharTwo.PlaneParity
 import LieCharTwo.PlaneSquares
 import LieCharTwo.EvenPlane
 import LieCharTwo.PlaneCharacter
+import LieCharTwo.WeylBridge
+import LieCharTwo.WeylBasis

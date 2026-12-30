@@ -2774,3 +2774,15 @@ import LieCharTwo
 #print axioms LieCharTwo.PlaneCharacter.scalar
 #print axioms LieCharTwo.PlaneCharacter.nonzero
 #print axioms LieCharTwo.PlaneCharacter.character
+#print axioms LieCharTwo.WeylBridge.formula
+#print axioms LieCharTwo.WeylBridge.fixed
+#print axioms LieCharTwo.WeylBridge.gain
+#print axioms LieCharTwo.WeylBridge.keep
+#print axioms LieCharTwo.WeylBridge.exist
+#print axioms LieCharTwo.WeylBridge.bijective
+#print axioms LieCharTwo.WeylBridge.scalar
+#print axioms LieCharTwo.WeylBasis.pairs
+#print axioms LieCharTwo.WeylBasis.qp
+#print axioms LieCharTwo.WeylBasis.square
+#print axioms LieCharTwo.WeylBasis.commute
+#print axioms LieCharTwo.WeylBasis.equivalent
