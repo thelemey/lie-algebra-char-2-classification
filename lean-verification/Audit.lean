@@ -2174,3 +2174,9 @@ import LieCharTwo
 #print axioms LieCharTwo.FilteredLift.initial
 #print axioms LieCharTwo.FilteredLift.skip
 #print axioms LieCharTwo.FilteredLift.lift
+#print axioms LieCharTwo.RelativeMaps.derive
+#print axioms LieCharTwo.RelativeMaps.admissible
+#print axioms LieCharTwo.RelativeMaps.parity
+#print axioms LieCharTwo.RelativeMaps.odd
+#print axioms LieCharTwo.RelativeMaps.relative
+#print axioms LieCharTwo.RelativeMaps.no_toral_rows

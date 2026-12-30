@@ -253,3 +253,4 @@ import LieCharTwo.Corrections
 import LieCharTwo.FilteredDefect
 import LieCharTwo.FilteredOrder
 import LieCharTwo.FilteredLift
+import LieCharTwo.RelativeMaps
