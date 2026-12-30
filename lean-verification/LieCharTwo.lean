@@ -231,3 +231,9 @@ import LieCharTwo.SparseChange
 import LieCharTwo.TorusChart
 import LieCharTwo.TorusCert
 import LieCharTwo.ModelChart59
+import LieCharTwo.ModelJacobi59A
+import LieCharTwo.ModelJacobi59B
+import LieCharTwo.ModelJacobi59C
+import LieCharTwo.ModelJacobi59D
+import LieCharTwo.ModelJacobi59E
+import LieCharTwo.ModelJacobi59F
