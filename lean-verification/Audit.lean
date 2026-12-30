@@ -1403,3 +1403,11 @@ import LieCharTwo
 #print axioms LieCharTwo.PencilMaximum.origin
 #print axioms LieCharTwo.PencilMaximum.empty
 #print axioms LieCharTwo.PencilMaximum.maximize
+#print axioms LieCharTwo.PencilIsotropic.root
+#print axioms LieCharTwo.PencilIsotropic.paired
+#print axioms LieCharTwo.PencilIsotropic.last
+#print axioms LieCharTwo.PencilIsotropic.singular
+#print axioms LieCharTwo.PencilIsotropic.polar
+#print axioms LieCharTwo.PencilIsotropic.scale
+#print axioms LieCharTwo.PencilIsotropic.witness
+#print axioms LieCharTwo.PencilIsotropic.direction
