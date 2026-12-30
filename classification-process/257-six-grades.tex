@@ -1,0 +1,90 @@
+% !TeX program = xelatex
+% Сборка xelatex, два запуска. Внешние таблицы не нужны.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,mathtools,booktabs,array,longtable,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{DejaVu Serif}}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\definecolor{bluegreen}{HTML}{02625C}
+\definecolor{navy}{HTML}{163240}
+\hypersetup{colorlinks=true,urlcolor=bluegreen,linkcolor=bluegreen,bookmarksopen=true}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{5em}
+\rightskip=0pt plus 2em\relax\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{bluegreen}\bfseries АЛГЕБРЫ ЛИ\enspace / \enspace ХАРАКТЕРИСТИКА 2}
+\fancyhead[R]{\small\sffamily\color{navy}Исследовательская записка 257}
+\fancyfoot[L]{\small\sffamily\color{navy}30 декабря 2026 г.\enspace •\enspace Для проверки}
+\fancyfoot[R]{\sffamily\color{bluegreen}\bfseries\thepage}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}}
+\newcommand{\real}[1]{#1}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2ex}{1ex}{\sffamily\LARGE\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.6ex}{0.7ex}{\sffamily\large\bfseries\color{bluegreen}}}
+\makeatother
+\setcounter{secnumdepth}{-1}
+\begin{document}
+\color{navy}
+\section{257. Шестислойная градуировка простой алгебры размерности 59}\label{ux448ux435ux441ux442ux438ux441ux43bux43eux439ux43dux430ux44f-ux433ux440ux430ux434ux443ux438ux440ux43eux432ux43aux430-ux43fux440ux43eux441ux442ux43eux439-ux430ux43bux433ux435ux431ux440ux44b-ux440ux430ux437ux43cux435ux440ux43dux43eux441ux442ux438-59}
+
+Работаем над алгебраически замкнутым полем характеристики 2. Пусть \(S\) --- таблица \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/212-model59.md}{212}. Для построения фильтрации берём подалгебру \(D\) из \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/256-eight-squares.md}{256}, заданную явными векторами (6). Их вычисление имеет смысл независимо от существования глобальной алгебры с \(p=3\).
+
+\textbf{Теорема с конечной проверкой.} В \(S\) имеется максимальная подалгебра коразмерности 7. Для соответствующей фильтрации градуированная алгебра \(G\) проста, ограничена и имеет размеры однородных компонент \[
+ \begin{array}{c|rrrrrr}
+ i&-2&-1&0&1&2&3\\ \hline
+ \dim G_i&1&6&15&16&15&6 .
+ \end{array} \tag{1}
+\] Отрицательная часть есть семимерная алгебра Гейзенберга, а действие \(G_0\) на \(G_{-1}\) точно и неприводимо. При использовании \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/214-classification59.md}{214} получается обычный изоморфизм \(G\simeq S\). В частности, (1) реализуется как настоящая целочисленная градуировка \(S\). Расщепление конкретной исходной фильтрации этим не утверждается.
+
+\subsection{1. Восстановление по подалгебре}\label{ux432ux43eux441ux441ux442ux430ux43dux43eux432ux43bux435ux43dux438ux435-ux43fux43e-ux43fux43eux434ux430ux43bux433ux435ux431ux440ux435}
+
+Определим подпространства \[
+ F_{-2}=S,\, F_{-1}=D+[S,D],\, F_0=N_S(D),
+ \, F_{i+1}=\{x\in F_i:[x,F_{-1}]\subset F_i\}\quad(i\ge0).
+\] Воспроизводимый расчёт \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/grading59.py}{grading59.py} использует \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/squares59.py}{squares59.py} и его зависимости. Все ранги берутся над тем же \(\mathbb F_8\). Нормализатор и каждый следующий член вычисляются ядром линейной карты по скобкам с базисом указанного пространства. Получаются \[
+ \begin{gathered}
+ (\dim F_i)_{i=-2}^4=(59,58,52,37,21,6,0),\\
+ F_0=N_S(F_{-1}),\qquad [F_0,F_0]=D .
+ \end{gathered}
+\] Проверены все включения \([F_i,F_j]\subset F_{i+j}\), со стабилизацией на \(S\) слева и на нуле справа. Программа выбирает дополнительные векторы в \(F_i\) к \(F_{i+1}\) последовательно по линейной независимости. Скобка представителей по модулю следующего члена задаёт таблицу \(G=\operatorname{gr}_F S\).
+
+\subsection{2. Простота и максимальность}\label{ux43fux440ux43eux441ux442ux43eux442ux430-ux438-ux43cux430ux43aux441ux438ux43cux430ux43bux44cux43dux43eux441ux442ux44c}
+
+Матрица размерностей \([G_i,G_j]\) в порядке (1) равна \[
+ \begin{pmatrix}
+ 0&0&1&6&14&6\\
+ 0&1&6&15&16&15\\
+ 1&6&14&16&15&6\\
+ 6&15&16&15&6&0\\
+ 14&16&15&6&0&0\\
+ 6&15&6&0&0&0
+ \end{pmatrix}.
+\] Кроме этих рангов, для \(i=-1,0,1,2,3\) проверена инъективность \(G_i\to\operatorname{Hom}(G_{-1},G_{i-1})\). При \(i=-1\) это невырожденность формы со значениями в \(G_{-2}\). Матрицы действия \(G_0\) на \(G_{-1}\) порождают ассоциативную алгебру размерности 36. Проверка последовательно домножает базисные произведения на образующие вплоть до стабилизации. Отсюда неприводимость даже после расширения поля.
+
+Любой ненулевой градуированный идеал последовательными скобками с \(G_{-1}\) достигает \(G_{-2}\). Первая строка даёт весь \(G_{-1}\) по скобке с \(G_1\). Вторая строка теперь даёт компоненты \(0,1,2\), а скобка степеней 1 и 2 даёт последнюю компоненту. Для произвольного идеала берём его градуированный идеал по фильтрации суммами старших степеней. Размерность не меняется. Тем самым \(G\) проста.
+
+Пусть подалгебра в \(S\) строго содержит \(F_0\). Тогда в её градуированной подалгебре вместе со всеми неотрицательными степенями появляется ненулевой отрицательный вектор. Из степени \(-2\) получаем степень \(-1\) посредством \(G_1\). Из ненулевой части степени \(-1\) получаем всю её по неприводимости, а затем и степень \(-2\). Значит, исходная подалгебра совпадает с \(S\).
+
+\subsection{3. Возврат к той же модели}\label{ux432ux43eux437ux432ux440ux430ux442-ux43a-ux442ux43eux439-ux436ux435-ux43cux43eux434ux435ux43bux438}
+
+Для каждого базисного \(x\) в \(G\) программа выражает \((\operatorname{ad}x)^2\) через 59 внутренних действий. Нулевой центр обеспечивает однозначность. По поляризации \(G\) ограничена. В полученном базисе, начиная с нуля, возьмём \[
+ \begin{aligned}
+ x={}&5e_3+7e_6+5e_9+4e_{12}+2e_{34}+5e_{36}+2e_{40}\\
+    &+4e_{42}+5e_{43}+6e_{45}+5e_{49}+7e_{51}+3e_{54}+e_{57}.
+ \end{aligned}
+\] Цифры --- коды поля 212. Проверяются \(x^{[8]}=x\) и независимость \(x,x^{[2]},x^{[4]}\). Их оболочка есть тор \(T\). Собственные пространства \(\operatorname{ad}x\) с индексами \(0,\ldots,7\) имеют размерности \(3,8,8,8,8,8,8,8\). Нулевое совпадает с \(T\). Для каждой пары различных ненулевых индексов собственное значение скобки векторов первого пространства на втором даёт форму ранга 8. Оно вычисляется действием на первом ненулевом базисном векторе второго пространства.
+
+Тор имеет наибольшую размерность. На открытом множестве около \(x\) централизатор элемента имеет размерность не более трёх. Если бы существовал тор размерности четыре, то в нём существовал бы элемент с четырьмя независимыми последовательными ограниченными степенями по определителю Мура. Их независимость также открыта в \(G\). Два непустых открытых множества должны пересекаться, но все эти степени лежат в централизаторе самого элемента. Противоречие.
+
+Итак, применим результат 214, дающий \(G\simeq S\). Само построение и проверка простоты в пунктах 1--2 от этого результата не зависят.
+
+\subsection{4. Однородные центральные расширения}\label{ux43eux434ux43dux43eux440ux43eux434ux43dux44bux435-ux446ux435ux43dux442ux440ux430ux43bux44cux43dux44bux435-ux440ux430ux441ux448ux438ux440ux435ux43dux438ux44f}
+
+Для тривиальных коэффициентов градуируем коцепи по сумме степеней входов. В прямом вычислении комплекса получаем \[
+ \begin{array}{c|rrrrrr}
+ w&-1&0&1&2&3&4\\ \hline
+ \dim H^2_w(G,k)&4&1&4&6&4&1 .
+ \end{array} \tag{2}
+\] В прочих степенях нуль. Программа группирует переменные \(c(x_i,x_j)\) по \(w\), накладывает полные уравнения коцикла и вычитает \(\dim G_w\) по совершенности. Сумма равна 20, как в независимом расчёте для исходного тора в 253.
+
+\end{document}
