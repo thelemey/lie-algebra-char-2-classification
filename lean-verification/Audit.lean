@@ -2216,3 +2216,14 @@ import LieCharTwo
 #print axioms LieCharTwo.FourValues.vanish
 #print axioms LieCharTwo.FourValues.factor
 #print axioms LieCharTwo.FourValues.low_value
+#print axioms LieCharTwo.FourGauge.order
+#print axioms LieCharTwo.FourGauge.relative
+#print axioms LieCharTwo.FourGauge.correct
+#print axioms LieCharTwo.FourGauge.raise
+#print axioms LieCharTwo.FourExact.onOdd
+#print axioms LieCharTwo.FourExact.onEven
+#print axioms LieCharTwo.FourExact.remove
+#print axioms LieCharTwo.FourExact.finish
+#print axioms LieCharTwo.FourExact.exact_at
+#print axioms LieCharTwo.FourExact.four
+#print axioms LieCharTwo.FourExact.comparison

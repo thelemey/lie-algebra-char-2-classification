@@ -263,3 +263,5 @@ import LieCharTwo.FourPair
 import LieCharTwo.FourShift
 import LieCharTwo.FourCycle
 import LieCharTwo.FourValues
+import LieCharTwo.FourGauge
+import LieCharTwo.FourExact
