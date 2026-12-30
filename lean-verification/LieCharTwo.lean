@@ -281,3 +281,4 @@ import LieCharTwo.MatrixGrid
 import LieCharTwo.MatrixScalars
 import LieCharTwo.TwoCycle
 import LieCharTwo.TwoCoords
+import LieCharTwo.MatrixSystem

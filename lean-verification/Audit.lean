@@ -2321,3 +2321,7 @@ import LieCharTwo
 #print axioms LieCharTwo.TwoCoords.residue
 #print axioms LieCharTwo.TwoCoords.slot_value
 #print axioms LieCharTwo.TwoCoords.value
+#print axioms LieCharTwo.MatrixSystem.diagonal
+#print axioms LieCharTwo.MatrixSystem.compare
+#print axioms LieCharTwo.MatrixSystem.reduce
+#print axioms LieCharTwo.MatrixSystem.difference
