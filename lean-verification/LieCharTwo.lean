@@ -126,3 +126,4 @@ import LieCharTwo.PencilLocal
 import LieCharTwo.PencilJacobi
 import LieCharTwo.PencilSmall
 import LieCharTwo.PencilRange
+import LieCharTwo.PencilOmega

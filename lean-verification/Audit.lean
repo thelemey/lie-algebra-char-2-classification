@@ -1376,3 +1376,16 @@ import LieCharTwo
 #print axioms LieCharTwo.PencilRange.inject
 #print axioms LieCharTwo.PencilRange.identity
 #print axioms LieCharTwo.PencilRange.coeff
+#print axioms LieCharTwo.PencilOmega.self
+#print axioms LieCharTwo.PencilOmega.exists_pairing
+#print axioms LieCharTwo.PencilOmega.eval
+#print axioms LieCharTwo.PencilOmega.nd
+#print axioms LieCharTwo.PencilOmega.rest
+#print axioms LieCharTwo.PencilOmega.adj
+#print axioms LieCharTwo.PencilOmega.change
+#print axioms LieCharTwo.PencilOmega.dual
+#print axioms LieCharTwo.PencilOmega.isotropic
+#print axioms LieCharTwo.PencilOmega.comm
+#print axioms LieCharTwo.PencilOmega.norm
+#print axioms LieCharTwo.PencilOmega.edge
+#print axioms LieCharTwo.PencilOmega.obstruction
