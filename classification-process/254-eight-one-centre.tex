@@ -1,0 +1,89 @@
+% !TeX program = xelatex
+% Сборка xelatex, два запуска. Внешние таблицы не нужны.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,mathtools,booktabs,array,longtable,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{DejaVu Serif}}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\definecolor{bluegreen}{HTML}{02625C}
+\definecolor{navy}{HTML}{163240}
+\hypersetup{colorlinks=true,urlcolor=bluegreen,linkcolor=bluegreen,bookmarksopen=true}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{5em}
+\rightskip=0pt plus 2em\relax\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{bluegreen}\bfseries АЛГЕБРЫ ЛИ\enspace / \enspace ХАРАКТЕРИСТИКА 2}
+\fancyhead[R]{\small\sffamily\color{navy}Исследовательская записка 254}
+\fancyfoot[L]{\small\sffamily\color{navy}30 декабря 2026 г.\enspace •\enspace Для проверки}
+\fancyfoot[R]{\sffamily\color{bluegreen}\bfseries\thepage}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}}
+\newcommand{\real}[1]{#1}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2ex}{1ex}{\sffamily\LARGE\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.6ex}{0.7ex}{\sffamily\large\bfseries\color{bluegreen}}}
+\makeatother
+\setcounter{secnumdepth}{-1}
+\begin{document}
+\color{navy}
+\section{254. При одномерных скобках нулевая компонента двумерна}\label{ux43fux440ux438-ux43eux434ux43dux43eux43cux435ux440ux43dux44bux445-ux441ux43aux43eux431ux43aux430ux445-ux43dux443ux43bux435ux432ux430ux44f-ux43aux43eux43cux43fux43eux43dux435ux43dux442ux430-ux434ux432ux443ux43cux435ux440ux43dux430}
+
+\textbf{Теорема.} В условиях \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/215-eight-sections.md}{215} при \(n\ge4\), \(d=r=8\) и \(p=\dim[X_i,X_i]=1\) в общем положении имеем \[
+ \boxed{\dim H=2,\qquad \dim L=8\cdot2^n-6.}
+\] Всякое совершенное трёхмерное сечение на таком торе совпадает со своей проекцией в \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/204-spin58.md}{58-мерную модель}. Доказательство использует теорему \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/205-unique58.md}{205} о модели и её 32-мерном модуле. Существование полной фильтрации при \(p=1\) здесь не предполагается.
+
+\subsection{1. Четыре направления}\label{ux447ux435ux442ux44bux440ux435-ux43dux430ux43fux440ux430ux432ux43bux435ux43dux438ux44f}
+
+По пункту 3 записки 215 имеются аддитивные представители \(h_i\) прямых \(J_i\), форма \(\beta(i,j)=j(h_i)\) знакопеременна и её ранг равен \(\dim H\). На любых двух различных ненулевых двоичных индексах её значение ненулевое. Пусть ранг не меньше четырёх. Фиксируем плоскость \(P=\langle i,j\rangle\). После исключения этой невырожденной пары остаётся ненулевая знакопеременная форма. Выберем двоичные \(a,b\) с ненулевым спариванием их проекций в ортогональное дополнение. Значит, на \(\langle i,j,a,b\rangle\) форма имеет ранг четыре.
+
+Положим \(H_P=kh_i+kh_j\). Подалгебра \(S=H_P+\sum_{v\in P\setminus0}X_v\) есть простая 26-мерная алгебра из 205. Для \(c=a,b,a+b\) положим \(W_c=\bigoplus_{v\in P}X_{c+v}\). Проекция на тройку \(P+\langle c\rangle\) отождествляет \(S+W_c\) по модулю центрального направления с таблицей 204. Точнее, в совершенном сечении к этой сумме добавляется прямая, порождённая \[
+ z_c=h_c-\operatorname{pr}_{H_P}h_c,\qquad
+ i(z_c)=j(z_c)=0 ,
+\] где проекция определяется последними двумя условиями. Действительно, \(H_{P+\langle c\rangle}=H_P+kh_c\) и \(c(z_c)=0\) по знакопеременности. В частности, \(z_a\) действует на \(M=W_b\oplus W_{a+b}\) одним ненулевым скаляром \(b(z_a)\). Все три \(W_c\) неприводимы как \(S\)-модули по 205.
+
+Фиксируем отождествление для \(c=a\) из доказательства 205, сохраняющее разложение на \(S\) и \(W_a\). Пусть \(B\) --- форма на \(W_a\) из 204. Коэффициент центрального слагаемого в \([W_a,W_a]\) есть инвариантная форма относительно \(S\), поскольку \(S\) поднята подалгеброй. По неприводимости она кратна \(B\). Множитель ненулевой по \(J_a=kh_a\). Следовательно, на \(M\) добавка к действию модельной скобки есть \[
+ \gamma B(x,y)I,\qquad 0\ne\gamma\in k. \tag{1}
+\] Квадраты из сечения вычисляются в оболочке. Любая разность подъёмов одного и того же элемента ограниченного фактора принадлежит \(\operatorname{Ann}_T(P+\langle a\rangle)\) и действует на всём \(M\) одним скаляром. Это верно и после замены базисов в \(S,W_a\).
+
+\subsection{2. Малая таблица}\label{ux43cux430ux43bux430ux44f-ux442ux430ux431ux43bux438ux446ux430}
+
+Пользуемся обозначениями 204. В \(S\) берём \(h,t,f,g,d=d_{01},e=d_{23}\). В \(W_a\) обозначим через \(U\) восемь чётных по степени мономов без \(s\), положим \[
+ X=x_0x_1x_2x_3,\qquad v=1+X,\qquad w=sv,\qquad \ell(x)=B(v,x).
+\] Форма \(B|_U\) невырожденна. На \(U\) обе диагонали \(h,t\) действуют нулём. В факторе для \(x,y\in U\) имеем \[
+ \begin{array}{c}
+ {}[x,y]=0,\quad [x,g]=\ell(x)w,\quad [x,w]=\ell(x)g,\quad B(x,w)=0,\\
+ {}[g,w]=0,\quad [h,g]=[h,w]=0,\quad [t,g]=g,\quad [t,w]=w,\\
+ v^{[2]}=h,\quad w^{[2]}=g^{[2]}=0,\qquad x^{[2]}\in kh+kt .
+ \end{array} \tag{2}
+\] В частности, для \(w=s+sX\) в квадрате сокращается добавка \(h\) от \([s,sX]\). В \(S\) элементы \(d,e\) коммутируют с \(h,g\), имеют вес 1 по \(t\) и \([d,e]=h\). Все эти равенства проверяются непосредственно по 204, в том числе программой \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/spin58_centre.py}{spin58\_centre.py}.
+
+\subsection{3. Четыре блока}\label{ux447ux435ux442ux44bux440ux435-ux431ux43bux43eux43aux430}
+
+На \(M\) обозначим действия \(h,t,g,w,x\) соответственно через \(H_1,T_1,G,J,A_x\). Все операторы являются ограничениями присоединённых действий. Из (1)--(2) \[
+ \begin{aligned}
+ {}[A_x,A_y]&=\gamma B(x,y)I,&
+ {}[A_x,G]&=\ell(x)J,& [A_x,J]&=\ell(x)G,\\
+ {}[G,J]&=0,&
+ A_v^2&=H_1+\rho I,& G^2,J^2&\in kI .
+ \end{aligned} \tag{3}
+\] Операторы \(H_1,T_1\) коммутируют и полупросты, поскольку \(H_1^2+H_1,T_1^2+T_1\) скалярны. Совместные пространства обозначим \(M_{\eta,\tau}\). У каждого индекса два возможных значения, различающихся на 1.
+
+Все четыре пространства ненулевые. Действительно, на каждом из двух нетривиальных модулей \(W_b,W_{a+b}\) действие \(S\) точно, и \(H_1\) не скалярен, поскольку \(h\) не централен. Кроме того, \(f^{[2]}\) в факторе есть внешняя диагональ, равная единице на \(W_a\) и нулю на \(S\). В исходной оболочке \(f^{[2]}\) принадлежит \(T\), так как \(f\in S\), а квадрат в \(S\) равен нулю. Значения \(f^{[2]}\) на двух модулях различаются на 1, так что на одном из модулей \(f\) обратим. Он сохраняет собственные пространства \(H_1\) и меняет местами два значения \(T_1\).
+
+На каждом блоке \(A_x\) действует внутри, его квадрат скалярен по (2). Поляризация есть \(\gamma B|_U\). Поэтому действует полная алгебра Клиффорда порядка 16, и размерность блока не меньше 16. Так как \(\dim M=64\), получаем четыре блока ровно по 16, и коммутант всех \(A_x\) на каждом скалярен.
+
+\subsection{4. Противоречие}\label{ux43fux440ux43eux442ux438ux432ux43eux440ux435ux447ux438ux435}
+
+Положим \(K=G+J\). Тогда \(K^2\) скалярен, \(K\) переводит \(M_{\eta,\tau}\) в \(M_{\eta,\tau+1}\) и \[
+ {}[A_x,K]=\ell(x)K.
+\] На каждой такой паре переход либо нулевой, либо обратимый по неприводимости, поскольку ядро инвариантно. Возьмём \(\eta\ne0\). Ни один из двух переходов при этом \(\eta\) не нулевой. Иначе на одном блоке \(G\) и \(J\) оба нулевые, поскольку \(G\) сохраняет слагаемые \(W_b,W_{a+b}\), а \(J\) их переставляет. На противоположном блоке \(G\) тогда инъективен по \([f,g]=h\). Действия \(d,e\) переводят первый блок во второй и коммутируют с \(G\). Значит, они оба убивают первый блок, что невозможно по \([d,e]=h\). Итак, \(K^2\) есть \textbf{ненулевой} скаляр на всём \(M\).
+
+Пусть \(R=K^{-1}J\). Он сохраняет каждый блок, и \(R^2=cI\) с одним и тем же \(c\) для всех блоков. Из (3) получаем \[
+ {}[A_x,R]=\ell(x)I,\qquad R+\gamma^{-1}A_v
+ \ \text{скалярен на каждом блоке}.
+\] Пусть \(D\) --- проектор на второе слагаемое \(M=W_b\oplus W_{a+b}\). Он сохраняет блоки. Имеем \([D,G]=0,\ [D,J]=J,\ [D,A_v]=A_v\). Следовательно, \[
+ \gamma^{-1}A_v=[D,R]=R^2+R=cI+R .
+\] При возведении в квадрат получаем \(A_v^2=\gamma^2(c^2+c)I\) на всём \(M\). Это противоречит \(A_v^2=H_1+\rho I\) и наличию двух собственных значений \(H_1\).
+
+Итак, ранг \(\beta\) равен двум. Формула для размерности и отсутствие центральных ядер в 58-мерных сечениях следуют из 215. В сочетании с \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/252-eight-centres.md}{252} и \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/253-eight-bound.md}{253} в полной ветви с восьмимерными весами остались только три возможные размерности нулевой компоненты, а именно 2, 3 и 4.
+
+\end{document}
