@@ -1,0 +1,83 @@
+% !TeX program = xelatex
+% Сборка xelatex, два запуска. Внешние таблицы не нужны.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,mathtools,booktabs,array,longtable,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{DejaVu Serif}}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\definecolor{bluegreen}{HTML}{02625C}
+\definecolor{navy}{HTML}{163240}
+\hypersetup{colorlinks=true,urlcolor=bluegreen,linkcolor=bluegreen,bookmarksopen=true}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{5em}
+\rightskip=0pt plus 2em\relax\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{bluegreen}\bfseries АЛГЕБРЫ ЛИ\enspace / \enspace ХАРАКТЕРИСТИКА 2}
+\fancyhead[R]{\small\sffamily\color{navy}Исследовательская записка 251}
+\fancyfoot[L]{\small\sffamily\color{navy}30 декабря 2026 г.\enspace •\enspace Для проверки}
+\fancyfoot[R]{\sffamily\color{bluegreen}\bfseries\thepage}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}}
+\newcommand{\real}[1]{#1}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2ex}{1ex}{\sffamily\LARGE\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.6ex}{0.7ex}{\sffamily\large\bfseries\color{bluegreen}}}
+\makeatother
+\setcounter{secnumdepth}{-1}
+\begin{document}
+\color{navy}
+\section{251. Оба семейства обычных орбит глобальных поднятий}\label{ux43eux431ux430-ux441ux435ux43cux435ux439ux441ux442ux432ux430-ux43eux431ux44bux447ux43dux44bux445-ux43eux440ux431ux438ux442-ux433ux43bux43eux431ux430ux43bux44cux43dux44bux445-ux43fux43eux434ux43dux44fux442ux438ux439}
+
+Пусть \(n\ge4,\ h=n-2\), поле алгебраически замкнуто характеристики 2. Работаем в образе \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/230-eight-one-equation.md}{230}. Сравниваем обычные простые коммутанты, без сохранения башни квадратов, тора или фильтрации в качестве дополнительных требований.
+
+\textbf{Теорема.} Образ распадается на два непересекающихся списка. Оба конечны при фиксированном \(n\).
+
+\begin{itemize}
+\tightlist
+\item
+  При \(\mu\ne0\) размерность равна \(8\cdot2^n-5\). Получены разбиения \(h\) или \(h-1\) с отмеченной длиной не более чем на четыре части, с дополнительным битом при четырёх частях. Число \(c_n\) классов равно ближайшему целому к \((2h+1)(h^2+h+4)/18\).
+\item
+  При \(\mu=0\) размерность равна \(8\cdot2^n-6\). Получены разбиения \(h\) на не более чем три группы, каждая группа есть одна положительная часть или пара положительных частей. Порядок внутри пар и между группами не учитывается. Для числа \(a_n\) классов верна формула \[
+   \begin{aligned}
+   G(x)&=\frac{x}{1-x}+\frac{x^2}{(1-x)(1-x^2)},\\
+   a_n&=[x^h]\left(
+   G(x)+\frac{G(x)^2+G(x^2)}2+
+   \frac{G(x)^3+3G(x)G(x^2)+2G(x^3)}6\right).
+   \end{aligned}
+  \] Операции с производящей функцией осуществляются над рациональными числами.
+\end{itemize}
+
+\[
+\begin{array}{c|rrrrrrrrr}
+ n&4&5&6&7&8&9&10&11&12\\ \hline
+ \mu\ne0&3&6&12&21&33&50&72&99&133\\
+ \mu=0&3&5&10&15&27&38&60&84&122\\
+ \text{Всего в образе}&6&11&22&36&60&88&132&183&255
+\end{array}
+\]
+
+\textbf{Доказательство.} Первая строка доказана в \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/244-eight-marked-chains.md}{244}--\href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/247-eight-orbits.md}{247}. Для второй строки все представители строятся по пункту 5 \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/248-eight-zero.md}{248}, а их различимость по обычным изоморфизмам доказана в \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/249-eight-zero-rank.md}{249} и \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/250-eight-pair-invariant.md}{250}. В частности, использован вычисляемый минор порядка 21 в одном сечении. Оба списка разделены размерностью.
+
+Одиночная группа даёт ряд \(G\). При суммарной длине \(j\) имеется одна одиночная часть и \(\lfloor j/2\rfloor\) различных пар. Для двух групп применяем подсчёт неподвижных точек тождественной перестановки и транспозиции. Для трёх групп три транспозиции дают по \(G(x)G(x^2)\), два цикла длины три дают по \(G(x^3)\). Это даёт указанную формулу.
+
+\textbf{Следствие.} При увеличении ранга в образе имеем \(c_n\sim h^3/9\) и \(a_n\sim h^5/5760\). Действительно, старший полюс второго ряда при \(x=1\) даёт \(1/(48(1-x)^6)\). У остальных корней единицы порядки меньше шести. Таким образом, при достаточно больших рангах в семействе меньшей размерности классов больше.
+
+\subsection{1. Как извлечь группировку при нулевой функции}\label{ux43aux430ux43a-ux438ux437ux432ux43bux435ux447ux44c-ux433ux440ux443ux43fux43fux438ux440ux43eux432ux43aux443-ux43fux440ux438-ux43dux443ux43bux435ux432ux43eux439-ux444ux443ux43dux43aux446ux438ux438}
+
+Пусть \(F=(F_{ij})\) --- матрица \(\operatorname{pol}\sigma\) на двоичном базисе без выделенной оси. Данные \(U,W\) берём из 248. Формируем \[
+ C=\phi^{-1}W,\quad J_0=0,\quad J_{i+1}=W+\phi J_i,\quad
+ A_i=\operatorname{Ann}(C\cap J_i)\subseteq U^*.
+\] Для вычислений можно складывать аннуляторы двух подпространств. Положим \(r_{ij}=\operatorname{rk}(F|_{A_i\times A_j})\), где \(F\) рассматривается как бивектор на \(U\). Число пар длин \(i,j\) при \(i\ne j\) есть \[
+ r_{i-1,j-1}-r_{i,j-1}-r_{i-1,j}+r_{i,j}.
+\] При \(i=j\) ту же разность делим на два. Все оставшиеся места одиночные. Формула следует из парного базиса леммы 2 записки 248. В частности, нет необходимости перебирать способы составить пары.
+
+\textbf{Пример.} При \(n=6\) разбиение \(4=2+1+1\) даёт три возможности. Это три одиночные части, пара \((2,1)\) с оставшейся единицей, либо пара \((1,1)\) с оставшейся двойкой. У двух последних один и тот же ранг \(\Psi=26\) по расчёту 249, но разные \(r_{01}\). Точнее, \(r_{01}=1\) для \((2,1)\) и \(0\) для \((1,1)\).
+
+\subsection{2. Программы и зависимости}\label{ux43fux440ux43eux433ux440ux430ux43cux43cux44b-ux438-ux437ux430ux432ux438ux441ux438ux43cux43eux441ux442ux438}
+
+В каталоге записок находятся \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/eight_pairs.py}{генератор при нуле}, \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/classify_pairs.py}{классификатор при нуле}, \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/eight_pair_rank.py}{минор и ранги}, \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/eight_marked.py}{генератор при ненулевой функции} и \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/classify_eight.py}{классификатор при ненулевой функции}. На вход классификатора подаётся представление в координатах \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/233-eight-explicit.md}{233}. Задача распознавания произвольной неразмеченной таблицы структурных констант с нуля сюда не входит.
+
+\texttt{python3\ -B\ classify\_pairs.py} сравнивает производящую функцию с перечислением групп при \(4\le n\le20\), извлекает метки из новых представителей при \(4\le n\le8\) и повторяет распознавание при сменах оси и нормировки до ранга семь. Проверки первой строки описаны в пункте 4 записки 247.
+
+\textbf{Граница полноты.} Исходные классификационные предпосылки различны. Для переноса первой строки на \(p=2\) принимаются 215--217 и 220--221. Для второй строки известно, что при \(p=1\) в условиях 215 все трёхмерные сечения после факторизации дают размерность 58. Переход отсюда к существованию фильтрации 217 пока не доказан. Обе строки опираются на результаты о локальных поднятиях и склейке, включая проверяемые конечные расчёты. Это исследовательская классификация образа одной конструкции.
+
+\end{document}
