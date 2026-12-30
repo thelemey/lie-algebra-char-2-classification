@@ -90,8 +90,8 @@ theorem one (g : PencilLabels.Free i j l) (nz : A j ≠ 0) :
     eq (first g).2.1 nz, SpecialBinary.binary S nd (A j) _ _ eq
       (test h p s v res hi b kill g nz) (first g).2.1⟩
 
-/-- Note 209 §3. In each pair the binary neighbor has rank two. -/
 include kill in
+/-- Note 209 §3. In each pair the binary neighbor has rank two. -/
 theorem ranks (g : PencilLabels.Free i j l) :
     (R j = 2 ∧ R (i+j) = 4 ∧ (δ₀ j l = 0 ∨ δ₀ j l = 1) ∧ δ₀ (i+j) l ≠ 0 ∧ δ₀ (i+j) l ≠ 1) ∨
     (R (i+j) = 2 ∧ R j = 4 ∧ (δ₀ (i+j) l = 0 ∨ δ₀ (i+j) l = 1) ∧ δ₀ j l ≠ 0 ∧ δ₀ j l ≠ 1) := by

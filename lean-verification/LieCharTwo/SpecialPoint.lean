@@ -64,9 +64,9 @@ theorem exists_data (dim : finrank k (W 0) = 3) (gen : CentralGenerated.Generate
   exact ⟨_,SpecialGrading.move c u,SpecialPencil.op a q u w r hi c,label a q w c,x,e,SpecialGrading.internal c u,
     (SpecialGrading.iso c u 0).finrank_eq.symm.trans d,data a q u w r hi c z hx,m⟩
 
+include s h hi in
 /-- At every prescribed nonzero index we obtain a toroidal element distinguishing
 the three neighbors of rank two from the three of rank four. -/
-include s h hi in
 theorem exists_torus (dim : finrank k (W 0) = 3) (gen : CentralGenerated.Generated W) :
     ∃ (V : I → Submodule k L) (U : Grading V) (N : ∀ j, End k (V j)) (d : I → I → k),
       U.sqr = G.sqr ∧ DirectSum.IsInternal V ∧ finrank k (V 0) = 3 ∧ Chart U i N d ∧
