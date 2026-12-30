@@ -1659,3 +1659,16 @@ import LieCharTwo
 #print axioms LieCharTwo.SpecialForms.ranks
 #print axioms LieCharTwo.SpecialForms.regular
 #print axioms LieCharTwo.SpecialForms.mixed
+#print axioms LieCharTwo.SpecialIdeal.sub
+#print axioms LieCharTwo.SpecialIdeal.part_dim
+#print axioms LieCharTwo.SpecialIdeal.dim
+#print axioms LieCharTwo.SpecialIdeal.inside
+#print axioms LieCharTwo.SpecialIdeal.line_mem
+#print axioms LieCharTwo.SpecialIdeal.homogeneous
+#print axioms LieCharTwo.SpecialIdeal.stable
+#print axioms LieCharTwo.SpecialIdeal.contained
+#print axioms LieCharTwo.SpecialIdeal.ideal_dim
+#print axioms LieCharTwo.SpecialIdeal.quotient_dim
+#print axioms LieCharTwo.SpecialIdeal.square
+#print axioms LieCharTwo.SpecialIdeal.action
+#print axioms LieCharTwo.SpecialIdeal.restricted

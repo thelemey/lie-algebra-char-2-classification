@@ -165,3 +165,4 @@ import LieCharTwo.SpecialTorus
 import LieCharTwo.SpecialPoint
 import LieCharTwo.SpecialSizes
 import LieCharTwo.SpecialForms
+import LieCharTwo.SpecialIdeal
