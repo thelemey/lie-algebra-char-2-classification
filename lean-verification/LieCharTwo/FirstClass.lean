@@ -23,7 +23,7 @@ variable (q : Atlas G p X) (j : J G t) (ha : G.χ a t = 1)
 
 local notation "E" => range (N i)
 
-local notation "A" => LieAlgebra.ad k L
+local notation "A" => (LieAlgebra.ad k L : C2 k L)
 
 /-- The diagonal of the matrix in (3), evaluated by the mixed bracket, before dividing by L_j. -/
 noncomputable def slot (a : I) : C2 k L →ₗ[k] E → k where

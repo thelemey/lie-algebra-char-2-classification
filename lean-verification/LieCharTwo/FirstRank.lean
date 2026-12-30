@@ -22,7 +22,7 @@ variable (q : Atlas G p X) (j : J G t) (ha : G.χ a t = 1)
 
 local notation "E" => range (N i)
 
-local notation "A" => LieAlgebra.ad k L
+local notation "A" => (LieAlgebra.ad k L : C2 k L)
 
 noncomputable def liftV (ha : G.χ a t = 1) (u : E) : W a := ⟨_,vwt G p q ha u⟩
 
@@ -59,7 +59,7 @@ variable {w : L} (d₀ : Label G p q j w) (l : J G t) (n : j ≠ l)
 
 include d₀ h n in
 theorem label_value : d (j.val+i) l.val = G.χ l.val w := by
-  letI : Nontrivial E := finrank_pos_iff.mp (by rw [p.rank]; decide : 0 < finrank k E)
+  let : Nontrivial E := finrank_pos_iff.mp (by rw [p.rank]; decide : 0 < finrank k E)
   obtain ⟨v,nv⟩ := exists_ne (0 : E)
   obtain ⟨u,e⟩ := GradedForm.dual G p h q j v nv
   have g := pencil_scale G p q j l n u v

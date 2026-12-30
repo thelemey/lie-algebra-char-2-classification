@@ -23,7 +23,7 @@ variable (q : Atlas G p X) (j : J G t) (ha : G.χ a t = 1)
 
 local notation "E" => range (N i)
 
-local notation "A" => LieAlgebra.ad k L
+local notation "A" => (LieAlgebra.ad k L : C2 k L)
 local notation "P" => flag (laws G p)
 
 variable {C : C2 k L} (c : FourCycle.Closed (laws G p) (W 0) C)
@@ -67,7 +67,7 @@ include c h q in
 theorem remove : ∃ f : End k L, (∀ x, f x ∈ U₂) ∧ (∀ x ∈ Y₀ ⊔ O, f x = 0) ∧
     ∀ x ∈ O, ∀ y ∈ O, f ⁅x,y⁆ = C x y := by
   have hi := p.data.torus.2.1
-  letI : Nontrivial E := finrank_pos_iff.mp (by rw [p.rank]; decide)
+  let : Nontrivial E := finrank_pos_iff.mp (by rw [p.rank]; decide)
   obtain ⟨w,nw⟩ := exists_ne (0 : E)
   obtain ⟨f,im,kill,e⟩ := FourCycle.choose _ c _ (oddV G p q hi w)
     (fun _ hx => FourShift.faithful G p q hx hi nw)

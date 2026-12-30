@@ -24,7 +24,7 @@ variable (q : Atlas G p X) (j : J G t) (ha : G.χ a t = 1)
 
 local notation "E" => range (N i)
 
-local notation "A" => LieAlgebra.ad k L
+local notation "A" => (LieAlgebra.ad k L : C2 k L)
 local notation "P" => flag (laws G p)
 
 include ha in

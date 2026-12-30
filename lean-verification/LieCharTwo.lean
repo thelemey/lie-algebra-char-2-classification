@@ -274,3 +274,5 @@ import LieCharTwo.Transvections
 import LieCharTwo.FiveCoordinates
 import LieCharTwo.PolarLine
 import LieCharTwo.OrbitFive
+import LieCharTwo.MatrixTest
+import LieCharTwo.MatrixRows

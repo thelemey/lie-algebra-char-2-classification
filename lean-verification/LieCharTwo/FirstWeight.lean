@@ -19,14 +19,14 @@ local notation "Y₀" => Y G i t r
 local notation "U₂" => U G t r
 
 
-local notation "A" => LieAlgebra.ad k L
+local notation "A" => (LieAlgebra.ad k L : C2 k L)
 local notation "P" => flag (laws G p)
 
 include p in
 theorem hit (ha : a ≠ 0) : ∃ z ∈ W 0, G.χ a z = 1 := by
   rcases SpecialSizes.values G p.data.torus a with h|h
   · have g := (SpecialForms.even G p.data ha h).1
-    letI : Nontrivial (W i) := finrank_pos_iff.mp (by rw [G.dim i g.1]; decide : 0 < finrank k (W i))
+    let : Nontrivial (W i) := finrank_pos_iff.mp (by rw [G.dim i g.1]; decide : 0 < finrank k (W i))
     obtain ⟨v,nv⟩ := exists_ne (0 : W i)
     obtain ⟨u,e⟩ := CentralWitness.dual _ (p.data.nd a g) v nv
     exact ⟨_,PencilSwitch.same G v.property u.property,e⟩

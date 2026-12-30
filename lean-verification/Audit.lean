@@ -2278,3 +2278,11 @@ import LieCharTwo
 #print axioms LieCharTwo.OrbitFive.solve
 #print axioms LieCharTwo.OrbitFive.match_forms
 #print axioms LieCharTwo.OrbitFive.orbit
+#print axioms LieCharTwo.MatrixTest.eval
+#print axioms LieCharTwo.MatrixTest.eliminate
+#print axioms LieCharTwo.MatrixTest.orthogonal
+#print axioms LieCharTwo.MatrixTest.compare
+#print axioms LieCharTwo.MatrixRows.unit
+#print axioms LieCharTwo.MatrixRows.test
+#print axioms LieCharTwo.MatrixRows.relation
+#print axioms LieCharTwo.MatrixRows.transfer

@@ -13,7 +13,7 @@ variable {k L : Type*} [Field k] [CharP k 2] [LieRing L] [LieAlgebra k L] [Finit
   {N : ∀ j, End k (W j)} {d : I → I → k} {r : ∀ j, W j} (p : Layers G i N d t r)
 
 local notation "P" => flag (laws G p)
-local notation "A" => LieAlgebra.ad k L
+local notation "A" => (LieAlgebra.ad k L : C2 k L)
 
 theorem order : two P 0 A := by
   intro i j x hx y hy

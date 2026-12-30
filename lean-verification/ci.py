@@ -67,8 +67,13 @@ def build(targets):
     for name in reversed(order):
         if name in needed:
             needed.update(mod for mod in graph[name] if mod in graph)
+    failed = set()
     for name in order:
         if name not in needed:
+            continue
+        if failed.intersection(graph[name]):
+            failed.add(name)
+            print(f"Blocked by failed dependency: {name}", flush=True)
             continue
         path = Path(*name.split("."))
         result = (out / path).with_suffix(".olean")
@@ -77,9 +82,17 @@ def build(targets):
         result.parent.mkdir(parents=True, exist_ok=True)
         print(f"Compiling {name}", flush=True)
         start = time.monotonic()
-        subprocess.run(["lean", "-o", str(result), str(path.with_suffix(".lean"))],
-                       cwd=ROOT, timeout=300, check=True)
+        try:
+            subprocess.run(["lean", "-o", str(result), str(path.with_suffix(".lean"))],
+                           cwd=ROOT, timeout=300, check=True)
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
+            print(f"{name}: {exc}", flush=True)
+            result.unlink(missing_ok=True)
+            failed.add(name)
+            continue
         print(f"  {time.monotonic()-start:.1f}s, {result.stat().st_size} bytes", flush=True)
+    if failed:
+        raise SystemExit(f"Failed or blocked modules: {sorted(failed)}")
     print(f"Compiled closure of {len(needed)} modules", flush=True)
 
 
