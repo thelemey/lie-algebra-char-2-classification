@@ -1,0 +1,94 @@
+% !TeX program = xelatex
+% Сборка xelatex, два запуска. Внешние таблицы не нужны.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,mathtools,booktabs,array,longtable,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{DejaVu Serif}}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\definecolor{bluegreen}{HTML}{02625C}
+\definecolor{navy}{HTML}{163240}
+\hypersetup{colorlinks=true,urlcolor=bluegreen,linkcolor=bluegreen,bookmarksopen=true}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{5em}
+\rightskip=0pt plus 2em\relax\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{bluegreen}\bfseries АЛГЕБРЫ ЛИ\enspace / \enspace ХАРАКТЕРИСТИКА 2}
+\fancyhead[R]{\small\sffamily\color{navy}Исследовательская записка 255}
+\fancyfoot[L]{\small\sffamily\color{navy}30 декабря 2026 г.\enspace •\enspace Для проверки}
+\fancyfoot[R]{\sffamily\color{bluegreen}\bfseries\thepage}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}}
+\newcommand{\real}[1]{#1}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2ex}{1ex}{\sffamily\LARGE\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.6ex}{0.7ex}{\sffamily\large\bfseries\color{bluegreen}}}
+\makeatother
+\setcounter{secnumdepth}{-1}
+\begin{document}
+\color{navy}
+\section{255. Шесть направлений квадратов и критерий точности ограничения}\label{ux448ux435ux441ux442ux44c-ux43dux430ux43fux440ux430ux432ux43bux435ux43dux438ux439-ux43aux432ux430ux434ux440ux430ux442ux43eux432-ux438-ux43aux440ux438ux442ux435ux440ux438ux439-ux442ux43eux447ux43dux43eux441ux442ux438-ux43eux433ux440ux430ux43dux438ux447ux435ux43dux438ux44f}
+
+Поле \(k\) алгебраически замкнуто характеристики 2. Сохраняем условия \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/254-eight-one-centre.md}{254} с \(p=1\). Пишем \[
+ \mathcal Q=\langle x^{[2]}+L:x\in L\rangle_k\subset E/L,\qquad
+ b=\dim\mathcal Q.
+\] Для \(\xi\in\mathcal Q^*\) определим линейную форму \(u_\xi(x)=\sqrt{\xi(x^{[2]}+L)}\). Их пространство \(C\) имеет размерность \(b\) и определяется обычной алгеброй \(L\). Для плоскости \(P\) в пространстве индексов берём её совершенное сечение \(S\) размерности 26.
+
+\textbf{Теорема.} При общем выборе размеченного тора \[
+ \dim C|_S=\min(b,6),\qquad
+ \dim\langle x^{[2]}+L:x\in S\rangle=\min(b,6). \tag{1}
+\] Следовательно, при \(b\le6\) все направления квадратов уже видны в одном сечении. Если \(b>6\), на каждой ненулевой смежной компоненте \(W_a\) по \(P\) ограничение \(\ker(C\to S^*)\) имеет в точности одно направление. Оно определяется аннулятором \(C|_S\) в \(S\).
+
+Эта альтернатива не исключает \(b>6\). В образе \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/248-eight-zero.md}{248} уже известно \(b\le6\). Здесь не предполагаем существования фильтрации.
+
+\subsection{1. Коммутирующие элементы}\label{ux43aux43eux43cux43cux443ux442ux438ux440ux443ux44eux449ux438ux435-ux44dux43bux435ux43cux435ux43dux442ux44b}
+
+По 254 пространство \(H\) двумерно и содержится в \(S\). Поэтому вся разность \(x^{[2]}-x^{[2]}_S\) при \(x\in S\) лежит в \(\operatorname{Ann}_T P\), и последняя инъективно проектируется в \(E/L\). Это следует также по проекции квадрата в двухмерное сечение вдоль аннулятора. Для ненулевого смежного индекса \(a\) по \(P\) на \(W_a\) действует характер \[
+ \chi_a(x)^2=a(x^{[2]}-x^{[2]}_S).
+\] Формы \(\chi_a\) аддитивны по двоичной переменной и линейно порождают \(C|_S\), поскольку координаты разделяют точки. Отождествим \(S\) с двойственным по стандартной инвариантной форме из \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/204-spin58.md}{204}. Обозначим представители \(\chi_a\) через \(g_a\) и их линейную оболочку через \(C_S\).
+
+По \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/205-unique58.md}{205}, пункты 3--4, каждый \(g_a\) приводится к \(g\) и \(g_a^{[2]}{}_S=0\). Применимость следует из общей невырожденности, как в пункте 3 записки 205. По аддитивности \([g_a,g_b]=0\). Значит, всё \(C_S\) коммутативно с нулевым внутренним квадратом.
+
+\subsection{2. Оценка в 26-мерном сечении}\label{ux43eux446ux435ux43dux43aux430-ux432-26-ux43cux435ux440ux43dux43eux43c-ux441ux435ux447ux435ux43dux438ux438}
+
+Фиксируем одно \(a\), приводим \((S,W_a)\) к 204 с \(g_a=g\). Используем обозначения \[
+ \mathcal D=\langle d_{ij}\rangle,\quad
+ \mathcal U=\langle u_i,U_i\rangle,\quad
+ \mathcal V=\langle v_i,V_i\rangle .
+\] Непосредственно по таблице \[
+ C_S\subset C_S(g)_{\rm alg}:=\ker(\operatorname{ad}_S g)
+ =kg+\mathcal V+\mathcal D+kh.
+\] Пусть \(D\) --- образ \(C_S\) в \(\mathcal D+kh\) и \(r=\dim D\). У \(d+\eta h\) квадрат равен \((\operatorname{Pf}d+\eta^2)h\), где \[
+ \operatorname{Pf}d=d_{01}d_{23}+d_{02}d_{13}+d_{03}d_{12}
+\] в координатах. Это значение зануляется на \(D\), поскольку остальные компоненты квадрата не имеют слагаемого с \(h\). Проекция в \(\mathcal D\) инъективна и вполне изотропна для поляризации пфаффиана, поэтому \(r\le3\).
+
+Пусть \(F=C_S\cap\mathcal V\). Внутренний квадрат на \(\mathcal V\) есть гиперболическая форма на восьми координатах со значениями в \(kg\), с парами \(v_i,V_i\). Поэтому \(\dim F\le4\). Кроме того, \(D\) убивает \(F\) по коммутированию. На \(\mathcal V\) элементы \(h,d_{ij}\) действуют как единица и шесть клиффордовых операторов. Это следует из \([d_{ij},d_{kl}]=h\) для дополнительных пар, остальных нулевых скобок и квадратов \(d_{ij}^{[2]}=0\).
+
+Для базиса \(D\) получаем \(r\) коммутирующих операторов нулевого квадрата с независимыми проекциями. Их общее ядро имеет размерность \(8/2^r\). В самом деле, для очередного оператора \(A\) берём оператор \(B\) из \(\mathcal D\) с \([A,B]=I\), коммутирующий с предыдущими. Он существует по невырожденности поляризации. На предыдущем ядре \(\ker A=\operatorname{im}A\) по \(AB+BA=I\). Каждая очередная размерность уменьшается вдвое. Итак, \[
+ \dim C_S=1+r+\dim F\le 1+r+\min(4,8/2^r)\le6. \tag{2}
+\] Равенство 6 требует \(r=1,\ \dim F=4\).
+
+\subsection{3. Дифференцирование ограничения}\label{ux434ux438ux444ux444ux435ux440ux435ux43dux446ux438ux440ux43eux432ux430ux43dux438ux435-ux43eux433ux440ux430ux43dux438ux447ux435ux43dux438ux44f}
+
+В общем положении ранг \(C\to S^*\) максимален, одновременно для всех двоичных перемаркировок по \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/232-eight-ordinary.md}{232}, пункт 1. Пусть \(u\in C\) и \(u|_S=0\). Для \(y\in W_a\) тогда \[
+ u([y,-])|_S\in C|_S . \tag{3}
+\] Действительно, достаточно весовых \(y\). Переключение с параметром \(\epsilon y\) имеет нулевую линейную часть у тороидальной поправки. В первом порядке все весовые пространства и сечение переносятся посредством \(1+\epsilon\operatorname{ad}y\) при \(\epsilon^2=0\), что проверяется на скобках и диагоналях. В частности, это верно для совершенного сечения, порождённого соответствующими весами. Дифференцирование матрицы ограничения постоянного ранга переводит ядро в образ. Эквивалентно, поднимаем \(u\) до локального сечения расслоения ядер и дифференцируем исчезновение на \(S\).
+
+Запишем \(u|_{W_a}=B(m,-)\) в обозначениях 204. Тогда (3) утверждает, что образ момента \([m,W_a]\) содержится в \(C_S\). Здесь скобка вычисляется в 58-мерной модели, применимой буквально по 254. Следовательно, \([g,S]\) убивает \(m\) по инвариантности и коммутированию \(C_S\) с \(g\).
+
+\subsection{4. Стабилизатор вектора}\label{ux441ux442ux430ux431ux438ux43bux438ux437ux430ux442ux43eux440-ux432ux435ux43aux442ux43eux440ux430}
+
+В модели 204 пространство \([g,S]=kh+kg+\mathcal V\). Общие нули его действия на \(W_a\) имеют вид \[
+ m=D_2+\delta s(1+X),\qquad
+ D_2=\sum_{i<j}c_{ij}x_i x_j,\quad X=x_0x_1x_2x_3. \tag{4}
+\] Например, \(h\) оставляет в ядре чётные мономы, а на них \(g\) убирает разности коэффициентов при \(1,X\) в каждом из двух экземпляров. Оставшиеся линейные условия от \(\mathcal V\) проверяются в \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/spin58_moment.py}{spin58\_moment.py}. Там же проверены используемые в пункте 2 константы.
+
+Пусть \(m\ne0\). В образе действия \(S\) на \(m\) в чётных мономах есть два независимых вектора \[
+ f m=sD_2+\delta(1+X),\qquad s(1+X).
+\] Второй получается из \(t\) при \(\delta\ne0\), иначе из одного \(d_{ij}\) по дополнительной паре к ненулевому коэффициенту. Действия \(\mathcal U\) дают в нечётной части как минимум четыре измерения. При \(\delta\ne0\) действия \(u_i\) независимы по членам \(s x_i\). При \(\delta=0\) отображения внешнего умножения на \(D_2\) из степени 1 в степень 3 и свёртки \(D_2\) из двойственного пространства в степень 1 имеют ранг не меньше двух каждое. Это две ненулевые знакопеременные матрицы после отождествления третьей степени с двойственным посредством старшего монома. Их образы попадают в разные экземпляры. Поэтому \[
+ \dim[m,W_a]=\dim S m\ge6 ,
+\] где первое равенство есть двойственность по инвариантным формам.
+
+Если ранг ограничения ниже шести, то (3) даёт \(m=0\) на каждом \(W_a\). Поскольку \(L=S+\sum W_a\), получаем \(u=0\). Это и доказывает (1), включая второе равенство по двойственности и биективности Фробениуса.
+
+Пусть \(b>6\). Для ненулевого \(m\) проекция момента на \(\mathcal D+kh\) совпадает с единственной прямой \(D\) из пункта 2. Конкретно, спаривания со всеми \(d_{ij}\) и \(t\) читаются по \(d_{ij}m=c_{kl}s(1+X)\) и \(tm=\delta s(1+X)\), где \(k,l\) дополняют \(i,j\). Таким образом, эта прямая восстанавливает все семь координат (4) с общим множителем. Общее ядро действия \(C_S^\perp\) на \(W_a\) не более чем одномерно, поскольку условие принадлежности этому ядру равносильно \([m,W_a]\subset C_S\). Хотя бы на одном \(W_a\) ограничение ядра ненулевое. По общей симметрии рангов ограничений на \(S+W_a\) это верно на каждом из них.
+
+\end{document}
