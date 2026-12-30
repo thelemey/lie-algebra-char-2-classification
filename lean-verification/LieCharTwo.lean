@@ -89,3 +89,4 @@ import LieCharTwo.CentreMinor
 import LieCharTwo.SpinObstruction
 import LieCharTwo.SpinRestriction
 import LieCharTwo.SquareConstraints
+import LieCharTwo.GradedExtension

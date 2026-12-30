@@ -1040,3 +1040,13 @@ import LieCharTwo
 #print axioms LieCharTwo.SquareConstraints.annihilator
 #print axioms LieCharTwo.SquareConstraints.determined
 #print axioms LieCharTwo.SquareConstraints.unique
+#print axioms LieCharTwo.GradedExtension.coefficients
+#print axioms LieCharTwo.GradedExtension.separate
+#print axioms LieCharTwo.GradedExtension.support
+#print axioms LieCharTwo.GradedExtension.code_ne
+#print axioms LieCharTwo.GradedExtension.incidence
+#print axioms LieCharTwo.GradedExtension.nondegenerate
+#print axioms LieCharTwo.GradedExtension.scale
+#print axioms LieCharTwo.GradedExtension.independent
+#print axioms LieCharTwo.GradedExtension.normalize
+#print axioms LieCharTwo.GradedExtension.fixed_generator
