@@ -1529,3 +1529,7 @@ import LieCharTwo
 #print axioms LieCharTwo.CentralBlocks.cross
 #print axioms LieCharTwo.CentralBlocks.scalar
 #print axioms LieCharTwo.CentralBlocks.central
+#print axioms LieCharTwo.CentralRadical.abelian
+#print axioms LieCharTwo.CentralRadical.component
+#print axioms LieCharTwo.CentralRadical.coordinates
+#print axioms LieCharTwo.CentralRadical.heisenberg
