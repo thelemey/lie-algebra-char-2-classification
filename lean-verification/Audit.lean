@@ -2380,3 +2380,8 @@ import LieCharTwo
 #print axioms LieCharTwo.TwoEnds.exchange_scalar
 #print axioms LieCharTwo.TwoEnds.lower
 #print axioms LieCharTwo.TwoEnds.coefficient
+#print axioms LieCharTwo.TwoTrace.extract
+#print axioms LieCharTwo.TwoTrace.read
+#print axioms LieCharTwo.TwoTrace.pair
+#print axioms LieCharTwo.TwoTrace.trace
+#print axioms LieCharTwo.TwoTrace.last
