@@ -1807,3 +1807,9 @@ import LieCharTwo
 #print axioms LieCharTwo.OddGlobal.faithful
 #print axioms LieCharTwo.OddGlobal.kernel
 #print axioms LieCharTwo.OddGlobal.exact_action
+#print axioms LieCharTwo.OddProducts.uo
+#print axioms LieCharTwo.OddProducts.mo
+#print axioms LieCharTwo.OddProducts.mm
+#print axioms LieCharTwo.OddProducts.span
+#print axioms LieCharTwo.OddProducts.generate
+#print axioms LieCharTwo.OddProducts.onto
