@@ -1490,3 +1490,6 @@ import LieCharTwo
 #print axioms LieCharTwo.CentralTest.switch_test
 #print axioms LieCharTwo.CentralTest.rank_of_switch
 #print axioms LieCharTwo.CentralTest.consequence
+#print axioms LieCharTwo.CentralLine.bound
+#print axioms LieCharTwo.CentralLine.common
+#print axioms LieCharTwo.CentralLine.line
