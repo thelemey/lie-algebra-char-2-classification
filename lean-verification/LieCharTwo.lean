@@ -229,3 +229,5 @@ import LieCharTwo.SparsePairs
 import LieCharTwo.ModelTorus59
 import LieCharTwo.SparseChange
 import LieCharTwo.TorusChart
+import LieCharTwo.TorusCert
+import LieCharTwo.ModelChart59

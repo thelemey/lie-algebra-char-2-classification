@@ -2028,3 +2028,5 @@ import LieCharTwo
 #print axioms LieCharTwo.TorusChart.action
 #print axioms LieCharTwo.TorusChart.regular
 #print axioms LieCharTwo.TorusChart.perfect
+#print axioms LieCharTwo.TorusCert.chart
+#print axioms LieCharTwo.ModelChart59.chart
