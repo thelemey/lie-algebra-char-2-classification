@@ -1924,3 +1924,10 @@ import LieCharTwo
 #print axioms LieCharTwo.SymplecticFour.identity
 #print axioms LieCharTwo.SymplecticFour.scalar
 #print axioms LieCharTwo.SymplecticFour.trace
+#print axioms LieCharTwo.SymplecticSix.wedge
+#print axioms LieCharTwo.SymplecticSix.symmetric
+#print axioms LieCharTwo.SymplecticSix.six
+#print axioms LieCharTwo.SymplecticSix.upper
+#print axioms LieCharTwo.SymplecticSix.lower
+#print axioms LieCharTwo.SymplecticSix.size
+#print axioms LieCharTwo.SymplecticSix.span

@@ -210,3 +210,4 @@ import LieCharTwo.GradedWedge
 import LieCharTwo.GradedSix
 import LieCharTwo.GradedAlt
 import LieCharTwo.SymplecticFour
+import LieCharTwo.SymplecticSix
