@@ -2103,3 +2103,8 @@ import LieCharTwo
 #print axioms LieCharTwo.TorusFrame.full
 #print axioms LieCharTwo.TorusFrame.faithful
 #print axioms LieCharTwo.TorusFrame.frame
+#print axioms LieCharTwo.Note212.pairs
+#print axioms LieCharTwo.Note212.criterion
+#print axioms LieCharTwo.Note212.rank
+#print axioms LieCharTwo.Note212.model
+#print axioms LieCharTwo.Note212.note

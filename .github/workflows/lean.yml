@@ -57,7 +57,7 @@ jobs:
       - name: Restricted envelope and toral rank
         run: lake env python3 ci.py build LieCharTwo.GeneralRank
       - name: Cubic torus and criterion for simplicity
-        run: lake env python3 ci.py build LieCharTwo.WeightIdeals
+        run: lake env python3 ci.py build LieCharTwo.WeightIdeals LieCharTwo.Note212
       - name: Sharp bound (22)
         run: lake env python3 ci.py build LieCharTwo.Sharp
       - name: Large weight case
