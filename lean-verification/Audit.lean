@@ -1447,3 +1447,9 @@ import LieCharTwo
 #print axioms LieCharTwo.PencilLabelPath.normalize
 #print axioms LieCharTwo.PencilLabelPath.nil
 #print axioms LieCharTwo.PencilLabelPath.test
+#print axioms LieCharTwo.PencilPreserve.regular_move
+#print axioms LieCharTwo.PencilPreserve.transport
+#print axioms LieCharTwo.PencilPreserve.quad
+#print axioms LieCharTwo.PencilPreserve.along
+#print axioms LieCharTwo.PencilPreserve.retain
+#print axioms LieCharTwo.PencilPreserve.preserve
