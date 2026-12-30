@@ -428,6 +428,12 @@ $
 
 Это теоремы `generating` и `growth`. В `small` ядро Lean проверяет все 12 значений таблицы для $4\le n\le15$. Чтобы отождествить $d_n$ с числом двухпараметрических серий, ещё нужно доказать переход от допустимых флагов типа III к отмеченным разбиениям.
 
+## Непрерывная проверка
+
+[GitHub Actions](https://github.com/thelemey/lie-algebra-char-2-classification/actions/workflows/lean.yml) запускается при каждом обновлении `main`, при проверке pull request и по ручному запросу. Задание Lean проверяет граф импортов и отсутствие заглушек в библиотеке, выполняет `lake build` и сопоставляет вывод `Audit.lean` с каждой командой `#print axioms`. Допустимы только `propext`, `Classical.choice` и `Quot.sound`. Затем отдельно проверяются формулировки в `Targets.lean`. Его открытые цели в число доказанных результатов не входят.
+
+Второе задание независимо выполняет все файлы `check_*.py`. Успешный запуск этих программ подтверждает воспроизводимость вычислений. Перенос самих сертификатов в Lean отмечается по каждому модулю отдельно.
+
 ## Как запустить
 
 Из корня репозитория при установленном [elan](https://github.com/leanprover/elan) выполнить
@@ -437,7 +443,8 @@ cd lean-verification
 lake update
 lake exe cache get
 lake build
-lake env lean Audit.lean
+python3 ci.py sources
+python3 ci.py audit
 lake env lean Targets.lean
 ```
 

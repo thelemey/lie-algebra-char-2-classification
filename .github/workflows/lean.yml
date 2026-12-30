@@ -1,0 +1,60 @@
+name: Lean verification
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lean-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: lean-verification
+    shell: bash
+
+jobs:
+  lean:
+    name: Lake build and axiom audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      LEAN_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Check import closure and isolation of open targets
+        run: python3 ci.py sources
+      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1
+        with:
+          lake-package-directory: lean-verification
+          auto-config: 'false'
+          use-github-cache: 'false'
+          use-mathlib-cache: 'true'
+          build: 'true'
+      - name: Validate every entry in Audit.lean
+        run: python3 ci.py audit
+      - name: Typecheck statements of open targets separately
+        run: lake env lean Targets.lean
+
+  certificates:
+    name: Recompute finite certificates
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Compare tables, ranks and witnesses with source data
+        run: |
+          for test in check_*.py; do
+            echo "::group::$test"
+            python3 -B "$test"
+            echo "::endgroup::"
+          done
