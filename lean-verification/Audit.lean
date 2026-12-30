@@ -2904,3 +2904,12 @@ import LieCharTwo
 #print axioms LieCharTwo.Note205.unique
 #print axioms LieCharTwo.Note205.classify
 #print axioms LieCharTwo.Note205.note
+#print axioms LieCharTwo.FrameDimension.central
+#print axioms LieCharTwo.FrameDimension.total
+#print axioms LieCharTwo.FrameDimension.overlap
+#print axioms LieCharTwo.FrameDimension.dimension
+#print axioms LieCharTwo.FullEightClassification.cases_of
+#print axioms LieCharTwo.FullEightClassification.dimension
+#print axioms LieCharTwo.FullEightClassification.classify
+#print axioms LieCharTwo.FullEightClassification.rows
+#print axioms LieCharTwo.FullEightClassification.note

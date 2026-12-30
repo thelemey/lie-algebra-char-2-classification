@@ -386,3 +386,5 @@ import LieCharTwo.CharacterNormalize
 import LieCharTwo.NormalAction
 import LieCharTwo.SpinReduction
 import LieCharTwo.Note205
+import LieCharTwo.FrameDimension
+import LieCharTwo.FullEightClassification
