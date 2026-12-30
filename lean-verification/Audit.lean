@@ -1540,3 +1540,8 @@ import LieCharTwo
 #print axioms LieCharTwo.CentralLocal.dims
 #print axioms LieCharTwo.CentralLocal.test
 #print axioms LieCharTwo.CentralLocal.all
+#print axioms LieCharTwo.CentralRank.pencil
+#print axioms LieCharTwo.CentralRank.test
+#print axioms LieCharTwo.CentralRank.rank
+#print axioms LieCharTwo.CentralRank.direction
+#print axioms LieCharTwo.CentralRank.internal
