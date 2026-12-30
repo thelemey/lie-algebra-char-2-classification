@@ -302,3 +302,8 @@ import LieCharTwo.TwoCheck
 import LieCharTwo.TwoKernel
 import LieCharTwo.TwoExact
 import LieCharTwo.FilteredIso
+import LieCharTwo.Dilation
+import LieCharTwo.LayerDilation
+import LieCharTwo.WeightDilation
+import LieCharTwo.ScaleLayers
+import LieCharTwo.ScaleForm
