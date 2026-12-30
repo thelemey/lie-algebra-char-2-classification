@@ -1614,3 +1614,11 @@ import LieCharTwo
 #print axioms LieCharTwo.SpecialPencil.pencil
 #print axioms LieCharTwo.SpecialPencil.sum
 #print axioms LieCharTwo.SpinNonzero.nonzero
+#print axioms LieCharTwo.SpecialRanks.cliff
+#print axioms LieCharTwo.SpecialRanks.along
+#print axioms LieCharTwo.SpecialRanks.split
+#print axioms LieCharTwo.SpecialBinary.alt
+#print axioms LieCharTwo.SpecialBinary.ranks
+#print axioms LieCharTwo.SpecialBinary.binary
+#print axioms LieCharTwo.SpecialBinary.separate
+#print axioms LieCharTwo.SpecialBinary.result

@@ -158,3 +158,5 @@ import LieCharTwo.SpecialGrading
 import LieCharTwo.SpecialDerivation
 import LieCharTwo.SpecialPencil
 import LieCharTwo.SpinNonzero
+import LieCharTwo.SpecialRanks
+import LieCharTwo.SpecialBinary
