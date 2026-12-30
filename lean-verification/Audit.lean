@@ -1630,3 +1630,13 @@ import LieCharTwo
 #print axioms LieCharTwo.SpecialSection.test
 #print axioms LieCharTwo.SpecialSection.one
 #print axioms LieCharTwo.SpecialSection.ranks
+#print axioms LieCharTwo.SpecialTorus.bit
+#print axioms LieCharTwo.SpecialTorus.witness
+#print axioms LieCharTwo.SpecialTorus.classify
+#print axioms LieCharTwo.SpecialTorus.make
+#print axioms LieCharTwo.SpecialTorus.unique
+#print axioms LieCharTwo.SpecialTorus.exists_unique
+#print axioms LieCharTwo.SpecialTorus.coord
+#print axioms LieCharTwo.SpecialPoint.cross
+#print axioms LieCharTwo.SpecialPoint.chart
+#print axioms LieCharTwo.SpecialPoint.exists_torus

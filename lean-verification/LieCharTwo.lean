@@ -161,3 +161,5 @@ import LieCharTwo.SpinNonzero
 import LieCharTwo.SpecialRanks
 import LieCharTwo.SpecialBinary
 import LieCharTwo.SpecialSection
+import LieCharTwo.SpecialTorus
+import LieCharTwo.SpecialPoint
