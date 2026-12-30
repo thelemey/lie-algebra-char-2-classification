@@ -1493,3 +1493,5 @@ import LieCharTwo
 #print axioms LieCharTwo.CentralLine.bound
 #print axioms LieCharTwo.CentralLine.common
 #print axioms LieCharTwo.CentralLine.line
+#print axioms LieCharTwo.CentralCommute.joint
+#print axioms LieCharTwo.CentralCommute.obstruction
