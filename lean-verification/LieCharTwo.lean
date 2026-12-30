@@ -225,3 +225,5 @@ import LieCharTwo.ModelJacobi59
 import LieCharTwo.BasisJacobi
 import LieCharTwo.SparseLie
 import LieCharTwo.ModelLie59
+import LieCharTwo.SparsePairs
+import LieCharTwo.ModelTorus59

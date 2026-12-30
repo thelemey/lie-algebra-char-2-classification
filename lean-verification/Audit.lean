@@ -2009,3 +2009,16 @@ import LieCharTwo
 #print axioms LieCharTwo.SparseLie.algebra
 #print axioms LieCharTwo.ModelLie59.ring
 #print axioms LieCharTwo.ModelLie59.algebra
+#print axioms LieCharTwo.SparsePairs.act
+#print axioms LieCharTwo.SparsePairs.bracket
+#print axioms LieCharTwo.SparsePairs.combination
+#print axioms LieCharTwo.SparsePairs.select
+#print axioms LieCharTwo.SparsePairs.pairing
+#print axioms LieCharTwo.SparsePairs.left
+#print axioms LieCharTwo.SparsePairs.right
+#print axioms LieCharTwo.ModelTorus59.inverse
+#print axioms LieCharTwo.ModelTorus59.commute
+#print axioms LieCharTwo.ModelTorus59.eigen
+#print axioms LieCharTwo.ModelTorus59.brackets
+#print axioms LieCharTwo.ModelTorus59.ranks
+#print axioms LieCharTwo.ModelTorus59.generators
