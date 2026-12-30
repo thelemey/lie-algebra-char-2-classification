@@ -30,11 +30,13 @@ theorem action (g : ∀ a i j, ⁅tor b j,root b a i⁆ = if bit a j then root b
   | add v w _ _ u t => rw [lie_add,u,t]; split <;> simp
   | smul c v _ t => rw [lie_smul,t]; split <;> simp
 
+def Tests (b : Basis Idx k L) := ∀ a d : A, a ≠ d → ∃ M N : Matrix F F k, M * N = 1 ∧
+    ∀ i j, ∀ x ∈ space b d, ⁅⁅root b a i,root b a j⁆,x⁆ = M i j • x
+
 omit [CharP k 2] in
-include h in
-theorem regular (a d : A) (ne : a ≠ d) (x : L) (hx : x ∈ space b a) (n : x ≠ 0) :
+theorem check (t : Tests b) (a d : A) (ne : a ≠ d) (x : L) (hx : x ∈ space b a) (n : x ≠ 0) :
     ∃ y ∈ space b a, ∃ c : k, c ≠ 0 ∧ ∀ v ∈ space b d, ⁅⁅x,y⁆,v⁆ = c • v := by
-  obtain ⟨M,N,r,g⟩ := h.pairs a d ne
+  obtain ⟨M,N,r,g⟩ := t a d ne
   obtain ⟨c,e⟩ := (Submodule.mem_span_range_iff_exists_fun k).mp hx
   have t : ∃ j, ∑ i, c i * M i j ≠ 0 := by
     by_contra! p
@@ -45,6 +47,11 @@ theorem regular (a d : A) (ne : a ≠ d) (x : L) (hx : x ∈ space b a) (n : x �
   intro v hv
   rw [← e,sum_lie,sum_lie,Finset.sum_smul]
   exact Finset.sum_congr rfl fun i _ => by rw [smul_lie,smul_lie,g i j v hv,smul_smul]
+
+omit [CharP k 2] in
+include h in
+theorem regular (a d : A) (ne : a ≠ d) (x : L) (hx : x ∈ space b a) (n : x ≠ 0) :
+    ∃ y ∈ space b a, ∃ c : k, c ≠ 0 ∧ ∀ v ∈ space b d, ⁅⁅x,y⁆,v⁆ = c • v := check b h.pairs a d ne x hx n
 
 omit [CharP k 2] in
 include h in

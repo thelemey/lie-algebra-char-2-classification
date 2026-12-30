@@ -347,3 +347,6 @@ import LieCharTwo.SpinJacobi58F
 import LieCharTwo.SpinJacobi58
 import LieCharTwo.SpinLie58
 import LieCharTwo.SpinTorus58
+import LieCharTwo.ExtensionAction
+import LieCharTwo.ExtensionSquare
+import LieCharTwo.ExtensionFrame
