@@ -254,3 +254,5 @@ import LieCharTwo.FilteredDefect
 import LieCharTwo.FilteredOrder
 import LieCharTwo.FilteredLift
 import LieCharTwo.RelativeMaps
+import LieCharTwo.FilteredSix
+import LieCharTwo.FilteredTorus

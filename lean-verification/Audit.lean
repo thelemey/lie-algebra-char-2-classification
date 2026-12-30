@@ -2180,3 +2180,8 @@ import LieCharTwo
 #print axioms LieCharTwo.RelativeMaps.odd
 #print axioms LieCharTwo.RelativeMaps.relative
 #print axioms LieCharTwo.RelativeMaps.no_toral_rows
+#print axioms LieCharTwo.FilteredSix.transfer
+#print axioms LieCharTwo.FilteredSix.zero
+#print axioms LieCharTwo.FilteredSix.exact_six
+#print axioms LieCharTwo.FilteredTorus.faithful
+#print axioms LieCharTwo.FilteredTorus.degree
