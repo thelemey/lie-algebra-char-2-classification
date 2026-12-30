@@ -1941,3 +1941,8 @@ import LieCharTwo
 #print axioms LieCharTwo.GradedAction.positive
 #print axioms LieCharTwo.GradedAction.negative
 #print axioms LieCharTwo.GradedAction.mixed
+#print axioms LieCharTwo.GradedEven.plus
+#print axioms LieCharTwo.GradedEven.action
+#print axioms LieCharTwo.GradedEven.distinct
+#print axioms LieCharTwo.GradedEven.central
+#print axioms LieCharTwo.GradedEven.same
