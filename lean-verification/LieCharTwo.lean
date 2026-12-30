@@ -333,3 +333,7 @@ import LieCharTwo.Rechart
 import LieCharTwo.RechartBase
 import LieCharTwo.RechartParam
 import LieCharTwo.RechartCoeff
+import LieCharTwo.RechartAvoid
+import LieCharTwo.RechartMark
+import LieCharTwo.RechartFamily
+import LieCharTwo.Note214

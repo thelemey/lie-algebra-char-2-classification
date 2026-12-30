@@ -2582,3 +2582,17 @@ import LieCharTwo
 #print axioms LieCharTwo.RechartCoeff.bit
 #print axioms LieCharTwo.RechartCoeff.vector
 #print axioms LieCharTwo.RechartCoeff.realize
+#print axioms LieCharTwo.RechartAvoid.exceptions
+#print axioms LieCharTwo.RechartAvoid.affine
+#print axioms LieCharTwo.RechartAvoid.generic
+#print axioms LieCharTwo.RechartMark.lift
+#print axioms LieCharTwo.RechartMark.marked
+#print axioms LieCharTwo.RechartMark.specialize
+#print axioms LieCharTwo.RechartFamily.realize
+#print axioms LieCharTwo.RechartFamily.cofinite
+#print axioms LieCharTwo.RechartFamily.unique
+#print axioms LieCharTwo.Note214.recover
+#print axioms LieCharTwo.Note214.unique
+#print axioms LieCharTwo.Note214.branch
+#print axioms LieCharTwo.Note214.classify
+#print axioms LieCharTwo.Note214.note
