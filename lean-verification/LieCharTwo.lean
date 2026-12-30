@@ -155,3 +155,4 @@ import LieCharTwo.Note208
 import LieCharTwo.SpecialVector
 import LieCharTwo.SpecialShift
 import LieCharTwo.SpecialGrading
+import LieCharTwo.SpecialDerivation

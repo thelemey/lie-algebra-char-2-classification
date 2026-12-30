@@ -1592,3 +1592,13 @@ import LieCharTwo
 #print axioms LieCharTwo.SpecialGrading.neighbor
 #print axioms LieCharTwo.SpecialGrading.transport
 #print axioms LieCharTwo.SpecialGrading.regular
+#print axioms LieCharTwo.SpecialDerivation.choose
+#print axioms LieCharTwo.SpecialDerivation.commute
+#print axioms LieCharTwo.SpecialDerivation.delta_val
+#print axioms LieCharTwo.SpecialDerivation.leibniz
+#print axioms LieCharTwo.SpecialDerivation.nil
+#print axioms LieCharTwo.SpecialDerivation.belong
+#print axioms LieCharTwo.SpecialDerivation.formula
+#print axioms LieCharTwo.SpecialDerivation.preserve
+#print axioms LieCharTwo.SpecialDerivation.center
+#print axioms LieCharTwo.SpecialDerivation.tor
