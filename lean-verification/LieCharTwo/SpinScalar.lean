@@ -13,7 +13,7 @@ def TrivialComm : Prop :=
   ∀ C : End k V, (∀ x, C (C x) = 0) → (∀ a x, C (P a x) = P a (C x)) → ∀ x, C x = 0
 
 /-- Note 22's divisibility argument applies even without a quadratic refinement. -/
-theorem rigidity (alt : B.IsAlt) (nd : B.Nondegenerate)
+theorem rigidity [IsAlgClosed k] (alt : B.IsAlt) (nd : B.Nondegenerate)
     (dx : finrank k X = 8) (dv : finrank k V = 16)
     (weyl : ∀ a b x, P a (P b x) = P b (P a x) + B a b • x) : TrivialComm P := by
   have t : StrictFamily (fun _ : Unit => (0 : End k X)) :=
@@ -32,6 +32,9 @@ theorem rigidity (alt : B.IsAlt) (nd : B.Nondegenerate)
   · intro x
     have a : C x ∈ ker C := mem_ker.mpr (sq x)
     rwa [u,Submodule.mem_bot] at a
-  exact fun x => mem_ker.mp (show x ∈ ker C from u.symm ▸ (Submodule.mem_top : x ∈ (⊤ : Submodule k V)))
+  intro x
+  apply mem_ker.mp
+  rw [u]
+  trivial
 
 end LieCharTwo.SpinScalar

@@ -46,7 +46,7 @@ jobs:
       # project cache, no flattened files, no unchecked cross-module imports.
       - name: Operator identities in the revised Note 207
         run: lake env python3 ci.py build LieCharTwo.PencilEvaluations LieCharTwo.PencilImage LieCharTwo.PencilPolarization
-      - name: Pencils, central test and special torus (206–209)
+      - name: Pencils, special torus and odd weights (206–210)
         run: lake env python3 ci.py build LieCharTwo.Note208 LieCharTwo.SpecialPoint LieCharTwo.SpecialNil LieCharTwo.PlaneEven LieCharTwo.PlaneRegular LieCharTwo.PlaneRadical LieCharTwo.OddRigid
       - name: Spectral certificates (257)
         run: lake env python3 ci.py build LieCharTwo.SixSpectrum

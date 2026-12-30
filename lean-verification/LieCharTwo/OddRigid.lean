@@ -10,8 +10,7 @@ variable {k : Type*} {L : Type v} [Field k] [CharP k 2] [LieRing L] [LieAlgebra 
   {N : ∀ j, End k (W j)} {d : I → I → k} (p : Data G i N d t)
   (s : finrank k (range (N i)) = 4) (nj : j ≠ 0) (hj : G.χ j t = 0) (ha : G.χ a t = 1)
 
-
-variable (u : Compatible G N) (e : j+a = b) (f : j+b = a)
+variable [IsAlgClosed k] (u : Compatible G N) (e : j+a = b) (f : j+b = a)
 
 include p nj hj ha in
 theorem rigid : SpinScalar.TrivialComm (gamma G e f) := by
