@@ -2275,3 +2275,6 @@ import LieCharTwo
 #print axioms LieCharTwo.PolarLine.dual
 #print axioms LieCharTwo.PolarLine.orthogonal
 #print axioms LieCharTwo.PolarLine.scalar
+#print axioms LieCharTwo.OrbitFive.solve
+#print axioms LieCharTwo.OrbitFive.match_forms
+#print axioms LieCharTwo.OrbitFive.orbit
