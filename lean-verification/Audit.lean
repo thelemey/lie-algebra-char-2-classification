@@ -1389,3 +1389,12 @@ import LieCharTwo
 #print axioms LieCharTwo.PencilOmega.norm
 #print axioms LieCharTwo.PencilOmega.edge
 #print axioms LieCharTwo.PencilOmega.obstruction
+#print axioms LieCharTwo.PencilGeneric.both
+#print axioms LieCharTwo.PencilGeneric.unit
+#print axioms LieCharTwo.PencilGeneric.monotone
+#print axioms LieCharTwo.PencilGeneric.propagate
+#print axioms LieCharTwo.PencilGeneric.small
+#print axioms LieCharTwo.PencilGeneric.square_zero
+#print axioms LieCharTwo.PencilGeneric.independent
+#print axioms LieCharTwo.PencilGeneric.mixed
+#print axioms LieCharTwo.PencilGeneric.diagonal
