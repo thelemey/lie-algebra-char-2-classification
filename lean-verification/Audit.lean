@@ -1502,3 +1502,11 @@ import LieCharTwo
 #print axioms LieCharTwo.CentralClifford.alternating
 #print axioms LieCharTwo.CentralClifford.half
 #print axioms LieCharTwo.CentralClifford.exclude
+#print axioms LieCharTwo.CentralLie.val
+#print axioms LieCharTwo.CentralLie.bracket
+#print axioms LieCharTwo.CentralLie.weyl
+#print axioms LieCharTwo.CentralLie.functional
+#print axioms LieCharTwo.CentralLie.regular
+#print axioms LieCharTwo.CentralLie.adjoint
+#print axioms LieCharTwo.CentralLie.lift
+#print axioms LieCharTwo.CentralLie.exclude
