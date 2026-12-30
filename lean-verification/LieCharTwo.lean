@@ -376,3 +376,6 @@ import LieCharTwo.MomentGlue
 import LieCharTwo.PlaneData
 import LieCharTwo.PlaneBits
 import LieCharTwo.PlaneLie
+import LieCharTwo.QuadraticChange
+import LieCharTwo.ChangeCheck
+import LieCharTwo.ChangeTable
