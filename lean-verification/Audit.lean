@@ -1562,3 +1562,7 @@ import LieCharTwo
 #print axioms LieCharTwo.Note208.maximize
 #print axioms LieCharTwo.Note208.at_max
 #print axioms LieCharTwo.Note208.note
+#print axioms LieCharTwo.SpecialVector.root
+#print axioms LieCharTwo.SpecialVector.abelian
+#print axioms LieCharTwo.SpecialVector.choose
+#print axioms LieCharTwo.SpecialVector.same_bracket
