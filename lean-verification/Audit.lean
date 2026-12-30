@@ -1946,3 +1946,8 @@ import LieCharTwo
 #print axioms LieCharTwo.GradedEven.distinct
 #print axioms LieCharTwo.GradedEven.central
 #print axioms LieCharTwo.GradedEven.same
+#print axioms LieCharTwo.GradedOuter.weight
+#print axioms LieCharTwo.GradedOuter.identity
+#print axioms LieCharTwo.GradedOuter.against
+#print axioms LieCharTwo.GradedOuter.lower
+#print axioms LieCharTwo.GradedOuter.coincident
