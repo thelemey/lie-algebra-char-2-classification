@@ -2297,3 +2297,15 @@ import LieCharTwo
 #print axioms LieCharTwo.MatrixGrid.constant
 #print axioms LieCharTwo.MatrixGrid.normalize
 #print axioms LieCharTwo.MatrixGrid.third
+#print axioms LieCharTwo.MatrixScalars.ratio
+#print axioms LieCharTwo.MatrixScalars.second
+#print axioms LieCharTwo.MatrixScalars.slope
+#print axioms LieCharTwo.MatrixScalars.solve
+#print axioms LieCharTwo.TwoCycle.neg
+#print axioms LieCharTwo.TwoCycle.lie
+#print axioms LieCharTwo.TwoCycle.sym
+#print axioms LieCharTwo.TwoCycle.middle
+#print axioms LieCharTwo.TwoCycle.upper
+#print axioms LieCharTwo.TwoCycle.right
+#print axioms LieCharTwo.TwoCycle.lift
+#print axioms LieCharTwo.TwoCycle.project

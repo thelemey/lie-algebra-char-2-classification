@@ -278,3 +278,5 @@ import LieCharTwo.MatrixTest
 import LieCharTwo.MatrixRows
 import LieCharTwo.MatrixTransport
 import LieCharTwo.MatrixGrid
+import LieCharTwo.MatrixScalars
+import LieCharTwo.TwoCycle
