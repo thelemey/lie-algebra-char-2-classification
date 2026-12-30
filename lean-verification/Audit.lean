@@ -1003,3 +1003,11 @@ import LieCharTwo
 #print axioms LieCharTwo.CentreBound.polarization
 #print axioms LieCharTwo.CentreBound.codes
 #print axioms LieCharTwo.CentreBound.bound
+#print axioms LieCharTwo.CentreMinor.certificate
+#print axioms LieCharTwo.CentreMinor.dot_val
+#print axioms LieCharTwo.CentreMinor.left_inverse
+#print axioms LieCharTwo.CentreMinor.column
+#print axioms LieCharTwo.CentreMinor.generator
+#print axioms LieCharTwo.CentreMinor.solve
+#print axioms LieCharTwo.CentreMinor.bound
+#print axioms LieCharTwo.CentreMinor.rank_selected
