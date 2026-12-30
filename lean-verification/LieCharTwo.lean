@@ -355,3 +355,5 @@ import LieCharTwo.SpinCut58
 import LieCharTwo.SpinChart58
 import LieCharTwo.Note204
 import LieCharTwo.FullEight
+import LieCharTwo.DualAxes
+import LieCharTwo.WeightForm

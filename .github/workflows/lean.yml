@@ -50,7 +50,7 @@ jobs:
       - name: Corrected model of dimension 59 (212)
         run: lake env python3 ci.py build LieCharTwo.ModelPlanes59 LieCharTwo.Note214
       - name: Restricted extension for the 58-dimensional model (204)
-        run: lake env python3 ci.py build LieCharTwo.SpinLie58 LieCharTwo.SpinTorus58 LieCharTwo.Note204 LieCharTwo.FullEight
+        run: lake env python3 ci.py build LieCharTwo.SpinLie58 LieCharTwo.SpinTorus58 LieCharTwo.Note204 LieCharTwo.WeightForm
       - name: Pencils, special torus and odd weights (206–211)
         run: lake env python3 ci.py build LieCharTwo.Note208 LieCharTwo.SpecialPoint LieCharTwo.SpecialNil LieCharTwo.PlaneEven LieCharTwo.PlaneRegular LieCharTwo.PlaneRadical LieCharTwo.GradedTable
       - name: Spectral certificates (257)
