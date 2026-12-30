@@ -246,3 +246,4 @@ import LieCharTwo.OddPolar
 import LieCharTwo.Original59
 import LieCharTwo.ChartPlanes
 import LieCharTwo.ModelPlanes59
+import LieCharTwo.FrameDiagonal

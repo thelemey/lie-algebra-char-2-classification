@@ -2140,3 +2140,7 @@ import LieCharTwo
 #print axioms LieCharTwo.ChartPlanes.four
 #print axioms LieCharTwo.ModelPlanes59.old
 #print axioms LieCharTwo.ModelPlanes59.switched
+#print axioms LieCharTwo.FrameDiagonal.toral
+#print axioms LieCharTwo.FrameDiagonal.onto
+#print axioms LieCharTwo.FrameDiagonal.characters
+#print axioms LieCharTwo.FrameDiagonal.generated
