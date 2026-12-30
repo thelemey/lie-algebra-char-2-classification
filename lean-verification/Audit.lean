@@ -2115,3 +2115,7 @@ import LieCharTwo
 #print axioms LieCharTwo.ModelField59.cubic
 #print axioms LieCharTwo.ModelField59.constants
 #print axioms LieCharTwo.ModelField59.extension
+#print axioms LieCharTwo.BracketPlanes.nonzero
+#print axioms LieCharTwo.BracketPlanes.lower
+#print axioms LieCharTwo.BracketPlanes.upper
+#print axioms LieCharTwo.BracketPlanes.dimension

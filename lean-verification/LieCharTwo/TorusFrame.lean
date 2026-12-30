@@ -20,7 +20,15 @@ def coord : J → A := ![0,1,3]
 theorem axis : ∀ i j, bit (coord i) j = decide (i = j) := by decide +kernel
 
 variable {k L : Type*} [Field k] [CharP k 2] [LieRing L] [LieAlgebra k L]
-  (b : Basis Idx k L) (h : Chart b)
+
+/-- The toral frame uses no regularity of pairings. -/
+structure Action (b : Basis Idx k L) : Prop where
+  co : ∀ i j, ⁅tor b i,tor b j⁆ = 0
+  act : ∀ a i j, ⁅tor b j,root b a i⁆ = if bit a j then root b a i else 0
+
+def ofChart (b : Basis Idx k L) (h : Chart b) : Action b := ⟨h.co,h.act⟩
+
+variable (b : Basis Idx k L) (h : Action b)
 
 omit [CharP k 2] in
 include h in
@@ -33,7 +41,7 @@ theorem independent : LinearIndependent k (fun j => ad k L (tor b j)) := by
   simp [smul_lie,h.act,axis] at g
   exact g.resolve_right (b.ne_zero _)
 
-noncomputable def frame (h : Chart b) : Frame k L 3 where
+noncomputable def frame (h : Action b) : Frame k L 3 where
   op i := ad k L (tor b i)
   inside i := ad_mem _
   independent := independent b h

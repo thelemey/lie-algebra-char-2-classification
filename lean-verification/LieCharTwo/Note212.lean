@@ -16,7 +16,7 @@ def Model (K M : Type*) [Field K] [CharP K 2] [LieRing M] [LieAlgebra K M] : Pro
     ∀ a d, a ≠ 0 → d ≠ 0 → a ≠ d → RegularPair (S.X a) (S.X d)
 
 theorem pairs (b : Basis Idx k L) (h : TorusChart.Chart b) :
-    ∀ a d, a ≠ 0 → d ≠ 0 → a ≠ d → RegularPair ((frame b h).X a) ((frame b h).X d) := by
+    ∀ a d, a ≠ 0 → d ≠ 0 → a ≠ d → RegularPair ((frame b (ofChart b h)).X a) ((frame b (ofChart b h)).X d) := by
   intro a d ha hd ne
   obtain ⟨i,rfl⟩ := (labels a).resolve_left ha
   obtain ⟨j,rfl⟩ := (labels d).resolve_left hd
@@ -25,11 +25,11 @@ theorem pairs (b : Basis Idx k L) (h : TorusChart.Chart b) :
 
 theorem criterion [FiniteDimensional k L] (b : Basis Idx k L) (h : TorusChart.Chart b)
     (inner : (envelope k L).toSubmodule = LinearMap.range (ad k L)) : Model k L := by
-  have faith := faithful b h
-  have self := CubicCriterion.central (frame b h) faith inner (dim b h)
-  have simple := WeightIdeals.simple (frame b h) self (full b h) (by decide)
+  have faith := faithful b (ofChart b h)
+  have self := CubicCriterion.central (frame b (ofChart b h)) faith inner (dim b (ofChart b h))
+  have simple := WeightIdeals.simple (frame b (ofChart b h)) self (full b (ofChart b h)) (by decide)
     (pairs b h) faith (TorusChart.perfect b h)
-  refine ⟨?_,simple,inner,frame b h,self,dim b h,full b h,pairs b h⟩
+  refine ⟨?_,simple,inner,frame b (ofChart b h),self,dim b (ofChart b h),full b (ofChart b h),pairs b h⟩
   rw [b.equivFun.finrank_eq,Module.finrank_pi,Fintype.card_congr SparsePairs.order]
   exact Fintype.card_fin 59
 
