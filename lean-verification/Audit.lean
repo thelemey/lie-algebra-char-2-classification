@@ -2144,3 +2144,10 @@ import LieCharTwo
 #print axioms LieCharTwo.FrameDiagonal.onto
 #print axioms LieCharTwo.FrameDiagonal.characters
 #print axioms LieCharTwo.FrameDiagonal.generated
+#print axioms LieCharTwo.FramePencil.regular
+#print axioms LieCharTwo.FramePencil.central
+#print axioms LieCharTwo.FramePencil.grading
+#print axioms LieCharTwo.FrameReduction.restricted
+#print axioms LieCharTwo.FrameReduction.input
+#print axioms LieCharTwo.FrameReduction.square_zero
+#print axioms LieCharTwo.FrameReduction.recover

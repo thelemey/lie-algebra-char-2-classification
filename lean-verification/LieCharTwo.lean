@@ -247,3 +247,5 @@ import LieCharTwo.Original59
 import LieCharTwo.ChartPlanes
 import LieCharTwo.ModelPlanes59
 import LieCharTwo.FrameDiagonal
+import LieCharTwo.FramePencil
+import LieCharTwo.FrameReduction
