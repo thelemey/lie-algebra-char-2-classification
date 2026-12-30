@@ -1308,3 +1308,11 @@ import LieCharTwo
 #print axioms LieCharTwo.PencilEdges.consistent
 #print axioms LieCharTwo.PencilEdges.planes
 #print axioms LieCharTwo.PencilEdges.changes
+#print axioms LieCharTwo.PencilElimination.twice
+#print axioms LieCharTwo.PencilElimination.inverse
+#print axioms LieCharTwo.PencilElimination.square
+#print axioms LieCharTwo.PencilElimination.conjugate
+#print axioms LieCharTwo.PencilElimination.shift
+#print axioms LieCharTwo.PencilElimination.eliminate
+#print axioms LieCharTwo.PencilAdjoint.transfer
+#print axioms LieCharTwo.PencilAdjoint.obstruction

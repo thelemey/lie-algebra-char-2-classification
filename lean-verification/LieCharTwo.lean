@@ -117,3 +117,5 @@ import LieCharTwo.PencilVolume
 import LieCharTwo.PencilObstruction
 import LieCharTwo.PencilCoefficients
 import LieCharTwo.PencilEdges
+import LieCharTwo.PencilElimination
+import LieCharTwo.PencilAdjoint
