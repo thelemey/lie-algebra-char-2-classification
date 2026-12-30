@@ -1545,3 +1545,9 @@ import LieCharTwo
 #print axioms LieCharTwo.CentralRank.rank
 #print axioms LieCharTwo.CentralRank.direction
 #print axioms LieCharTwo.CentralRank.internal
+#print axioms LieCharTwo.CentralPath.criterion
+#print axioms LieCharTwo.CentralPath.retain
+#print axioms LieCharTwo.CentralPath.preserve
+#print axioms LieCharTwo.CentralPath.transfer_center
+#print axioms LieCharTwo.CentralPath.direction
+#print axioms LieCharTwo.CentralPath.gain
