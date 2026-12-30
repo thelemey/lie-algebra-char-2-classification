@@ -1566,3 +1566,16 @@ import LieCharTwo
 #print axioms LieCharTwo.SpecialVector.abelian
 #print axioms LieCharTwo.SpecialVector.choose
 #print axioms LieCharTwo.SpecialVector.same_bracket
+#print axioms LieCharTwo.SpecialShift.section_exists
+#print axioms LieCharTwo.SpecialShift.exists_coeff
+#print axioms LieCharTwo.SpecialShift.value
+#print axioms LieCharTwo.SpecialShift.product
+#print axioms LieCharTwo.SpecialShift.same
+#print axioms LieCharTwo.SpecialShift.square
+#print axioms LieCharTwo.SpecialShift.zero
+#print axioms LieCharTwo.SpecialShift.second
+#print axioms LieCharTwo.SpecialShift.double
+#print axioms LieCharTwo.SpecialShift.bracket
+#print axioms LieCharTwo.SpecialShift.bracket_same
+#print axioms LieCharTwo.SpecialShift.sqr
+#print axioms LieCharTwo.SpecialShift.tor
