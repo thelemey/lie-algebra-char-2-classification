@@ -1468,3 +1468,13 @@ import LieCharTwo
 #print axioms LieCharTwo.Note207.nil
 #print axioms LieCharTwo.Note207.for_base
 #print axioms LieCharTwo.Note207.note
+#print axioms LieCharTwo.SpinPlane.bound
+#print axioms LieCharTwo.SpinPlane.indices
+#print axioms LieCharTwo.SpinPlane.dual
+#print axioms LieCharTwo.SpinPlane.one
+#print axioms LieCharTwo.SpinPlane.two
+#print axioms LieCharTwo.SpinPlane.obstruction
+#print axioms LieCharTwo.SpinPlane.kernel_step
+#print axioms LieCharTwo.SpinPlane.extend
+#print axioms LieCharTwo.SpinPlane.vacuum
+#print axioms LieCharTwo.SpinPlane.exclude
