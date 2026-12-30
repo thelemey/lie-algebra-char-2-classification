@@ -249,3 +249,4 @@ import LieCharTwo.ModelPlanes59
 import LieCharTwo.FrameDiagonal
 import LieCharTwo.FramePencil
 import LieCharTwo.FrameReduction
+import LieCharTwo.Corrections

@@ -2151,3 +2151,11 @@ import LieCharTwo
 #print axioms LieCharTwo.FrameReduction.input
 #print axioms LieCharTwo.FrameReduction.square_zero
 #print axioms LieCharTwo.FrameReduction.recover
+#print axioms LieCharTwo.Corrections.d1_apply
+#print axioms LieCharTwo.Corrections.cyclic
+#print axioms LieCharTwo.Corrections.d2_apply
+#print axioms LieCharTwo.Corrections.complex
+#print axioms LieCharTwo.Corrections.first
+#print axioms LieCharTwo.Corrections.alternating
+#print axioms LieCharTwo.Corrections.skew
+#print axioms LieCharTwo.Corrections.toral
