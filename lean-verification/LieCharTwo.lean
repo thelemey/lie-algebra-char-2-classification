@@ -291,3 +291,5 @@ import LieCharTwo.TwoChange
 import LieCharTwo.TwoNormal
 import LieCharTwo.MatrixRatio
 import LieCharTwo.TwoRatio
+import LieCharTwo.TwoExtreme
+import LieCharTwo.TwoEnds

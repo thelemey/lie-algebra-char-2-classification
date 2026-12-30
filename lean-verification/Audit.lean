@@ -2368,3 +2368,15 @@ import LieCharTwo
 #print axioms LieCharTwo.TwoRatio.axis
 #print axioms LieCharTwo.TwoRatio.squares
 #print axioms LieCharTwo.TwoRatio.delta
+#print axioms LieCharTwo.TwoExtreme.vanish
+#print axioms LieCharTwo.TwoExtreme.top
+#print axioms LieCharTwo.TwoExtreme.opposite
+#print axioms LieCharTwo.TwoExtreme.lows
+#print axioms LieCharTwo.TwoExtreme.pair
+#print axioms LieCharTwo.TwoEnds.disjoint
+#print axioms LieCharTwo.TwoEnds.toral
+#print axioms LieCharTwo.TwoEnds.odd
+#print axioms LieCharTwo.TwoEnds.exchange
+#print axioms LieCharTwo.TwoEnds.exchange_scalar
+#print axioms LieCharTwo.TwoEnds.lower
+#print axioms LieCharTwo.TwoEnds.coefficient
