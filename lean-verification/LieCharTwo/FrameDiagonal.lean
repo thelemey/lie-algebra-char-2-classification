@@ -23,8 +23,8 @@ theorem onto [FiniteDimensional k L] (d : finrank k T.H = n) : T.H.map (ad k L) 
     finrank_span_eq_card T.independent,Fintype.card_fin,d]
 
 include self in
-theorem characters : ∃ χ : Index n → L →ₗ[k] k,
-    (∀ x ∈ T.H, ∀ i j, χ (i+j) x = χ i x + χ j x) ∧
+theorem all_characters : ∃ χ : Index n → L →ₗ[k] k,
+    (∀ i j x, χ (i+j) x = χ i x + χ j x) ∧
     (∀ x ∈ T.H, (∀ i, χ i x = 0) → x = 0) ∧
     ∀ x ∈ T.H, ∀ i, ∀ y ∈ T.X i, ⁅x,y⁆ = χ i x • y := by
   obtain ⟨p,hp,_⟩ := T.coordinates
@@ -45,7 +45,7 @@ theorem characters : ∃ χ : Index n → L →ₗ[k] k,
       simp only [LieDerivation.smul_apply,hu,map_smul,Pi.smul_apply,smul_eq_mul,smul_smul]
       rw [Finset.mul_sum]; simp only [mul_left_comm]
   refine ⟨χ,?_,?_,act⟩
-  · intro x _ a b; simp [eval,add_mul,Finset.sum_add_distrib]
+  · intro a b x; simp [eval,add_mul,Finset.sum_add_distrib]
   intro x hx z
   apply (injective_iff_map_eq_zero _).mp (simple_ad_injective (k := k))
   apply LieDerivation.ext
@@ -55,6 +55,14 @@ theorem characters : ∃ χ : Index n → L →ₗ[k] k,
   refine Submodule.iSup_induction T.X (motive := fun v => ad k L x v = 0) t ?_ (map_zero _) ?_
   · intro a v hv; rw [ad_apply,act x hx a v hv,z,zero_smul]
   intro u v hu hv; rw [map_add,hu,hv,add_zero]
+
+include self in
+theorem characters : ∃ χ : Index n → L →ₗ[k] k,
+    (∀ x ∈ T.H, ∀ i j, χ (i+j) x = χ i x + χ j x) ∧
+    (∀ x ∈ T.H, (∀ i, χ i x = 0) → x = 0) ∧
+    ∀ x ∈ T.H, ∀ i, ∀ y ∈ T.X i, ⁅x,y⁆ = χ i x • y := by
+  obtain ⟨χ,a,e,t⟩ := all_characters T self
+  exact ⟨χ,fun x _ i j => a i j x,e,t⟩
 
 theorem generated : T.H ≤ Submodule.span k
     {z : L | ∃ (r : Index n) (x y : T.X r), ⁅(x : L),(y : L)⁆ = z} := by

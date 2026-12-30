@@ -392,3 +392,6 @@ import LieCharTwo.DirectionRank
 import LieCharTwo.DirectionPlane
 import LieCharTwo.DirectionLift
 import LieCharTwo.DirectionGlue
+import LieCharTwo.DirectionSquare
+import LieCharTwo.SectionWeights
+import LieCharTwo.SectionLines
