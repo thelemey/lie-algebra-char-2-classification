@@ -1,0 +1,93 @@
+% !TeX program = xelatex
+% Сборка xelatex, два запуска. Внешние таблицы не нужны.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,mathtools,booktabs,array,longtable,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{DejaVu Serif}}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\definecolor{bluegreen}{HTML}{02625C}
+\definecolor{navy}{HTML}{163240}
+\hypersetup{colorlinks=true,urlcolor=bluegreen,linkcolor=bluegreen,bookmarksopen=true}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{5em}
+\rightskip=0pt plus 2em\relax\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{bluegreen}\bfseries АЛГЕБРЫ ЛИ\enspace / \enspace ХАРАКТЕРИСТИКА 2}
+\fancyhead[R]{\small\sffamily\color{navy}Исследовательская записка 263}
+\fancyfoot[L]{\small\sffamily\color{navy}30 декабря 2026 г.\enspace •\enspace Для проверки}
+\fancyfoot[R]{\sffamily\color{bluegreen}\bfseries\thepage}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}}
+\newcommand{\real}[1]{#1}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2ex}{1ex}{\sffamily\LARGE\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.6ex}{0.7ex}{\sffamily\large\bfseries\color{bluegreen}}}
+\makeatother
+\setcounter{secnumdepth}{-1}
+\begin{document}
+\color{navy}
+\section{263. Реализация отрицательной степени и второй обычный класс}\label{ux440ux435ux430ux43bux438ux437ux430ux446ux438ux44f-ux43eux442ux440ux438ux446ux430ux442ux435ux43bux44cux43dux43eux439-ux441ux442ux435ux43fux435ux43dux438-ux438-ux432ux442ux43eux440ux43eux439-ux43eux431ux44bux447ux43dux44bux439-ux43aux43bux430ux441ux441}
+
+Поле \(k\) алгебраически замкнуто характеристики 2. Сохраняем коды \(\mathbb F_8\) и нумерацию с нуля из \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/260-model124.md}{260}. Рассматриваем точку \(a=(1,0,0,0)\), \(b=0\) из последнего пункта \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/262-ordinary124.md}{262}.
+
+\textbf{Теорема с конечной проверкой.} В этой точке существуют две отмеченные таблицы \(A,B\) размерности 124. Обе просты, ограничены и имеют абсолютный торальный ранг 4, все 15 кратностей равны 8, все 210 форм невырожденны и \(\dim[X_i,X_i]=3\) на явном торе. Для тривиальных коэффициентов \[
+ \dim H^2(A,k)=15,\qquad
+ \dim H^2(B,k)=\dim H^2(L_0,k)=14.
+\] Здесь \(L_0\) --- первая таблица 260. Поэтому \(A\) не изоморфна ни \(B\), ни \(L_0\) даже как обычная алгебра Ли. Совпадение размерностей когомологий двух последних таблиц само по себе не даёт изоморфизма.
+
+\subsection{1. Внутреннее сечение и индукция}\label{ux432ux43dux443ux442ux440ux435ux43dux43dux435ux435-ux441ux435ux447ux435ux43dux438ux435-ux438-ux438ux43dux434ux443ux43aux446ux438ux44f}
+
+Пусть \(F^-\) есть центральное расширение \(G\) с \(z=e_{59}\), у которого коцикл ненулевой на четырёх парах \[
+ c(0,26)=1,\qquad c(2,14)=c(3,10)=c(4,16)=2 .
+\] Здесь аргументы означают базисные индексы. Берём нулевые центральные поправки к квадратам всех 59 векторов, \(z^{[2]}=z\). Пишем \[
+ E=G_{-2},\quad V=G_{-1},\quad H=G_0,\quad
+ U=G_1,\quad R=G_2,\quad S=G_3,\quad P=U+R+S
+\] для обычных подъёмов из \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/257-six-grades.md}{257}. В частности, \(E+V\) имеет базис \(e_0,\ldots,e_6\), а \(H\) --- \(e_7,\ldots,e_{21}\).
+
+На подалгебре \(H+P+kz\) имеется одномерный ограниченный модуль с характером \[
+ \chi(e_7)=2,\quad\chi(e_8)=1,\quad\chi(z)=1
+\] и нулями на остальных базисных векторах. Характер исчезает на скобках и согласован с квадратами по таблице. Обозначим через \(u\) ограниченную обёртывающую алгебру. Модуль \[
+ I=u(F^-)\otimes_{u(H+P+kz)} k_\chi
+\] имеет размерность \(2^7=128\) по ограниченной теореме Пуанкаре --- Биркгофа --- Витта. Вектору \(v_m\) соответствует произведение \(e_{i_1}\cdots e_{i_l}\) на образующей, где индексы строго возрастают и \(m=\sum 2^{i_j}\).
+
+\textbf{Построение двух модулей.} Образуем подмодуль \(W_A\) из вектора \[
+ v_{26}+2v_{34}+v_{44}+3v_{82}+3v_{100},\qquad W_B=I/W_A .
+\] У обоих модулей размерность 64. В \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/negative124.py}{negative124.py} действие на \(I\) вычисляется переносом элемента через первый множитель с добавлением скобки и заменой повторения на ограниченный квадрат. Проверяются все коммутаторы и квадраты на 128 входах.
+
+Для выбора базиса \(W_A\) начиная с указанного вектора последовательно применяются \(e_1,\ldots,e_{21}\) к уже отобранным векторам, с добавлением каждого независимого результата. Получены 64 вектора. После этого отдельно проверяется инвариантность под всеми 60 операторами. Базис дополняется до базиса \(I\) сначала вектором \(v_0\), затем мономами в порядке масок с пропуском зависимых. Вторая половина в факторе даёт базис \(W_B\).
+
+\subsection{2. Восстановление скобки на внешней части}\label{ux432ux43eux441ux441ux442ux430ux43dux43eux432ux43bux435ux43dux438ux435-ux441ux43aux43eux431ux43aux438-ux43dux430-ux432ux43dux435ux448ux43dux435ux439-ux447ux430ux441ux442ux438}
+
+Пусть \(W\) есть один из двух модулей и \(w\) --- первый базисный вектор. Обозначим через \(C\) стабилизатор прямой \(kw\) в \(F^-\), через \(\lambda\) --- характер \(C\) на ней. Для знакопеременной эквивариантной скобки \(\beta\) отображение \(f(v)=\beta(w,v)\) удовлетворяет \[
+ f(w)=0,\qquad f\big(xv+\lambda(x)v\big)=[x,f(v)]\qquad(x\in C).
+\] Получена таблица рангов. Последняя пара указывает номер входа и номер координаты выхода, нормируемой до единицы. \[
+ \begin{array}{c|ccc}
+ &\dim C&\text{ранг из }3840&\text{свободная координата}\\ \hline
+ W_A&49&3839&(33,53)\\
+ W_B&53&3839&(23,57)
+ \end{array}
+\] Остальные строки восстанавливаются по эквивариантности \[
+ \beta(xu,v)=[x,\beta(u,v)]+\beta(u,xv).
+\] На каждом шаге используется линейная комбинация с одной неизвестной строкой. Для каждого модуля так получены все 64 строки. В частности, первый вектор цикличен и оценка сверху для \(f\) относится ко всей скобке. В обоих случаях полученная скобка порождает \(F^-\) и проходит полную проверку Якоби. Поэтому при выбранном модуле она единственна с точностью до множителя. Ненулевой множитель снимается масштабированием \(W\).
+
+\subsection{3. Проверка алгебр}\label{ux43fux440ux43eux432ux435ux440ux43aux430-ux430ux43bux433ux435ux431ux440}
+
+В \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/negative124_0.txt}{таблице A} и \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/negative124_1.txt}{таблице B} первые 60 индексов отвечают \(F^-\), остальные идут в построенном порядке. Формат тот же, что в §1 записки 260. В каждом случае проверены знакопеременность и все 310 124 тройки Якоби. Для каждого из 124 базисных векторов \(x\) квадрат матрицы \(\operatorname{ad}x\) выражен через присоединённые действия элементов \(F^-\). На \(F^-\) результаты совпали с заданными квадратами.
+
+Для проверки тора здесь нужен второй элемент из вычисления 258. В кодах поля это \[
+ \begin{aligned}
+ h={}&2e_1+6e_4+7e_6+5e_7+e_{14}+5e_{20}+3e_{25}+3e_{27}\\
+     &+5e_{35}+2e_{37}+7e_{42}+4e_{43}+7e_{50}+3e_{54}+5e_{58}.
+ \end{aligned}
+\] Имеем \(h^{[8]}=h+6z\). Проводим в точности проверку §4 записки 260. Получаются 16 собственных значений над \(\mathbb F_{64}\), размерность ядра 4, остальные размерности 8, все 15 образов скобок размерности 3 и все 210 рангов равны 8. Доказательство простоты и максимальности ранга из §5 записки 260 теперь применимо дословно. Эти проверки таблиц и их различение в следующем пункте не требуют полноты предшествующих классификаций.
+
+\subsection{4. Инвариант обычного изоморфизма}\label{ux438ux43dux432ux430ux440ux438ux430ux43dux442-ux43eux431ux44bux447ux43dux43eux433ux43e-ux438ux437ux43eux43cux43eux440ux444ux438ux437ux43cux430}
+
+Рассмотрим обычные коциклы с тривиальными коэффициентами. Достаточно коцепей веса нуль относительно \(\operatorname{ad}z\). Действительно, при разных весах входов уравнение для тройки \(z,x,y\) даёт \(c(x,y)=c(z,[x,y])\). Эта часть коцикла есть кограница.
+
+В весе нуль остаются пары из \(F^-\times F^-\) и \(W\times W\) или аналогичные пары для \(L_0\). Получаем \(\binom{60}2+\binom{64}2=3786\) переменных. Уравнения накладываются на все тройки с нулём или двумя внешними входами. Размерность кограниц в этом весе равна 60, так как внутреннее сечение совершенно. Ранги систем в порядке \(A,B,L_0\) равны \[
+ 3711,\quad 3712,\quad 3712.
+\] Вычитая ранг и 60 из 3786, получаем утверждение. Ранги матриц с коэффициентами в \(\mathbb F_8\) не меняются при расширении до \(k\).
+
+\textbf{Воспроизведение.} Запустить \texttt{python3\ -B\ negative124.py\ -\/-export} рядом с \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/model124.py}{model124.py} и \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/graded59_257.txt}{graded59\_257.txt}. Ключ экспорта необязателен. Полные таблицы являются результатами вычисления и не используются как исходные данные.
+
+\end{document}

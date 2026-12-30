@@ -1,0 +1,110 @@
+% !TeX program = xelatex
+% Сборка xelatex, два запуска. Внешние таблицы не нужны.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,mathtools,booktabs,array,longtable,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{DejaVu Serif}}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\definecolor{bluegreen}{HTML}{02625C}
+\definecolor{navy}{HTML}{163240}
+\hypersetup{colorlinks=true,urlcolor=bluegreen,linkcolor=bluegreen,bookmarksopen=true}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{5em}
+\rightskip=0pt plus 2em\relax\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{bluegreen}\bfseries АЛГЕБРЫ ЛИ\enspace / \enspace ХАРАКТЕРИСТИКА 2}
+\fancyhead[R]{\small\sffamily\color{navy}Исследовательская записка 265}
+\fancyfoot[L]{\small\sffamily\color{navy}30 декабря 2026 г.\enspace •\enspace Для проверки}
+\fancyfoot[R]{\sffamily\color{bluegreen}\bfseries\thepage}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}}
+\newcommand{\real}[1]{#1}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2ex}{1ex}{\sffamily\LARGE\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.6ex}{0.7ex}{\sffamily\large\bfseries\color{bluegreen}}}
+\makeatother
+\setcounter{secnumdepth}{-1}
+\begin{document}
+\color{navy}
+\section{\texorpdfstring{265. Два обычных класса при \(n=4\), \(d=r=8\) и \(p=3\)}{265. Два обычных класса при n=4, d=r=8 и p=3}}\label{ux434ux432ux430-ux43eux431ux44bux447ux43dux44bux445-ux43aux43bux430ux441ux441ux430-ux43fux440ux438-n4-dr8-ux438-p3}
+
+Пусть \(k\) алгебраически замкнуто характеристики 2. Рассматриваем простую конечномерную обычную алгебру Ли \(L\). Предположим, что в минимальной 2-оболочке \(E\) есть тор \(T\) наибольшей размерности 4 с \(C_E(T)=T\). Все 15 ненулевых весов имеют размерность 8. Для различных ненулевых \(i,j\) все формы \[
+ B_i^j(x,y)=j([x,y]),\qquad x,y\in X_i
+\] невырожденны. В общем положении \(p=\dim[X_i,X_i]=3\). Буква \(p\) здесь обозначает размерность, характеристика поля равна двум.
+
+\textbf{Теорема с вычислительной частью, при условии прежних редукций.} С точностью до обычного изоморфизма имеются ровно два класса. Представители и различающий их инвариант с тривиальными коэффициентами имеют вид \[
+\begin{array}{c|c|c|c}
+ &\dim L&\dim H^2(L,k)&\text{сечение общего положения}\\ \hline
+ L_0&124&14& b\ne0\\
+ A&124&15& b=0
+\end{array}
+\] Обе алгебры ограничены. Их полные таблицы даны в \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/model124_0.txt}{model124\_0.txt} и \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/negative124_0.txt}{negative124\_0.txt}. Третья полученная при фиксированном сечении таблица \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/negative124_1.txt}{B} изоморфна \(L_0\). При этом в \(L_0\) встречается и специальное сечение с \(b=0\).
+
+\textbf{Зависимости.} Существование и различение представителей проверяются непосредственно в \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/260-model124.md}{260} и \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/263-negative124.md}{263}. Полнота и отождествление \(B\) с \(L_0\) используют выводы \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/214-classification59.md}{214}, \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/215-eight-sections.md}{215}, \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/252-eight-centres.md}{252}--\href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/259-eight-lift.md}{259}, \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/261-marked124.md}{261}, \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/262-ordinary124.md}{262} и \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/264-exhaust124.md}{264}. В частности, в доказательство единственности 59-мерного фактора входит исправленная \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/207-square-zero.md}{207}. Это исследовательский вывод по цепочке записок, требующей независимой проверки.
+
+\subsection{1. Почему остаются три таблицы}\label{ux43fux43eux447ux435ux43cux443-ux43eux441ux442ux430ux44eux442ux441ux44f-ux442ux440ux438-ux442ux430ux431ux43bux438ux446ux44b}
+
+По 252 имеем \(\dim(T\cap L)=4\), поэтому \(T\subset L\). Квадраты весовых векторов лежат в \(C_E(T)=T\), так что \(E=L\). Для двоичной гиперплоскости \(U\) в пространстве весов получаем разложение \[
+ F=T\oplus\bigoplus_{0\ne i\in U}X_i,\qquad
+ W=\bigoplus_{i\notin U}X_i,\qquad
+ L=F\oplus W .
+\] Здесь \(\dim F=60\), \(\dim W=64\). Подалгебра \(F\) ограничена, её центр порождён тороидальным элементом \(z\), соответствующим уравнению гиперплоскости. На \(W\) он действует единицей. Внешняя скобка \(\bigwedge^2W\to F\) эквивариантна и ненулевая, иначе \(W\) был бы идеалом.
+
+В общем положении \(F\) совершенно и \(F/kz\) изоморфно таблице \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/257-six-grades.md}{257}. По 258 обычный коцикл имеет две координаты \(a,b\) размерности четыре, удовлетворяющие одному условию ортогональности, и \((a,b)\ne(0,0)\). Если \(b\ne0\), записка 262 даёт \(L\simeq L_0\). Если \(b=0\), по §2 и §5 записки 262 и §1 записки 264 сечение вместе с квадратами приводится к \(F^-\) из 263. Затем 264 оставляет два модуля, а 263 определяет скобку на каждом с точностью до ненулевого множителя. Он снимается извлечением квадратного корня. Получили \(A\) или \(B\).
+
+По когомологиям \(A\) отличается от обеих оставшихся таблиц. Чтобы решить вопрос о \(B\), будем менять гиперплоскость в этой алгебре.
+
+\subsection{2. Инвариант 60-мерного сечения}\label{ux438ux43dux432ux430ux440ux438ux430ux43dux442-60-ux43cux435ux440ux43dux43eux433ux43e-ux441ux435ux447ux435ux43dux438ux44f}
+
+Для обычной алгебры Ли \(F\) рассмотрим подпространство \(\operatorname{Hom}(\bigwedge^2 F,F)\), порождённое следующими отображениями при \(D\in\operatorname{End}F\), \(u\in F\), \[
+\begin{aligned}
+ (\delta D)(x,y)&=D[x,y]+[Dx,y]+[x,Dy],\\
+ Q_u(x,y)&=[[u,x],[u,y]] .
+\end{aligned}
+\] Обозначим размерность этого подпространства через \(\rho(F)\). Она инвариантна относительно обычных изоморфизмов. Достаточно взять \(Q_u\) для векторов одного базиса. Действительно, \(Q_{cu}=c^2Q_u\) и по правилу Лейбница \[
+ Q_{u+v}+Q_u+Q_v=\delta\big((\operatorname{ad}u)(\operatorname{ad}v)\big).
+\] Следовательно, условие \(\rho(F)\ge m\) открыто в алгебраическом семействе скобок по минорам одной матрицы. Именно для суммы образов применяем открытость.
+
+\textbf{Сокращение вычисления.} При разложении \(F\) относительно \(T\) нулевой вес в пространстве эндоморфизмов имеет размерность \(4^2+7\cdot8^2=464\). Все \(Q_u\) для однородных \(u\) имеют вес нуль в силу характеристики 2. На ненулевом весе \(\alpha\) ядро \(\delta\) состоит из внутренних дифференцирований. В самом деле, берём \(t\in T\) с \(\alpha(t)=1\). Если \(D\) есть дифференцирование веса \(\alpha\), то \[
+ D=[\operatorname{ad}t,D]=\operatorname{ad}(Dt).
+\] Центр имеет вес нуль, так что размерность этого ядра равна 8 для каждого из семи весов. Суммарный вклад ненулевых весов равен \(60^2-464-56=3080\). Остаётся вычислить ранг \(r_0\) матрицы из 464 столбцов \(\delta D\) и 60 столбцов \(Q_u\) в весе нуль. Таким образом, \[
+ \rho(F)=3080+r_0 .
+\]
+
+\subsection{3. Две гиперплоскости в одной таблице}\label{ux434ux432ux435-ux433ux438ux43fux435ux440ux43fux43bux43eux441ux43aux43eux441ux442ux438-ux432-ux43eux434ux43dux43eux439-ux442ux430ux431ux43bux438ux446ux435}
+
+Возьмём в \(B\) элемент \(h\) из §3 записки 263. Над \(\mathbb F_{64}=\mathbb F_8[\omega]\), \(\omega^2+\omega+1=0\), собственные значения \(\operatorname{ad}h\) имеют вид \(s+6\omega t\), где \(s\in\mathbb F_8\), \(t\in\mathbb F_2\). Используем двоичные коды \(s\) из 260. Поскольку \(h\) порождает тор, эти значения однозначно нумеруют веса. Рассмотрим \[
+ U_8:\ t=0,\qquad
+ U_1:\ s\in\{0,2,4,6\}.
+\] Первое сечение есть исходное \(F^-\) по действию \(z\). Второе включает четыре внешних веса.
+
+Программа \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/sections265.py}{sections265.py} строит ядра \(\operatorname{ad}h-\lambda I\), выражает скобки в базисе соответствующего сечения и получает \[
+\begin{array}{c|rrr}
+ &\operatorname{rk}\delta_0&r_0&\rho\\ \hline
+ F_{U_8}&451&461&3541\\
+ F_{U_1}&451&464&3544
+\end{array}
+\] Для воспроизведения запустить \texttt{python3\ -B\ sections265.py} рядом с \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/negative124.py}{negative124.py}, \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/model124.py}{model124.py}, \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/graded59_257.txt}{graded59\_257.txt} и таблицей \(B\). Каждый коэффициент хранится в одном байте. Приведение строк использует сложение и умножение в \(\mathbb F_{64}\). Ведущий столбец выбирается в блоке \(\delta\) до блока \(Q\), что даёт оба ранга за один проход. Они сохраняются при расширении до \(k\).
+
+\subsection{4. Почему можно перейти к общему тору}\label{ux43fux43eux447ux435ux43cux443-ux43cux43eux436ux43dux43e-ux43fux435ux440ux435ux439ux442ux438-ux43a-ux43eux431ux449ux435ux43cux443-ux442ux43eux440ux443}
+
+Недостаточно отличить специальное сечение от \(F^-\), если нормальная форма известна лишь в общем положении. Покажем, что при общем размеченном торе в \(B\) можно требовать \(\rho\ge3544\) даже для всех гиперплоскостей одновременно.
+
+Рассмотрим в аффинном пространстве \(B\) открытое множество элементов \(x\), для которых четыре вектора \(x,x^{[2]},x^{[4]},x^{[8]}\) независимы, \(\dim C_B(x)\le4\), а четыре их квадрата также независимы. Оно содержит \(h\). Эти четыре элемента коммутируют, поэтому их оболочка есть весь централизатор. Квадрат на нём биективен, так что это тор \(T_x\). Получили неприводимое основание с семейством торов. Наоборот, всякий самоцентрализуемый четырёхмерный тор допускает такие образующие по определителю Мура.
+
+Выбор упорядоченного тороидального базиса над этим множеством задаёт конечное этальное накрытие. В самом деле, в локальных координатах уравнения для одного вектора имеют вид \(A y^{(2)}=y\) с обратимой \(A\), где квадрат берётся покоординатно. Якобиан по \(y\) равен единичной матрице. Уравнения выражают все квадраты через линейные функции, что даёт конечность. Из четырёх экземпляров оставляем двоично независимые наборы. Условие равенства нулю каждой двоичной комбинации открыто и замкнуто на этом накрытии. Независимость над \(\mathbb F_2\) для тороидальных векторов равносильна независимости над \(k\) в тороидальном базисе.
+
+Каждая неприводимая компонента накрытия открыта и замкнута по гладкости и отображается на всё основание по конечности и этальности. На накрытии весовые проекторы суть произведения коммутирующих идемпотентов \(\operatorname{ad}t_j\) или \(I+\operatorname{ad}t_j\) для тороидального базиса \((t_j)\). Их образы имеют локально постоянный ранг. Следовательно, на каждой компоненте кратности те же, что над \(h\), а матрицы скобок сечений регулярны в локальных базисах. Условие «хотя бы одна гиперплоскость имеет \(\rho\ge3544\)» открыто, не зависит от разметки и выполнено над \(h\). Уже это позволяет совместить его с общим положением.
+
+Для усиления до всех гиперплоскостей приведём довод о разметках. По §2 записки \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/08-switching.md}{08} и §1 записки \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/215-eight-sections.md}{215} в каждой точке над \(h\) переключения соединяют данную разметку со всеми её трансвекциями внутри одной неприводимой компоненты. Действительно, для центра \(i\) выбираем \(v\in X_i\), у которого все \(j(v^{[2]})\ne0\) при \(j\ne0,i\). Это возможно по невырожденности поляризаций. Тогда двоичная оболочка \(v^{[2]}\) есть \(\ker i\). Неприводимая кривая переключения содержит при нулевом параметре все соответствующие перемаркировки. Чтобы поднять её до пар с образующей \(x\), берём общий набор четырёх двоично независимых коэффициентов при движущемся базисе. Централизатор остаётся тором по постоянству кратностей. Внутри одного размеченного тора множество таких образующих неприводимо, поэтому можно вернуть \(x=h\) у каждого конца.
+
+Трансвекции порождают \(\mathrm{GL}_4(\mathbb F_2)\). Значит, все точки над \(h\) лежат в одной компоненте, и накрытие неприводимо. Для любой фиксированной метки гиперплоскости условие \(\rho\ge3544\) теперь выполнено на непустом открытом множестве по перемаркировке \(U_1\). Пересекаем эти 15 открытых множеств с условиями общего положения из §1.
+
+\subsection{5. Вывод и границы результата}\label{ux432ux44bux432ux43eux434-ux438-ux433ux440ux430ux43dux438ux446ux44b-ux440ux435ux437ux443ux43bux44cux442ux430ux442ux430}
+
+Если бы у полученного общего тора было сечение с \(b=0\), его обычная алгебра по 262 была бы изоморфна \(F^-\) и имела бы \(\rho=3541\). Это невозможно. Поэтому по 262 \[
+ \boxed{B\simeq L_0}.
+\] Это доказательство существования изоморфизма через смену сечения. Матрица изоморфизма \(B\to L_0\) здесь не вычисляется. Для точного определения ранга общего сечения одной открытости было бы недостаточно. Нормализация из 262 даёт один обычный тип \textbf{самого сечения} при \(b\ne0\). Независимый расчёт в той же программе на внутреннем сечении \(L_0\) с элементом §4 записки 260 даёт ранги \(451,464\). Следовательно, для этого типа \(\rho=3544\) в точности. Это также показывает, почему значение 3541 у специального сечения \(B\) не противоречит общему значению 3544.
+
+У \(A\) в общем положении все сечения имеют \(b=0\), поскольку иначе 262 противоречила бы \(\dim H^2(A,k)=15\). Итак, в ранге четыре при заданных гипотезах два класса действительно различны и список полон. Классификация других ветвей размерности 124 и задача совместимости в рангах выше четырёх из этого не следуют.
+
+\end{document}
