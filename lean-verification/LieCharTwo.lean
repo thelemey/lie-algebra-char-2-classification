@@ -141,3 +141,4 @@ import LieCharTwo.PlaneNorm
 import LieCharTwo.CentralTest
 import LieCharTwo.CentralLine
 import LieCharTwo.CentralCommute
+import LieCharTwo.CentralWitness

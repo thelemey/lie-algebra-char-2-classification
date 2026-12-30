@@ -1495,3 +1495,6 @@ import LieCharTwo
 #print axioms LieCharTwo.CentralLine.line
 #print axioms LieCharTwo.CentralCommute.joint
 #print axioms LieCharTwo.CentralCommute.obstruction
+#print axioms LieCharTwo.CentralWitness.dual
+#print axioms LieCharTwo.CentralWitness.transverse
+#print axioms LieCharTwo.CentralWitness.witness
