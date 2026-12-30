@@ -88,6 +88,6 @@ theorem faithful (hx : x ∈ U₂) (ha : G.χ a t = 1) {w : E} (hw : w ≠ 0)
     (e : ⁅x,V G p q a w⁆ = 0) : x = 0 := by
   apply isolate (u := 0) (v := 0) G p q hx (Submodule.zero_mem _) (Submodule.zero_mem _) ha ha
   · simpa [Submodule.span_zero_singleton] using hw
-  rw [e,zero_lie,zero_lie,add_zero,add_zero]
+  simp [e]
 
 end LieCharTwo.FourShift

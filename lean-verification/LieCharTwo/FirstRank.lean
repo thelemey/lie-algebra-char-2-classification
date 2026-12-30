@@ -22,7 +22,9 @@ variable (q : Atlas G p X) (j : J G t) (ha : G.χ a t = 1)
 
 local notation "E" => range (N i)
 
-local notation "A" => (LieAlgebra.ad k L : C2 k L)
+local notation "A₀" => (LieAlgebra.ad k L : C2 k L)
+
+set_option maxHeartbeats 1300000
 
 noncomputable def liftV (ha : G.χ a t = 1) (u : E) : W a := ⟨_,vwt G p q ha u⟩
 
@@ -68,7 +70,7 @@ theorem label_value : d (j.val+i) l.val = G.χ l.val w := by
 
 include d₀ h n in
 theorem rank_four : finrank k E = 4 ∧ ∀ u : E,
-    (∀ v, FirstPolar.pol (Q G p q j l w (j.val+i) A) u v = 0) → u = 0 := by
+    (∀ v, FirstPolar.pol (Q G p q j l w (j.val+i) A₀) u v = 0) → u = 0 := by
   have a := OddNeighbors.odd G p.data j.property.2 p.data.torus.2.1 rfl
   have f := pencil_free G p j l n
   obtain ⟨c,nc,e⟩ := p.data.pencil _ _ f

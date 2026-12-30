@@ -21,6 +21,9 @@ local notation "Y₀" => Y G i t r
 local notation "U₂" => U G t r
 
 
+set_option maxHeartbeats 1500000
+set_option maxRecDepth 4096
+
 local notation "A" => (LieAlgebra.ad k L : C2 k L)
 local notation "P" => flag (laws G p)
 
@@ -98,7 +101,7 @@ theorem even_middle (hx : x ∈ W a) (ha : G.χ a t = 0) (g : x ∈ (flag (laws 
     (by simpa using (S).sub_mem m ((laws G p).ys hu)) ((laws G p).mo hv)
   rwa [z,add_zero]
 
-variable {f : End k L} (hf : f ∈ unary (W 0) A) (o : one P 2 f)
+variable {f : End k L} (hf : f ∈ unary (W 0) (fun x => LieAlgebra.ad k L x)) (o : one (flag (laws G p)) 2 f)
 
 include hf o in
 theorem odd_image (hx : x ∈ W a) (ha : G.χ a t = 1) : f x ∈ M₁ := by

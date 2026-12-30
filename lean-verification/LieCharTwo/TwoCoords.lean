@@ -24,6 +24,9 @@ variable (q : Atlas G p X) (j : J G t) (ha : G.χ a t = 1)
 local notation "E" => range (N i)
 
 
+set_option maxHeartbeats 1500000
+set_option maxRecDepth 4096
+
 local notation "A" => (LieAlgebra.ad k L : C2 k L)
 local notation "s₁" => high G p q
 local notation "x₁" => low G p q
@@ -89,7 +92,7 @@ noncomputable def mat (a : I) : End k E :=
 
 theorem eval (a : I) (u : E) : mat G p q j C a u = coord G p q (j.val+a) (C (x₁ j) (V₁ a u)) := rfl
 
-variable (hc : C ∈ binary (W 0) A)
+variable (hc : C ∈ binary (W 0) (fun x => LieAlgebra.ad k L x))
 
 include h ha hc in
 theorem residue (u : E) : C (x₁ j) (V₁ a u) - V₁ (j.val+a) (mat G p q j C a u) ∈ M₁ :=

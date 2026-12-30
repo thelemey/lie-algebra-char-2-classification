@@ -24,6 +24,9 @@ variable (q : Atlas G p X) (j : J G t) (ha : G.χ a t = 1)
 
 local notation "E" => range (N i)
 
+set_option maxHeartbeats 1500000
+set_option maxRecDepth 4096
+
 local notation "A" => (LieAlgebra.ad k L : C2 k L)
 local notation "P" => flag (laws G p)
 
@@ -54,7 +57,7 @@ theorem adjacent (u v : E) :
   read_pair G p q j (OddNeighbors.odd G p.data j.property.2 ha rfl) u v
     (G.close _ _ _ (low_wt G p q j) _ (wt G p q ha v)) (down G p h q j ha v)
 
-variable {f : End k L} (hf : f ∈ unary (W 0) A) (o : one P 2 f)
+variable {f : End k L} (hf : f ∈ unary (W 0) (fun x => LieAlgebra.ad k L x)) (o : one (flag (laws G p)) 2 f)
 
 include h ha hf o in
 theorem coboundary (u v : E) (e : Z G p q a v = f (V G p q a u)) :
@@ -82,13 +85,13 @@ theorem boundary : Q G p q j l w a (d1 A f) = 0 := by
     coboundary G p h q j ha hf o u v e,coboundary G p h q l ha hf o u v e,
     d₀.scale,← mul_assoc,inv_mul_cancel₀ (d₀.nz l),one_mul,PencilElimination.twice (k := k)] <;> rfl
 
-variable {C : C2 k L} (hc : C ∈ binary (W 0) A) (r : two P 3 C)
+variable {C : C2 k L} (hc : C ∈ binary (W 0) (fun x => LieAlgebra.ad k L x)) (ord : two (flag (laws G p)) 3 C)
 
-include ha hc r in
+include ha hc ord in
 theorem higher : slot G p q j a C = 0 := by
   funext u
   have b := OddNeighbors.odd G p.data j.property.2 ha rfl
-  have g := r (-2) (-1) (low G p q j) (by rw [(P).lo]; trivial) _ (FourCycle.odd_mem (laws G p) (oddV G p q ha u))
+  have g := ord (-2) (-1) (low G p q j) (by rw [(P).lo]; trivial) _ (FourCycle.odd_mem (laws G p) (oddV G p q ha u))
   rw [show (-2 : ℤ) + -1 + 3 = 0 by decide] at g
   change C (low G p q j) (V G p q a u) ∈ Y₀ ⊔ M₁ at g
   have x := FirstWeight.bilinear G p hc (low_wt G p q j) (vwt G p q ha u)
