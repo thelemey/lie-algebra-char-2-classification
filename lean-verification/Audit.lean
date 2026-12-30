@@ -1873,3 +1873,11 @@ import LieCharTwo
 #print axioms LieCharTwo.OddShifts.up
 #print axioms LieCharTwo.OddShifts.down
 #print axioms LieCharTwo.OddShifts.coordinates
+#print axioms LieCharTwo.OddMatrices.part
+#print axioms LieCharTwo.OddMatrices.scalar
+#print axioms LieCharTwo.OddMatrices.initial
+#print axioms LieCharTwo.OddMatrices.link
+#print axioms LieCharTwo.OddMatrices.path
+#print axioms LieCharTwo.OddMatrices.common
+#print axioms LieCharTwo.Note210.actions
+#print axioms LieCharTwo.Note210.note
