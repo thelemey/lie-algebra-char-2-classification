@@ -2493,3 +2493,16 @@ import LieCharTwo
 #print axioms LieCharTwo.TableBlock.preserves
 #print axioms LieCharTwo.TableBlock.invert
 #print axioms LieCharTwo.TableBlock.block
+#print axioms LieCharTwo.TableSum.on_weight
+#print axioms LieCharTwo.TableSum.glue
+#print axioms LieCharTwo.TableSum.test
+#print axioms LieCharTwo.TableOrder.widen
+#print axioms LieCharTwo.TableOrder.join
+#print axioms LieCharTwo.TableOrder.first
+#print axioms LieCharTwo.TableOrder.swap
+#print axioms LieCharTwo.TableOrder.second
+#print axioms LieCharTwo.TableOrder.order
+#print axioms LieCharTwo.TableMap.dim
+#print axioms LieCharTwo.TableMap.assemble
+#print axioms LieCharTwo.TableMap.torus
+#print axioms LieCharTwo.TableMap.action

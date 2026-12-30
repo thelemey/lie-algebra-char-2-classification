@@ -317,3 +317,6 @@ import LieCharTwo.TableMatch
 import LieCharTwo.TableEven
 import LieCharTwo.TableOdd
 import LieCharTwo.TableBlock
+import LieCharTwo.TableSum
+import LieCharTwo.TableOrder
+import LieCharTwo.TableMap
