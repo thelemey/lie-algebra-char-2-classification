@@ -1896,3 +1896,8 @@ import LieCharTwo
 #print axioms LieCharTwo.GradedForm.positive
 #print axioms LieCharTwo.GradedForm.testY
 #print axioms LieCharTwo.GradedForm.negative
+#print axioms LieCharTwo.GradedLabels.proportional
+#print axioms LieCharTwo.GradedLabels.label
+#print axioms LieCharTwo.GradedLabels.parameter
+#print axioms LieCharTwo.GradedLabels.separate
+#print axioms LieCharTwo.GradedLabels.diagonal
