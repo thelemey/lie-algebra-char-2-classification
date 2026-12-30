@@ -1881,3 +1881,10 @@ import LieCharTwo
 #print axioms LieCharTwo.OddMatrices.common
 #print axioms LieCharTwo.Note210.actions
 #print axioms LieCharTwo.Note210.note
+#print axioms LieCharTwo.GradedPair.tor
+#print axioms LieCharTwo.GradedPair.van
+#print axioms LieCharTwo.GradedPair.axis
+#print axioms LieCharTwo.GradedPair.compare
+#print axioms LieCharTwo.GradedPair.flip
+#print axioms LieCharTwo.GradedPair.symmetric
+#print axioms LieCharTwo.GradedPair.uniform
