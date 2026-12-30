@@ -2389,3 +2389,8 @@ import LieCharTwo
 #print axioms LieCharTwo.TwoSolve.extend
 #print axioms LieCharTwo.TwoSolve.formula
 #print axioms LieCharTwo.TwoSolve.eliminate
+#print axioms LieCharTwo.TwoResidual.toral
+#print axioms LieCharTwo.TwoResidual.equality
+#print axioms LieCharTwo.TwoResidual.constant
+#print axioms LieCharTwo.TwoResidual.value
+#print axioms LieCharTwo.TwoResidual.erase
