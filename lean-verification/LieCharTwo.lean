@@ -93,3 +93,4 @@ import LieCharTwo.GradedExtension
 import LieCharTwo.SixAction
 import LieCharTwo.SixFiltration
 import LieCharTwo.GeneralRank
+import LieCharTwo.CubicTorus
