@@ -2309,3 +2309,15 @@ import LieCharTwo
 #print axioms LieCharTwo.TwoCycle.right
 #print axioms LieCharTwo.TwoCycle.lift
 #print axioms LieCharTwo.TwoCycle.project
+#print axioms LieCharTwo.TwoCoords.pos_left
+#print axioms LieCharTwo.TwoCoords.pos_right
+#print axioms LieCharTwo.TwoCoords.odd
+#print axioms LieCharTwo.TwoCoords.kill
+#print axioms LieCharTwo.TwoCoords.left
+#print axioms LieCharTwo.TwoCoords.read
+#print axioms LieCharTwo.TwoCoords.right
+#print axioms LieCharTwo.TwoCoords.down_read
+#print axioms LieCharTwo.TwoCoords.eval
+#print axioms LieCharTwo.TwoCoords.residue
+#print axioms LieCharTwo.TwoCoords.slot_value
+#print axioms LieCharTwo.TwoCoords.value

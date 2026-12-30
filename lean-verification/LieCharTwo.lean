@@ -280,3 +280,4 @@ import LieCharTwo.MatrixTransport
 import LieCharTwo.MatrixGrid
 import LieCharTwo.MatrixScalars
 import LieCharTwo.TwoCycle
+import LieCharTwo.TwoCoords
