@@ -1398,3 +1398,8 @@ import LieCharTwo
 #print axioms LieCharTwo.PencilGeneric.independent
 #print axioms LieCharTwo.PencilGeneric.mixed
 #print axioms LieCharTwo.PencilGeneric.diagonal
+#print axioms LieCharTwo.PencilMaximum.cube
+#print axioms LieCharTwo.PencilMaximum.hom
+#print axioms LieCharTwo.PencilMaximum.origin
+#print axioms LieCharTwo.PencilMaximum.empty
+#print axioms LieCharTwo.PencilMaximum.maximize

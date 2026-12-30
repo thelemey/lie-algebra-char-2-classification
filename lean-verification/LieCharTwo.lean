@@ -128,3 +128,4 @@ import LieCharTwo.PencilSmall
 import LieCharTwo.PencilRange
 import LieCharTwo.PencilOmega
 import LieCharTwo.PencilGeneric
+import LieCharTwo.PencilMaximum
