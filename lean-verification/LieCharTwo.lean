@@ -166,3 +166,5 @@ import LieCharTwo.SpecialPoint
 import LieCharTwo.SpecialSizes
 import LieCharTwo.SpecialForms
 import LieCharTwo.SpecialIdeal
+import LieCharTwo.HomogeneousEngel
+import LieCharTwo.SpecialNil
