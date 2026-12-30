@@ -209,3 +209,4 @@ import LieCharTwo.GradedLabels
 import LieCharTwo.GradedWedge
 import LieCharTwo.GradedSix
 import LieCharTwo.GradedAlt
+import LieCharTwo.SymplecticFour

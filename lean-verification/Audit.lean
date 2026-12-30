@@ -1916,3 +1916,11 @@ import LieCharTwo
 #print axioms LieCharTwo.GradedAlt.faithful
 #print axioms LieCharTwo.GradedAlt.repeated
 #print axioms LieCharTwo.GradedAlt.alternating
+#print axioms LieCharTwo.SymplecticFour.make
+#print axioms LieCharTwo.SymplecticFour.twice
+#print axioms LieCharTwo.SymplecticFour.pair
+#print axioms LieCharTwo.SymplecticFour.basis
+#print axioms LieCharTwo.SymplecticFour.apply
+#print axioms LieCharTwo.SymplecticFour.identity
+#print axioms LieCharTwo.SymplecticFour.scalar
+#print axioms LieCharTwo.SymplecticFour.trace
