@@ -1,0 +1,64 @@
+% !TeX program = xelatex
+% Сборка xelatex, два запуска. Внешние таблицы не нужны.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,mathtools,booktabs,array,longtable,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{DejaVu Serif}}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\definecolor{bluegreen}{HTML}{02625C}
+\definecolor{navy}{HTML}{163240}
+\hypersetup{colorlinks=true,urlcolor=bluegreen,linkcolor=bluegreen,bookmarksopen=true}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{5em}
+\rightskip=0pt plus 2em\relax\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{bluegreen}\bfseries АЛГЕБРЫ ЛИ\enspace / \enspace ХАРАКТЕРИСТИКА 2}
+\fancyhead[R]{\small\sffamily\color{navy}Исследовательская записка 258}
+\fancyfoot[L]{\small\sffamily\color{navy}30 декабря 2026 г.\enspace •\enspace Для проверки}
+\fancyfoot[R]{\sffamily\color{bluegreen}\bfseries\thepage}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}}
+\newcommand{\real}[1]{#1}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2ex}{1ex}{\sffamily\LARGE\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.6ex}{0.7ex}{\sffamily\large\bfseries\color{bluegreen}}}
+\makeatother
+\setcounter{secnumdepth}{-1}
+\begin{document}
+\color{navy}
+\section{258. Две допустимые степени центрального расширения}\label{ux434ux432ux435-ux434ux43eux43fux443ux441ux442ux438ux43cux44bux435-ux441ux442ux435ux43fux435ux43dux438-ux446ux435ux43dux442ux440ux430ux43bux44cux43dux43eux433ux43e-ux440ux430ux441ux448ux438ux440ux435ux43dux438ux44f}
+
+Поле \(k\) алгебраически замкнуто характеристики 2. Работаем в случае \(p=3\) из \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/253-eight-bound.md}{253}, используя изоморфизм фактора трёхмерного сечения с \(G\) из \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/257-six-grades.md}{257}. Степень коцикла означает сумму степеней его входов.
+
+\textbf{Теорема с конечной проверкой.} В градуировке 257 класс центрального расширения необходимым образом лежит в \[
+ H^2_{-1}(G,k)\oplus H^2_1(G,k).
+\] Оба слагаемых четырёхмерны. В явных базисах, задаваемых \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/degree59.py}{degree59.py}, получено условие \[
+  a_0 b_1+a_1 b_0+\theta a_2 b_3+a_3 b_2=0 , \tag{1}
+\] где \(a\) есть компонента степени \(-1\), \(b\) --- степени \(1\), а \(\theta\) --- элемент \(\mathbb F_8\) с кодом 7 в таблице 212. Левую часть можно записать как \(\langle a,b\rangle\) после отождествления второго пространства с двойственным к первому. Одновременный нуль исключён по совершенности.
+
+\subsection{1. Почему линейный тест разделяется по степеням}\label{ux43fux43eux447ux435ux43cux443-ux43bux438ux43dux435ux439ux43dux44bux439-ux442ux435ux441ux442-ux440ux430ux437ux434ux435ux43bux44fux435ux442ux441ux44f-ux43fux43e-ux441ux442ux435ux43fux435ux43dux44fux43c}
+
+По 253 на каждом хорошем торе при выборе двух внутренних форм \(B,C\) для представителя \(z\) класса расширения выполнены \[
+ [B^{-1}C,B^{-1}z_i]=0,\qquad (B^{-1}z_i)^2\in kI ,
+\] где \(z_i\) есть ограничение на пространство веса \(i\). Обе формулы применимы и ко всем переносам класса автоморфизмами \(G\), поскольку исходная необходимость доказана для всех хороших торов и всех представителей.
+
+Пусть \(z=\sum_w z_w\) --- сумма однородных представителей. Автоморфизм \(x_j\mapsto t^j x_j\) на \(G_j\) даёт при обратном образе коцикла сумму \(\sum_w t^w z_w\). Следовательно, первая, линейная, система должна выполняться отдельно на каждом \(z_w\) по бесконечности поля. Смешанные члены второй системы нужно сохранить.
+
+\subsection{2. Проверка и вывод}\label{ux43fux440ux43eux432ux435ux440ux43aux430-ux438-ux432ux44bux432ux43eux434}
+
+Программа перебирает однородные столбцы комплекса так же, как в пункте 4 записки 257. По порядку пар выбираются свободные переменные после исключения со старшим ведущим столбцом. Базис коциклов сокращается по модулю кограниц. Проверяются шесть торов посредством векторов \(x\), удовлетворяющих \(x^{[8]}=x\) и условию независимости \(x,x^{[2]},x^{[4]}\). На каждом торе проверяются кратности и все 42 невырожденности. Для каждого веса берутся первая допустимая форма и первая отличная от неё. Итог линейной проверки имеет вид \[
+ \begin{array}{c|rrrrrr}
+ w&-1&0&1&2&3&4\\ \hline
+ \dim H^2_w &4&1&4&6&4&1\\
+ \dim\ker\text{ теста}&4&0&4&0&0&0
+ \end{array}
+\] На оставшихся восьми столбцах собираются коэффициенты квадратов операторов по модулю скалярных матриц. Ранг системы на квадратичных мономах равен одному с единственным нормированным уравнением (1). Всё вычисление воспроизводится командой \texttt{python3\ -B\ degree59.py}.
+
+\subsection{3. Сокращение параметров}\label{ux441ux43eux43aux440ux430ux449ux435ux43dux438ux435-ux43fux430ux440ux430ux43cux435ux442ux440ux43eux432}
+
+При классификации самих обычных центральных расширений без закреплённой образующей центра разрешено общее масштабирование. Вместе с градуировочными автоморфизмами оно даёт независимые множители на \(a,b\), поскольку система \(c/t=\alpha,\ ct=\beta\) разрешима для любых \(\alpha,\beta\ne0\). Следовательно, до дальнейших отождествлений остаются две копии \(\mathbb P^3\) на осях и многообразие инцидентности \[
+ \{([a],[b])\in\mathbb P^3\times(\mathbb P^3)^*:\ b(a)=0\}
+\] размерности 5 в смешанном случае. В частности, можно брать представителей с двумя независимо нормированными ненулевыми координатами, по одной в каждом блоке. Для ограниченных расширений с фиксированным тороидальным центром общее масштабирование не разрешено, и эту последнюю редукцию применять нельзя.
+
+Остаётся проверить реализуемость расширений посредством внешнего 64-мерного модуля и тождеств со смешанными скобками. Из ортогональности не следует ни существование глобального примера, ни различимость всех точек параметрического пространства.
+
+\end{document}
