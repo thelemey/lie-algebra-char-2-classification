@@ -1362,3 +1362,17 @@ import LieCharTwo
 #print axioms LieCharTwo.PencilSmall.five
 #print axioms LieCharTwo.PencilSmall.zero
 #print axioms LieCharTwo.PencilSmall.all_planes
+#print axioms LieCharTwo.PencilRange.onto
+#print axioms LieCharTwo.PencilRange.der_proj
+#print axioms LieCharTwo.PencilRange.valD
+#print axioms LieCharTwo.PencilRange.valM
+#print axioms LieCharTwo.PencilRange.kernel
+#print axioms LieCharTwo.PencilRange.kerQ
+#print axioms LieCharTwo.PencilRange.sqD
+#print axioms LieCharTwo.PencilRange.intertwine
+#print axioms LieCharTwo.PencilRange.valA
+#print axioms LieCharTwo.PencilRange.rule
+#print axioms LieCharTwo.PencilRange.back
+#print axioms LieCharTwo.PencilRange.inject
+#print axioms LieCharTwo.PencilRange.identity
+#print axioms LieCharTwo.PencilRange.coeff
