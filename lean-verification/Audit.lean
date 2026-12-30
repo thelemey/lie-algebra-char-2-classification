@@ -2204,3 +2204,15 @@ import LieCharTwo
 #print axioms LieCharTwo.FourShift.coefficient
 #print axioms LieCharTwo.FourShift.isolate
 #print axioms LieCharTwo.FourShift.faithful
+#print axioms LieCharTwo.FourCycle.odd_mem
+#print axioms LieCharTwo.FourCycle.top
+#print axioms LieCharTwo.FourCycle.vanish
+#print axioms LieCharTwo.FourCycle.right
+#print axioms LieCharTwo.FourCycle.triple
+#print axioms LieCharTwo.FourCycle.choose
+#print axioms LieCharTwo.FourValues.index
+#print axioms LieCharTwo.FourValues.orthogonal
+#print axioms LieCharTwo.FourValues.cycle
+#print axioms LieCharTwo.FourValues.vanish
+#print axioms LieCharTwo.FourValues.factor
+#print axioms LieCharTwo.FourValues.low_value

@@ -261,3 +261,5 @@ import LieCharTwo.FilteredAction
 import LieCharTwo.FilteredLayers
 import LieCharTwo.FourPair
 import LieCharTwo.FourShift
+import LieCharTwo.FourCycle
+import LieCharTwo.FourValues
