@@ -2266,3 +2266,12 @@ import LieCharTwo
 #print axioms LieCharTwo.Transvections.expand
 #print axioms LieCharTwo.Transvections.extract
 #print axioms LieCharTwo.Transvections.squares
+#print axioms LieCharTwo.FiveCoordinates.prescribe
+#print axioms LieCharTwo.FiveCoordinates.onto
+#print axioms LieCharTwo.FiveCoordinates.injective
+#print axioms LieCharTwo.FiveCoordinates.separate
+#print axioms LieCharTwo.FiveCoordinates.proportional
+#print axioms LieCharTwo.PolarLine.fixed
+#print axioms LieCharTwo.PolarLine.dual
+#print axioms LieCharTwo.PolarLine.orthogonal
+#print axioms LieCharTwo.PolarLine.scalar
