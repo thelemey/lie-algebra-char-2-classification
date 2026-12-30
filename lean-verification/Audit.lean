@@ -1478,3 +1478,7 @@ import LieCharTwo
 #print axioms LieCharTwo.SpinPlane.extend
 #print axioms LieCharTwo.SpinPlane.vacuum
 #print axioms LieCharTwo.SpinPlane.exclude
+#print axioms LieCharTwo.PlaneNorm.cliff
+#print axioms LieCharTwo.PlaneNorm.zero
+#print axioms LieCharTwo.PlaneNorm.auxiliary
+#print axioms LieCharTwo.PlaneNorm.nonzero
