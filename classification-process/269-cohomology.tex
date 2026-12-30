@@ -1,0 +1,93 @@
+% !TeX program = xelatex
+% Сборка xelatex, два запуска. Внешние таблицы не нужны.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,mathtools,booktabs,array,longtable,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{DejaVu Serif}}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\definecolor{bluegreen}{HTML}{02625C}
+\definecolor{navy}{HTML}{163240}
+\hypersetup{colorlinks=true,urlcolor=bluegreen,linkcolor=bluegreen,bookmarksopen=true}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{5em}
+\rightskip=0pt plus 2em\relax\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{bluegreen}\bfseries АЛГЕБРЫ ЛИ\enspace / \enspace ХАРАКТЕРИСТИКА 2}
+\fancyhead[R]{\small\sffamily\color{navy}Исследовательская записка 269}
+\fancyfoot[L]{\small\sffamily\color{navy}30 декабря 2026 г.\enspace •\enspace Для проверки}
+\fancyfoot[R]{\sffamily\color{bluegreen}\bfseries\thepage}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}}
+\newcommand{\real}[1]{#1}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2ex}{1ex}{\sffamily\LARGE\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.6ex}{0.7ex}{\sffamily\large\bfseries\color{bluegreen}}}
+\makeatother
+\setcounter{secnumdepth}{-1}
+\begin{document}
+\color{navy}
+\section{269. Различение двух серий по обычным когомологиям}\label{ux440ux430ux437ux43bux438ux447ux435ux43dux438ux435-ux434ux432ux443ux445-ux441ux435ux440ux438ux439-ux43fux43e-ux43eux431ux44bux447ux43dux44bux43c-ux43aux43eux433ux43eux43cux43eux43bux43eux433ux438ux44fux43c}
+
+В обозначениях \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/268-two-series.md}{268} положим \(h=\dim_{\mathbb F_2}\Gamma\ge1\). Коэффициенты тривиальны, везде используются обычные знакопеременные коцепи.
+
+\textbf{Теорема с конечной проверкой.} Над алгебраически замкнутым полем характеристики 2 имеем \[
+ \dim H^2(L^-(\Gamma),k)=15,\qquad
+ \dim H^2(L^+(\Gamma),k)=
+ \begin{cases}
+ 14,&h=1,\\
+ 13,&h>1 .
+ \end{cases}
+\] Следовательно, при каждом ранге обе конструкции дают по крайней мере два различных обычных класса. Параметры \(\Gamma\) и \(\lambda\Gamma\) при \(\lambda\ne0\) дают изоморфные алгебры одного знака. Необходимость такой связи между параметрами здесь не установлена.
+
+\subsection{1. Ограничение на 60-мерное сечение}\label{ux43eux433ux440ux430ux43dux438ux447ux435ux43dux438ux435-ux43dux430-60-ux43cux435ux440ux43dux43eux435-ux441ux435ux447ux435ux43dux438ux435}
+
+По действию \(z\) достаточно коциклов веса нуль. Действительно, если \(x,y\) имеют веса \(a,b\) с \(a+b\ne0\), то \[
+ (a+b)c(x,y)=c(z,[x,y]).
+\] На каждой ненулевой компоненте это даёт кограницу. Остаются ограничения \(f\) на \(F\times F\) и \(b_a\) на \(W_a\times W_a\). Кограницы в весе нуль определяются функционалами на \(F\).
+
+Из всех пар базисных элементов \(F\) в лексикографическом порядке берём первые 60 с линейно независимыми значениями скобки, пропуская зависимые. Их существование следует из совершенности \(F\). Вычитая единственную кограницу веса нуль, обнуляем на выбранных парах \(f\). Такая нормировка сохраняется при всех \(g_a\) из 268, поскольку каждый вход просто умножается на скаляр.
+
+Сначала решаем систему на одной исходной 124-мерной таблице \(S=F+W\), с её исходной скобкой \(X\) на \(W\). Имеем \(\binom{60}2+\binom{64}2=3786\) переменных. После нормировки и условий коцикла на \(F^3\) пространство возможных \(f\) имеет размерность 19. Налагаем условия на \(F\times W\times W\). Приведение системы над \(\mathbb F_8\) даёт следующие числа. \[
+\begin{array}{c|cc}
+ &A& L_0\\ \hline
+ \dim\{(f,b)\}&15&14\\
+ \dim\{f\}&15&14
+\end{array}
+\] В частности, ограничение на \(F\) инъективно в обоих случаях. Нормированная форма \(f\) определяет каждое \(b_a\) однозначно посредством изоморфизма \(F+W_a\simeq S\) из 268. Если \(f=0\), то весь коцикл равен нулю.
+
+\subsection{\texorpdfstring{2. Совместное условие на \(f\)}{2. Совместное условие на f}}\label{ux441ux43eux432ux43cux435ux441ux442ux43dux43eux435-ux443ux441ux43bux43eux432ux438ux435-ux43dux430-f}
+
+Степенью пары \((i,j)\) в \(F\) назовём \(s_i+s_j\) с весами автоморфизма \(g_a\) из 268. Для базиса нормированных решений записываем степени ненулевых координат \(f\). В следующей таблице указано число однородных ограничений каждого типа. \[
+\begin{array}{c|rrrrrrrr}
+ \text{степень}&-3&-2&-1&0&1&2&3&4\\ \hline
+ A&4&3&4&1&3&0&0&0\\
+ L_0&0&0&3&0&3&3&3&1
+\end{array}
+\] Для \(L_0\) есть ещё одна строка \(f_{-1}+f_0\) с ненулевыми компонентами указанных степеней. После её разделения все 15 полученных форм на \(F\) линейно независимы. Это проверяется дополнительно, поскольку одной неоднородности вектора недостаточно для вывода.
+
+Пусть \(P\) --- пространство ограничений на \(F\) одной исходной таблицы. В полной алгебре необходимо \[
+ f\in\bigcap_{a\ne0}g_a^*P.
+\] На степени \(m\) обратный образ действует множителем \(a^m\). Поэтому для минуса все 15 направлений сохраняются. Для плюса при двух различных ненулевых \(a,b\) прямые, натянутые на \(a^{-1}f_{-1}+f_0\) и \(b^{-1}f_{-1}+f_0\), независимы даже по модулю остальных 13 направлений. Тем самым при \(h>1\) остаётся размерность не более 13.
+
+\subsection{3. Продолжение однородных ограничений}\label{ux43fux440ux43eux434ux43eux43bux436ux435ux43dux438ux435-ux43eux434ux43dux43eux440ux43eux434ux43dux44bux445-ux43eux433ux440ux430ux43dux438ux447ux435ux43dux438ux439}
+
+Для каждого однородного \(f\) степени \(m\) из таблицы пусть \(b\) --- найденная с ним форма на \(W\). На \(W_a\) берём \[
+ b_a=\delta a^{-m}b .
+\] Действительно, обратный образ коцикла \((f,b)\) при изоморфизме из 268 равен \((a^m f,\delta b)\). Деление на \(a^m\) даёт нужную пару. Остальные смешанные значения полагаем нулевыми.
+
+Единственное дополнительное уравнение имеет три различных ненулевых веса \(a,b',c\) с \(c=a+b'\). После сокращения \(\delta\) оно имеет вид \[
+ \begin{aligned}
+ &c^{-m} b(M_{a,b'}(u,v),w)
+ + a^{-m} b(M_{b',c}(v,w),u)\\
+ &\hspace{35mm} + (b')^{-m} b(M_{c,a}(w,u),v)=0.
+ \end{aligned}
+\] Левая часть инвариантна относительно \(F\). Например, это следует из формулы Картана для дифференциала коцепи, так как её дифференциал с одним входом из \(F\) уже нулевой, а следующий дифференциал тождественно равен нулю. Поэтому опять достаточно \(u=w_0\) по цикличности. Проверены все \(64^2\) пар оставшихся входов для каждой из 15 и 13 строк как тождества рациональных функций двух переменных по методу 268. Получены нижние оценки, совпадающие с верхними. При \(h=1\) достаточно исходного вычисления.
+
+\subsection{4. Масштаб подпространства}\label{ux43cux430ux441ux448ux442ux430ux431-ux43fux43eux434ux43fux440ux43eux441ux442ux440ux430ux43dux441ux442ux432ux430}
+
+Изоморфизм \(L^\pm(\Gamma)\to L^\pm(\lambda\Gamma)\) задаётся на \(F\) преобразованием \(g_\lambda^{-1}\) и на \(W_a\) тождественным переносом базиса в \(W_{\lambda a}\). Для скобок с одним смежным индексом это следует из \(g_{\lambda a}=g_a g_\lambda\). Для смешанных скобок используется \(P+Q+R=0\) для каждой строки (2) записки 268.
+
+В частности, при \(h=2\) достаточно рассматривать \(\Gamma=\langle1,t\rangle_{\mathbb F_2}\), \(t\notin\{0,1\}\). Замены \(t\mapsto t+1\) и \(t\mapsto1/t\) дают изоморфные таблицы одного знака. Выделение всех обычных орбит внутри знака остаётся отдельной задачей.
+
+\textbf{Проверка.} Команда \texttt{python3\ -B\ cohom269.py} использует \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/cohom269.py}{cohom269.py} и файлы проверки \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/series268.py}{268}. Базисы коциклов восстанавливаются из уравнений, файлы готовых коциклов не требуются.
+
+\end{document}
