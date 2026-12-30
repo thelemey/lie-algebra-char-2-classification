@@ -47,10 +47,10 @@ jobs:
           build: 'false'
       # Build small subgraphs first so cold jobs do not launch all independent
       # Mathlib imports at once. The last build also covers any new modules.
-      - name: Pencils and Fano plane (206)
+      - name: Pencils, Fano plane and Jordan chains (206–207)
         timeout-minutes: 12
         run: |
-          lake build LieCharTwo.PencilTable
+          lake build LieCharTwo.PencilPart
       - name: Packed matrices and the 59-dimensional spectrum (257)
         timeout-minutes: 12
         run: |
@@ -66,17 +66,24 @@ jobs:
         run: |
           lake build LieCharTwo.Characters LieCharTwo.Spectrum
           lake build LieCharTwo.Centralizer LieCharTwo.Models
-      - name: Restricted envelope and toral rank
+      - name: Switching and multiplicity
         timeout-minutes: 15
-        run: |
-          lake build LieCharTwo.Restricted
-          lake build LieCharTwo.GeneralRank
-      - name: Cubic torus and the criterion for simplicity
-        timeout-minutes: 20
-        run: |
-          lake build LieCharTwo.CubicTorus
-          lake build LieCharTwo.CubicCriterion
-          lake build LieCharTwo.WeightIdeals
+        run: lake build LieCharTwo.Multiplicity
+      - name: Restricted envelope
+        timeout-minutes: 15
+        run: lake build LieCharTwo.Restricted
+      - name: General toral rank
+        timeout-minutes: 15
+        run: lake build LieCharTwo.GeneralRank
+      - name: Cubic torus
+        timeout-minutes: 15
+        run: lake build LieCharTwo.CubicTorus
+      - name: Cubic criterion
+        timeout-minutes: 15
+        run: lake build LieCharTwo.CubicCriterion
+      - name: Criterion for simplicity
+        timeout-minutes: 15
+        run: lake build LieCharTwo.WeightIdeals
       - name: Classical models and support
         timeout-minutes: 12
         run: |

@@ -1234,3 +1234,14 @@ import LieCharTwo
 #print axioms LieCharTwo.PencilTable.system
 #print axioms LieCharTwo.PencilTable.note206
 #print axioms LieCharTwo.PencilTable.nilpotent
+#print axioms LieCharTwo.PencilChains.alternating
+#print axioms LieCharTwo.PencilChains.drop
+#print axioms LieCharTwo.PencilChains.last
+#print axioms LieCharTwo.PencilChains.length_bound
+#print axioms LieCharTwo.PencilChains.fourth
+#print axioms LieCharTwo.PencilChains.square_rank
+#print axioms LieCharTwo.PencilChains.even_rank
+#print axioms LieCharTwo.PencilChains.dichotomy
+#print axioms LieCharTwo.PencilPart.paired
+#print axioms LieCharTwo.PencilPart.nil
+#print axioms LieCharTwo.PencilPart.eight
