@@ -1510,3 +1510,10 @@ import LieCharTwo
 #print axioms LieCharTwo.CentralLie.adjoint
 #print axioms LieCharTwo.CentralLie.lift
 #print axioms LieCharTwo.CentralLie.exclude
+#print axioms LieCharTwo.CentralSpace.stable
+#print axioms LieCharTwo.CentralSpace.half
+#print axioms LieCharTwo.CentralSpace.outer
+#print axioms LieCharTwo.CentralSpace.extend
+#print axioms LieCharTwo.CentralSpace.sum
+#print axioms LieCharTwo.CentralSpace.combine
+#print axioms LieCharTwo.CentralSpace.expand

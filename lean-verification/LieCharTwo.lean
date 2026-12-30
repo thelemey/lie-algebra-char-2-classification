@@ -144,3 +144,4 @@ import LieCharTwo.CentralCommute
 import LieCharTwo.CentralWitness
 import LieCharTwo.CentralClifford
 import LieCharTwo.CentralLie
+import LieCharTwo.CentralSpace
