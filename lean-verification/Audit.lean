@@ -1931,3 +1931,8 @@ import LieCharTwo
 #print axioms LieCharTwo.SymplecticSix.lower
 #print axioms LieCharTwo.SymplecticSix.size
 #print axioms LieCharTwo.SymplecticSix.span
+#print axioms LieCharTwo.GradedRep.pair
+#print axioms LieCharTwo.GradedRep.realize
+#print axioms LieCharTwo.GradedRep.unique
+#print axioms LieCharTwo.GradedRep.edge
+#print axioms LieCharTwo.GradedRep.complete
