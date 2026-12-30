@@ -366,3 +366,6 @@ import LieCharTwo.WeylBridge
 import LieCharTwo.WeylBasis
 import LieCharTwo.SpinCore
 import LieCharTwo.CoreComm
+import LieCharTwo.SpinRelations
+import LieCharTwo.SpinAgree
+import LieCharTwo.SpinModule

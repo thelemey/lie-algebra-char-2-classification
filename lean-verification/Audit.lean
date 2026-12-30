@@ -2793,3 +2793,15 @@ import LieCharTwo
 #print axioms LieCharTwo.CoreComm.one
 #print axioms LieCharTwo.CoreComm.killed
 #print axioms LieCharTwo.CoreComm.impossible
+#print axioms LieCharTwo.SpinRelations.apply_lie
+#print axioms LieCharTwo.SpinRelations.propagate
+#print axioms LieCharTwo.SpinRelations.difference
+#print axioms LieCharTwo.SpinRelations.comm
+#print axioms LieCharTwo.SpinRelations.eigen
+#print axioms LieCharTwo.SpinAgree.central_d
+#print axioms LieCharTwo.SpinAgree.central_v
+#print axioms LieCharTwo.SpinAgree.diagonal
+#print axioms LieCharTwo.SpinAgree.all
+#print axioms LieCharTwo.SpinModule.transfer
+#print axioms LieCharTwo.SpinModule.irreducible
+#print axioms LieCharTwo.SpinModule.unique
