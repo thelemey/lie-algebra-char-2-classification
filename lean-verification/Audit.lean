@@ -1613,3 +1613,4 @@ import LieCharTwo
 #print axioms LieCharTwo.SpecialPencil.adj
 #print axioms LieCharTwo.SpecialPencil.pencil
 #print axioms LieCharTwo.SpecialPencil.sum
+#print axioms LieCharTwo.SpinNonzero.nonzero
