@@ -227,3 +227,5 @@ import LieCharTwo.SparseLie
 import LieCharTwo.ModelLie59
 import LieCharTwo.SparsePairs
 import LieCharTwo.ModelTorus59
+import LieCharTwo.SparseChange
+import LieCharTwo.TorusChart

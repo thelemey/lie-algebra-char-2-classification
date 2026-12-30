@@ -2022,3 +2022,9 @@ import LieCharTwo
 #print axioms LieCharTwo.ModelTorus59.brackets
 #print axioms LieCharTwo.ModelTorus59.ranks
 #print axioms LieCharTwo.ModelTorus59.generators
+#print axioms LieCharTwo.SparseChange.separate
+#print axioms LieCharTwo.SparseChange.independent
+#print axioms LieCharTwo.SparseChange.basis
+#print axioms LieCharTwo.TorusChart.action
+#print axioms LieCharTwo.TorusChart.regular
+#print axioms LieCharTwo.TorusChart.perfect

@@ -47,7 +47,7 @@ jobs:
       - name: Operator identities in the revised Note 207
         run: lake env python3 ci.py build LieCharTwo.PencilEvaluations LieCharTwo.PencilImage LieCharTwo.PencilPolarization
       - name: Corrected model of dimension 59 (212)
-        run: lake env python3 ci.py build LieCharTwo.ModelLie59 LieCharTwo.ModelTorus59
+        run: lake env python3 ci.py build LieCharTwo.ModelLie59 LieCharTwo.ModelTorus59 LieCharTwo.TorusChart
       - name: Pencils, special torus and odd weights (206–211)
         run: lake env python3 ci.py build LieCharTwo.Note208 LieCharTwo.SpecialPoint LieCharTwo.SpecialNil LieCharTwo.PlaneEven LieCharTwo.PlaneRegular LieCharTwo.PlaneRadical LieCharTwo.GradedTable
       - name: Spectral certificates (257)
