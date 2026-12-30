@@ -91,6 +91,7 @@ theorem twice (S : Side k V V') (R : Side k W W') (Z : V →ₗ[k] W) (Z' : V' �
   simpa only [LinearMap.smul_apply,mul_apply_eq_comp,map_smul] using t
 
 def alpha (a b c : k) := c / (a * (b+c) * (a+b))
+/-- The value as printed in Note 207 (3). See PencilEdges.wrong_coefficient. -/
 def eta (a b c : k) := c / (b * (b+c) * (a+b))
 
 omit [CharP k 2] in
@@ -108,7 +109,8 @@ theorem contradiction {a b c x y z : k} (na : a ≠ 0) (ab : a+b ≠ 0) (nx : x 
   apply mul_ne_zero (mul_ne_zero na ab) nx
   linear_combination one + two - a^2 * add + b*(a+b+c)*x*ch
 
-/-- Scalar consequences of (4) for all four required triples are inconsistent. -/
+/-- Conditional contradiction using the printed eta. The actual path sums are compatible,
+as proved by PencilCoefficients.compatible and PencilEdges.consistent. -/
 theorem exclude {a b c x y z : k} (na : a ≠ 0) (nb : b ≠ 0) (nc : c ≠ 0)
     (ab : a+b ≠ 0) (ac : a+c ≠ 0) (bc : b+c ≠ 0) (abc : a+(b+c) ≠ 0)
     (nx : x ≠ 0) (add : y+z = x)

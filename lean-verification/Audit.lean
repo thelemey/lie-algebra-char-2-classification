@@ -1294,3 +1294,17 @@ import LieCharTwo
 #print axioms LieCharTwo.PencilObstruction.ratio
 #print axioms LieCharTwo.PencilObstruction.contradiction
 #print axioms LieCharTwo.PencilObstruction.exclude
+#print axioms LieCharTwo.PencilCoefficients.sum
+#print axioms LieCharTwo.PencilCoefficients.swapped
+#print axioms LieCharTwo.PencilCoefficients.mismatch
+#print axioms LieCharTwo.PencilCoefficients.comparison
+#print axioms LieCharTwo.PencilCoefficients.compatible
+#print axioms LieCharTwo.PencilEdges.left
+#print axioms LieCharTwo.PencilEdges.evaluate
+#print axioms LieCharTwo.PencilEdges.pairs
+#print axioms LieCharTwo.PencilEdges.nonzero
+#print axioms LieCharTwo.PencilEdges.wrong_coefficient
+#print axioms LieCharTwo.PencilEdges.read
+#print axioms LieCharTwo.PencilEdges.consistent
+#print axioms LieCharTwo.PencilEdges.planes
+#print axioms LieCharTwo.PencilEdges.changes

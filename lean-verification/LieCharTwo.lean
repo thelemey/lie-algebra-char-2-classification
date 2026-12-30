@@ -115,3 +115,5 @@ import LieCharTwo.PencilTransition
 import LieCharTwo.PencilNormal
 import LieCharTwo.PencilVolume
 import LieCharTwo.PencilObstruction
+import LieCharTwo.PencilCoefficients
+import LieCharTwo.PencilEdges
