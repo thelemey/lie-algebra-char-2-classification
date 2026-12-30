@@ -2168,3 +2168,9 @@ import LieCharTwo
 #print axioms LieCharTwo.FilteredOrder.two.zero
 #print axioms LieCharTwo.FilteredOrder.cycle_error
 #print axioms LieCharTwo.FilteredOrder.closed
+#print axioms LieCharTwo.FilteredLift.order
+#print axioms LieCharTwo.FilteredLift.improve
+#print axioms LieCharTwo.FilteredLift.step
+#print axioms LieCharTwo.FilteredLift.initial
+#print axioms LieCharTwo.FilteredLift.skip
+#print axioms LieCharTwo.FilteredLift.lift

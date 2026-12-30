@@ -252,3 +252,4 @@ import LieCharTwo.FrameReduction
 import LieCharTwo.Corrections
 import LieCharTwo.FilteredDefect
 import LieCharTwo.FilteredOrder
+import LieCharTwo.FilteredLift
