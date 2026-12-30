@@ -2701,3 +2701,10 @@ import LieCharTwo
 #print axioms LieCharTwo.Note204.model
 #print axioms LieCharTwo.Note204.rank
 #print axioms LieCharTwo.Note204.note
+#print axioms LieCharTwo.FullEight.make
+#print axioms LieCharTwo.FullEight.diagonal
+#print axioms LieCharTwo.FullEight.nonzero
+#print axioms LieCharTwo.FullEight.detect
+#print axioms LieCharTwo.FullEight.dual
+#print axioms LieCharTwo.FullEight.surj
+#print axioms LieCharTwo.FullEight.dichotomy

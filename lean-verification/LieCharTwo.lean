@@ -354,3 +354,4 @@ import LieCharTwo.ExtensionDerived
 import LieCharTwo.SpinCut58
 import LieCharTwo.SpinChart58
 import LieCharTwo.Note204
+import LieCharTwo.FullEight
