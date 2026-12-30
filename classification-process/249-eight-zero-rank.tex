@@ -1,0 +1,89 @@
+% !TeX program = xelatex
+% Сборка xelatex, два запуска. Внешние таблицы не нужны.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,mathtools,booktabs,array,longtable,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{DejaVu Serif}}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\definecolor{bluegreen}{HTML}{02625C}
+\definecolor{navy}{HTML}{163240}
+\hypersetup{colorlinks=true,urlcolor=bluegreen,linkcolor=bluegreen,bookmarksopen=true}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{5em}
+\rightskip=0pt plus 2em\relax\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{bluegreen}\bfseries АЛГЕБРЫ ЛИ\enspace / \enspace ХАРАКТЕРИСТИКА 2}
+\fancyhead[R]{\small\sffamily\color{navy}Исследовательская записка 249}
+\fancyfoot[L]{\small\sffamily\color{navy}30 декабря 2026 г.\enspace •\enspace Для проверки}
+\fancyfoot[R]{\sffamily\color{bluegreen}\bfseries\thepage}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}}
+\newcommand{\real}[1]{#1}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2ex}{1ex}{\sffamily\LARGE\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.6ex}{0.7ex}{\sffamily\large\bfseries\color{bluegreen}}}
+\makeatother
+\setcounter{secnumdepth}{-1}
+\begin{document}
+\color{navy}
+\section{249. Ранг, распознающий отсутствие пар}\label{ux440ux430ux43dux433-ux440ux430ux441ux43fux43eux437ux43dux430ux44eux449ux438ux439-ux43eux442ux441ux443ux442ux441ux442ux432ux438ux435-ux43fux430ux440}
+
+Пусть \(n\ge4\), \(L\) есть коммутант одной из таблиц \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/230-eight-one-equation.md}{230} при \(\mu=0\), \(E\) есть минимальная ограниченная оболочка. Поле \(k\) алгебраически замкнуто характеристики 2. Сохраняем обозначения \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/248-eight-zero.md}{248}. На \(L\) рассмотрим линейную карту \(\chi\), полученную извлечением квадратных корней из координат \(x^{[2]}+L\in E/L\). Положим \[
+ \Psi(x)(y)=\chi([x,y]).
+\] Ранг этой карты из \(L\) в пространство линейных отображений сохраняется обычным изоморфизмом по \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/226-ordinary-quadric.md}{226}.
+
+\textbf{Теорема.} Если \(\omega=\operatorname{pol}\sigma=0\), то при \(b=\dim W=1,2,3\) ранг \(\Psi\) равен соответственно \(10,15,17\). Если \(\omega\ne0\), то ранг не меньше \(21\). Следовательно, наличие хотя бы одной пары в списке 248 является обычным инвариантом. Для второй оценки используется один конечный расчёт над \(\mathbb F_8\).
+
+\subsection{1. Моменты в непарном случае}\label{ux43cux43eux43cux435ux43dux442ux44b-ux432-ux43dux435ux43fux430ux440ux43dux43eux43c-ux441ux43bux443ux447ux430ux435}
+
+По 248 достаточно представителя с \(R=\sigma=0\) и \(\nu=(\nu_0,0,\nu_2,0)\), где ненулевые \(\nu_j\) вместе с \(X=f^2+f\) независимы. Пусть \(r=b-1\) и \(P_0:k^4\to k^r\) выбирает координаты, соответствующие ненулевым компонентам \(\nu\). Это первые \(r\) из координат 0 и 2. Пишем \(\beta\) для формы с парами \(01,23\). Метки отождествлены со значениями \(f_i=i\).
+
+\textbf{Лемма 1.} В координатах \(\chi\), отвечающих базису \(X\) и ненулевым \(\nu_j\) после извлечения корней, её первая компонента \(d\) равна \[
+ d(f)=1,\qquad d(Y_j(D))=\tau(D)/j
+\] и нулевая на остальных буквах. Остальные \(r\) компонент равны \(P_0v\) на \(V_i(v)\) и нулю на остальных.
+
+\textbf{Доказательство.} Используем \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/233-eight-explicit.md}{233}. Имеем \(P_{j,i}=A_j\), \(p_j=0\), \(Q_{j,i}=0\), \(A_j^2=0\), \(P_0 A_j=0\). Последние два равенства следуют из образа \(A_j\) в плоскости координат 1 и 3 и нулевого действия на этой плоскости. Формулы квадратов теперь дают утверждение, как в лемме 1 записки 248.
+
+\textbf{Лемма 2.} Пусть \(z=\sum_j z_j\) чётный элемент, включая \(z_0\in kt+kf\). На двух нечётных слоях метки \(i\) каждое слагаемое действует со сдвигом на \(j\) блоком \[
+ D_{j,i}+i d_j I_8,\qquad d_j=d(z_j),
+\] где \(D_{j,i}=D_j\) постоянно по \(i\). Обозначим через \(C_j\) верхний левый блок \(D_j\), через \(a_j I_4\) его верхний правый блок. Положим \[
+ d=\sum d_j,\quad d'=\sum j d_j,\quad
+ a=\sum a_j,\quad C=\sum C_j .
+\] Тогда строка \(\Psi(z)\) определяется в точности данными \((d,d',a,P_0 C)\) при \(r>0\) и парой \((d,d')\) при \(r=0\).
+
+\textbf{Доказательство.} Вид блоков следует из 233, так как \(z_j(i)\) в обозначениях той записки нулевое. Для чётного аргумента \(y\) имеем \[
+ d([z,y])=d(z)d'(y)+d'(z)d(y).
+\] Действительно, в коммутаторе блоков со сдвигами \(j,l\) вклад в коэффициент при \(i\) равен \((j+l)d_j(z)d_l(y)I_8\), что верно и при нулевом сдвиге. Нечётные аргументы \(V_i(v)+M_i(w)\) дают по остальным компонентам \[
+ P_0 C v+i d P_0 v+a P_0 w.
+\] Пара \((d,d')\) читается на чётных аргументах, так как эти функционалы независимы по \(f\) и \(Y_j\) с \(\tau=1\). При \(r>0\) остальные данные читаются на метке нуль.
+
+\textbf{Подсчёт чётных строк.} Пространство \(\mathcal A\) матриц \(D\) с \(\beta(v,Dv)=0\) отождествляется с \(\bigwedge^2 k^4\) посредством \(\Phi\) из 233. Вклад \(t\) в \(C\) есть \(I\), вклад \(X_j\) уничтожается \(P_0\), вклад \(Y_j(D)\) есть \(D+\tau(D)I\). Последнее преобразование инволютивно на \(\mathcal A\) и не меняет \(\tau\), поскольку \(\tau(I)=0\). Поэтому при \(r>0\) независимо доступны \(d\) через \(f\), \(a\) через \(X_j\) и весь образ \[
+ D\in\mathcal A\longmapsto(\tau(D),P_0D).
+\] Ядро \(P_0D=0\) есть \(\bigwedge^2\ker P_0\), поскольку образ соответствующего бивектора должен лежать в \(\ker P_0\). При \(r=1\) это трёхмерное пространство, на котором \(\tau\) ненулевая, так как \(\ker P_0\) содержит симплектическую пару. При \(r=2\) это прямая, на которой \(\tau=0\) по изотропности \(\ker P_0\). Получаем соответственно \(2+4=6\) и \(2+5=7\) независимых чётных строк. При \(r=0\) их две.
+
+\textbf{Подсчёт нечётных строк.} Для \(u=\sum_i(V_i(v_i)+M_i(w_i))\) положим \(v=\sum v_i,\ w=\sum w_i,\ l=\sum iP_0 v_i\). На нечётном аргументе с буквами \(v',w'\) первая компонента \(\Psi(u)\) равна \[
+ \beta(v,w')+\beta(w,v').
+\] В самом деле, при разных метках смешанная скобка даёт \(Y_j(j\Phi(v_i,w')+i\beta(v_i,w')I)\) по модулю \(s_j\) и \(\tau(\Phi(v_i,w'))=\beta(v_i,w')\). При совпадении меток получаем тот же ответ из \([V_i,M_i]\). Для двух \(V\) вклад нулевой, так как по формулам \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/222-eight-growth.md}{222} на блоке \(Y\) возникает \([A(j),\Phi(v_i,v')]+cI\), где \(\tau\) нулевая вследствие самосопряжённости \(A(j)\). То же тождество получается из 233 раскрытием \(Z\).
+
+На чётном аргументе ответ равен \(P_0 C v+d l+aP_0w\). Поэтому в точности читаются \(v,w,l\), причём \(l\) произволен при данных \(v,w\) по двум различным меткам. Это \(8+r\) строк. Образы чётных и нечётных строк пересекаются по нулю, так как на аргументах одной чётности выходы лежат в разных координатных слагаемых. Складывая, получаем \(10,15,17\).
+
+\subsection{2. Одно сечение при ненулевой поляризации}\label{ux43eux434ux43dux43e-ux441ux435ux447ux435ux43dux438ux435-ux43fux440ux438-ux43dux435ux43dux443ux43bux435ux432ux43eux439-ux43fux43eux43bux44fux440ux438ux437ux430ux446ux438ux438}
+
+\textbf{Лемма 3.} Если \(\omega\ne0\), существует сечение с проекцией на 122-мерную таблицу, дающее нижнюю оценку \(\operatorname{rk}\Psi\ge21\).
+
+\textbf{Доказательство.} Выберем \(u,v\) с \(\omega(u,v)\ne0\) и ограничимся чётными метками в \(\langle1,u,v\rangle_{\mathbb F_2}\) и нечётными метками с тем же началом. На торе ограничиваем аффинные функции на это пространство меток. Полученная фактортаблица есть таблица 233 ранга четыре. В самом деле, в формулах 233 встречаются только указанные метки, их суммы и значения функций на них. Квадраты также проектируются, что видно по их действию на нечётных весах. На коммутанте остаются \(t,f\) и указанные ненулевые веса, на факторе по коммутанту действует линейная проекция \(E/L\to E_{\rm loc}/L_{\rm loc}\). После извлечения корней матрица \(\Psi_{\rm loc}\) получается ограничением обеих переменных и линейной проекцией значений \(\Psi\). Ранг не увеличивается.
+
+При \(h=2\) ненулевой бивектор имеет ранг два, \(W=U\) и по 248 остаётся единственная запись --- две единицы в паре. Берём \(\mathbb F_8\) с модулем \(z^3+z+1\), \(f_i=i\), \(X_i=i^2+i\), \(Y_i=i^4+i\), \(\nu=0,\ \sigma=XY\). Здесь \(R=\phi X\), так как \(\phi Y=X\). По \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/eight_pair_rank.py}{проверке} ранг равен 21. Ранг сохраняется при расширении до \(k\).
+
+Для проверки нижней оценки приводим ненулевой минор. Порядок базиса \(L\) есть \(t,f\), затем все неторальные буквы \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/eight_table.py}{eight\_table.py} в исходном порядке. Нумерация с нуля. В факторе удаляем константу и кратное \(f\), затем читаем значения на \(z,z^2\) с номерами 0,1. В столбце \((j,a)\) берётся координата \(a\) квадрата скобки с вектором \(j\). Ранг при одновременном возведении всех элементов матрицы в квадрат сохраняется. Строки минора \[
+ 1,2,4,10,12,18,26,28,34,58,59,60,61,62,63,64,65,66,67,68,69 .
+\] Столбцы в порядке выбора \[
+ \begin{aligned}
+ &(2,0),(1,0),(1,1),(2,1),(4,1),(26,0),(4,0),(10,0),(10,1),\\
+ &(63,0),(62,0),(65,0),(64,0),(59,0),(58,0),(61,0),(60,0),\\
+ &(59,1),(58,1),(61,1),(60,1).
+ \end{aligned}
+\] После исключения каждый следующий выбранный столбец даёт ненулевой ведущий элемент. Проверка не нуждается в полных списках орбит ранга четыре. Лемма и теорема доказаны.
+
+\texttt{python3\ -B\ eight\_pair\_rank.py} воспроизводит строки и столбцы, а с ключом \texttt{-\/-all} считает ранги на представителях 248 для \(n=4,5,6\). Одна и та же оценка 21 используется во всех рангах.
+
+\end{document}
