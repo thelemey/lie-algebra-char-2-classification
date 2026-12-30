@@ -1841,3 +1841,7 @@ import LieCharTwo
 #print axioms LieCharTwo.OddFiltration.laws
 #print axioms LieCharTwo.OddFiltration.filtration
 #print axioms LieCharTwo.Note210.filtration
+#print axioms LieCharTwo.OddInvolutions.root
+#print axioms LieCharTwo.OddInvolutions.commute
+#print axioms LieCharTwo.OddInvolutions.scale
+#print axioms LieCharTwo.OddInvolutions.normalize
