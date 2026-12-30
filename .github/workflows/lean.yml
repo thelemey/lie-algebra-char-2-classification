@@ -51,7 +51,7 @@ jobs:
       - name: Spectral certificates (257)
         run: lake env python3 ci.py build LieCharTwo.SixSpectrum
       - name: Characters and centralizers
-        run: lake env python3 ci.py build LieCharTwo.Centralizer
+        run: lake env python3 ci.py build LieCharTwo.Centralizer LieCharTwo.PlaneFrame
       - name: Restricted envelope and toral rank
         run: lake env python3 ci.py build LieCharTwo.GeneralRank
       - name: Cubic torus and criterion for simplicity
@@ -61,7 +61,7 @@ jobs:
       - name: Large weight case
         run: lake env python3 ci.py build LieCharTwo.CenterThree
       - name: Absolute toral rank two (23–26)
-        run: lake env python3 ci.py build LieCharTwo.ClassificationTwo
+        run: lake env python3 ci.py build LieCharTwo.ClassificationTwo LieCharTwo.PlaneRecognition
       - name: Chains, profiles and counting
         run: lake env python3 ci.py build LieCharTwo.SemiModels LieCharTwo.SemiCounts LieCharTwo.PairCount
       - name: Remaining modules and the aggregate import

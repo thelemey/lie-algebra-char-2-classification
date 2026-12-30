@@ -168,3 +168,6 @@ import LieCharTwo.SpecialForms
 import LieCharTwo.SpecialIdeal
 import LieCharTwo.HomogeneousEngel
 import LieCharTwo.SpecialNil
+import LieCharTwo.PlaneModel
+import LieCharTwo.PlaneFrame
+import LieCharTwo.PlaneRecognition
