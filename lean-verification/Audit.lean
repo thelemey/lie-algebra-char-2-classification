@@ -1640,3 +1640,12 @@ import LieCharTwo
 #print axioms LieCharTwo.SpecialPoint.cross
 #print axioms LieCharTwo.SpecialPoint.chart
 #print axioms LieCharTwo.SpecialPoint.exists_torus
+#print axioms LieCharTwo.SpecialSizes.zero
+#print axioms LieCharTwo.SpecialSizes.values
+#print axioms LieCharTwo.SpecialSizes.count
+#print axioms LieCharTwo.SpecialSizes.size
+#print axioms LieCharTwo.SpecialSizes.dimensions
+#print axioms LieCharTwo.SpecialSizes.mem
+#print axioms LieCharTwo.SpecialSizes.disjoint
+#print axioms LieCharTwo.SpecialSizes.identify
+#print axioms LieCharTwo.SpecialSizes.sizes
