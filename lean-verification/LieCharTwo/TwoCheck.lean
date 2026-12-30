@@ -86,7 +86,7 @@ theorem lowM (hy : y ∈ M₁) : C (x₁ m) y = 0 := by
 include h c z v in
 theorem reduced : TwoResult.Reduced S O Y₀ M₁ C := by
   have pos (x : L) (hx : x ∈ S) (y : L) (hy : y ∈ M₁) : C x y = 0 :=
-    LayerSpan.onEven G p h q (C.flip y) (fun _ hz => ym G p c hz hy)
+    LayerSpan.onEven G p h q (C.flip y) (fun _ hz => ym G p (C := C) c hz hy)
       (fun m => lowM G p h q c m z hy) x hx
   refine ⟨?_,fun _ hx _ hy => yo G p h q c v hx hy,pos⟩
   intro x hx y hy

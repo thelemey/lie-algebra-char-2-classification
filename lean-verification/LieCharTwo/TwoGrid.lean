@@ -3,7 +3,7 @@ import LieCharTwo.MatrixGrid
 
 namespace LieCharTwo.TwoGrid
 
-set_option maxHeartbeats 1500000
+set_option maxHeartbeats 5000000
 set_option maxRecDepth 4096
 
 open Module LinearMap FanoDirections PencilTable PencilSwitch PencilTwist SpecialForms SpecialRanks OddNeighbors SpecialSizes WeightBlocks OddLayers OddGlobal OddProducts OddRelations OddMoves OddTransport OddAtlas OddShifts OddMatrices GradedPair GradedForm OddFiltration FilteredOrder FilteredTorus Corrections RelativeMaps FourShift GradedLabels FirstClass FirstWeight TwoCoords SymplecticSix GradedRep GradedTable
@@ -99,7 +99,7 @@ theorem polar (ne : j.val ≠ l.val) : ∃ z : k, ∀ u v,
   have hq : Q G p q j l w a C = fun u => β ((mat G p q j C a + mat G p q l C a) u) u :=
     funext (TwoCoords.value G p h q j ha C c.rel l T.label)
   rw [hq]
-  exact MatrixGrid.line β (GradedForm.sym G p q j) ⟨a,ha⟩ g
+  exact MatrixGrid.line (I := Λ) β (GradedForm.sym G p q j) (⟨a,ha⟩ : Λ) g
 
 include c h ha T in
 theorem normalize (zero : Q G p q j l w a C = 0) (ne : j.val ≠ l.val) (m : J G t) :
@@ -122,17 +122,17 @@ theorem normalize (zero : Q G p q j l w a C = 0) (ne : j.val ≠ l.val) (m : J G
     rw [add_zero,zero_smul]
     exact Transvections.twice (k := k) (mat G p q j C x)
   · rw [show m = l from Subtype.ext z]
-    obtain ⟨D,s,d,sa,u⟩ := MatrixGrid.normalize β (GradedForm.dual G p h q j) (GradedForm.sym G p q j)
+    obtain ⟨D,s,d,sa,u⟩ := MatrixGrid.normalize (I := Λ) β (GradedForm.dual G p h q j) (GradedForm.sym G p q j)
       ⟨a,ha⟩ (grid G p h q j c l j T n rfl) g
     refine ⟨D,d,fun b => if e : G.χ b t = 1 then s ⟨b,e⟩ else 0,by simpa [ha] using sa,fun b hb => ?_⟩
-    simpa only [dif_pos hb] using u ⟨b,hb⟩
+    simpa only [dif_pos hb] using u (⟨b,hb⟩ : Λ)
   rw [show m = n from Subtype.ext z]
   have e : l.val = j.val+n.val := by
     change l.val = j.val+(j.val+l.val)
     rw [← add_assoc,PencilSwitch.cancel,zero_add]
-  obtain ⟨D,s,d,sa,u⟩ := MatrixGrid.normalize β (GradedForm.dual G p h q j) (GradedForm.sym G p q j)
+  obtain ⟨D,s,d,sa,u⟩ := MatrixGrid.normalize (I := Λ) β (GradedForm.dual G p h q j) (GradedForm.sym G p q j)
     ⟨a,ha⟩ (grid G p h q j c n j T l e) r
   refine ⟨D,d,fun b => if e : G.χ b t = 1 then s ⟨b,e⟩ else 0,by simpa [ha] using sa,fun b hb => ?_⟩
-  simpa only [dif_pos hb] using u ⟨b,hb⟩
+  simpa only [dif_pos hb] using u (⟨b,hb⟩ : Λ)
 
 end LieCharTwo.TwoGrid

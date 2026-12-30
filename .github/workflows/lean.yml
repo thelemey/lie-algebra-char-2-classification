@@ -40,6 +40,7 @@ jobs:
           use-mathlib-cache: 'true'
           build: 'false'
       - name: Allocate a fresh module directory
+        id: modules
         run: |
           out=$(mktemp -d)
           echo "CI_LEAN_DIR=$out" >> "$GITHUB_ENV"
@@ -49,8 +50,9 @@ jobs:
         run: lake env python3 ci.py build LieCharTwo.PencilEvaluations LieCharTwo.PencilImage LieCharTwo.PencilPolarization LieCharTwo.FourExact LieCharTwo.RechartFamily
       - name: Corrected model of dimension 59 (212)
         run: lake env python3 ci.py build LieCharTwo.ModelPlanes59 LieCharTwo.Note214
-      - name: Restricted extension for the 58-dimensional model (204)
-        run: lake env python3 ci.py build LieCharTwo.SpinLie58 LieCharTwo.SpinTorus58 LieCharTwo.Note204 LieCharTwo.WeightForm
+      - name: Restricted extension for the 58-dimensional model (204) and weight pairing (205)
+        if: ${{ !cancelled() && steps.modules.outcome == 'success' }}
+        run: lake env python3 ci.py build LieCharTwo.SpinLie58 LieCharTwo.SpinTorus58 LieCharTwo.Note204 LieCharTwo.InvariantEight
       - name: Pencils, special torus and odd weights (206–211)
         run: lake env python3 ci.py build LieCharTwo.Note208 LieCharTwo.SpecialPoint LieCharTwo.SpecialNil LieCharTwo.PlaneEven LieCharTwo.PlaneRegular LieCharTwo.PlaneRadical LieCharTwo.GradedTable
       - name: Spectral certificates (257)

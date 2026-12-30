@@ -2733,3 +2733,9 @@ import LieCharTwo
 #print axioms LieCharTwo.WeightForm.bracket
 #print axioms LieCharTwo.WeightForm.pair_root
 #print axioms LieCharTwo.WeightForm.regular
+#print axioms LieCharTwo.InvariantEight.trivial_weight
+#print axioms LieCharTwo.InvariantEight.abelian
+#print axioms LieCharTwo.InvariantEight.tor
+#print axioms LieCharTwo.InvariantEight.triangle
+#print axioms LieCharTwo.InvariantEight.on_weights
+#print axioms LieCharTwo.InvariantEight.invariant

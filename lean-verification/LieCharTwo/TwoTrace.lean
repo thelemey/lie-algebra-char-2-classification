@@ -107,7 +107,7 @@ theorem last (u : n.val = m.val+j.val) :
   have hi := p.data.torus.2.1
   obtain ⟨a,r⟩ := pair G p q hi c j f.x f.y
   obtain ⟨K,⟨d,y⟩,_⟩ := T.full j _ a r
-  have v : m.val = n.val+j.val := by rw [u,add_assoc,PencilSwitch.cancel,zero_add]
+  have v : m.val = n.val+j.val := by rw [u,add_assoc,PencilSwitch.cancel,add_zero]
   have x := trace G p h q j c j m T b n u d y
   have z := trace G p h q j c j n T b m v d y
   rw [T.label.unit,div_one,one_mul,b.first _ (OddNeighbors.odd G p.data n.property.2 hi rfl),add_zero] at x

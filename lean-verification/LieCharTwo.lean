@@ -357,3 +357,4 @@ import LieCharTwo.Note204
 import LieCharTwo.FullEight
 import LieCharTwo.DualAxes
 import LieCharTwo.WeightForm
+import LieCharTwo.InvariantEight

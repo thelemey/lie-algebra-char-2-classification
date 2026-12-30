@@ -22,8 +22,10 @@ theorem identify (g : PencilLabels.Free i j l) (D : End k (W i)) (c r : k) (nc :
   have na : a ≠ 0 := inv_ne_zero (pow_ne_zero _ (p.nz _ _ (first g)))
   let d := r - p.β i l / p.β i j
   have e : a • mainOp p i (D v) = d • D v := by
+    apply sub_eq_zero.mp
     apply (h _ _ (first g)).1
     intro y
+    rw [map_sub,LinearMap.sub_apply,sub_eq_zero]
     have t := (CentralRank.pencil G h p g (D v) y).symm.trans (f (D v) y)
     rw [sq,map_zero,LinearMap.zero_apply,mul_zero,add_zero] at t
     rw [map_smul,map_smul,LinearMap.smul_apply,LinearMap.smul_apply,smul_eq_mul,smul_eq_mul,

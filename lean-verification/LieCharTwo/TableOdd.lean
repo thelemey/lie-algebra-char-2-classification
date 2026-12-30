@@ -13,7 +13,7 @@ set_option maxRecDepth 4096
 variable {a : I} (ha : P.G.χ a P.t = 1)
 
 include ha in
-theorem chart : ∃ U : P.E × P.E ≃ₗ[k] P.W a, ∀ x : P.E × P.E,
+theorem chart : ∃ U : (P.E × P.E) ≃ₗ[k] P.W a, ∀ x : P.E × P.E,
     (U x : L) = P.V a x.1 + P.Z a x.2 := by
   let R : P.E × P.E →ₗ[k] L := (P.V a).comp (LinearMap.fst k _ _) + (P.Z a).comp (LinearMap.snd k _ _)
   let F := R.codRestrict (P.W a) (fun x => (P.W a).add_mem (vwt P.G P.p P.q ha x.1) (wt P.G P.p P.q ha x.2))
@@ -32,7 +32,8 @@ theorem chart : ∃ U : P.E × P.E ≃ₗ[k] P.W a, ∀ x : P.E × P.E,
     rw [h,SpecialSizes.zero P.G P.p.data.torus] at ha
     exact zero_ne_one ha
   have dim : finrank k (P.E × P.E) = finrank k (P.W a) := by
-    rw [Module.finrank_prod,P.p.rank,P.G.dim _ n]
+    have dimE : finrank k P.E = 4 := P.p.rank
+    rw [Module.finrank_prod,dimE,P.G.dim _ n]
   exact ⟨LinearEquiv.ofBijective F ⟨(LinearMap.injective_iff_surjective_of_finrank_eq_finrank dim).mpr g,g⟩,
     fun _ => rfl⟩
 

@@ -84,7 +84,7 @@ theorem yy : diff U y x ∈ P.top := by
   obtain ⟨l,r⟩ := third m j n
   apply representative e l (P.T.bracket _ _ _ r D hd _ hy F hf _ hx)
   have t := Q.T.bracket _ _ _ (sum d r) _ (maps d hd) _ (e.rep _ _ _ hy) _ (maps d hf) _ (e.rep _ _ _ hx)
-  simp only [value,TableLayers.trace d hd,TableLayers.trace d hf] at t
+  rw [value,value,TableLayers.trace d hd,TableLayers.trace d hf] at t
   rw [MarkedFour.matrix]
   exact t
 

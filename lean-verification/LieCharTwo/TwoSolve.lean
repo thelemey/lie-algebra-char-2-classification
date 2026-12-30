@@ -68,7 +68,7 @@ theorem extend (ne : j.val ≠ l.val) (e : n.val = l.val+j.val) (v : m = l ∨ m
   · rw [step _ g,u,G.add _ T.label.tor,T.label.unit,T.label.zero,add_zero,mul_one]
   · rw [step _ g,r,G.add _ T.label.tor,T.label.zero,add_zero]
   rw [step _ g,add_comm j.val l.val,← e,sum G p h q j c l m T b n e v,u,r,
-    G.add _ T.label.tor n.val i,T.label.zero,add_zero,e,G.add _ T.label.tor,T.label.unit,mul_add,mul_one]
+    G.add _ T.label.tor n.val i,T.label.zero,add_zero,e,G.add _ T.label.tor,T.label.unit,mul_add,mul_one,add_comm]
 
 set_option maxHeartbeats 1300000 in
 include c h T b in

@@ -25,8 +25,8 @@ theorem yz : diff U y (P.Z a u) = 0 := by
   have b := OddNeighbors.odd P.G P.p.data j.property.2 ha rfl
   have t := (Q.T.odd (d.even j) _ (maps d hd) _ (e.rep _ _ _ hy) _ (d.odd ha) (d.g u)).1
   rw [value,d.value,TableLayers.trace d hd,TransportEnd.act] at t
-  rw [e.pos _ ha,lie_smul,t,(P.T.odd _ D hd _ hy _ ha u).1,e.pos _ b,
-    map_add,map_add,map_smul] <;> rfl
+  rw [e.pos _ ha,lie_smul,t,(P.T.odd _ D hd _ hy _ ha u).1,e.pos _ b]
+  simp only [map_add,map_smul] <;> rfl
 
 include e hd hy ha in
 theorem yv : diff U y (P.V a u) ∈ P.pos := by

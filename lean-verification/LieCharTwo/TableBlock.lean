@@ -13,7 +13,7 @@ open TableEven SymplecticSix TransportEnd
 
 variable (d : TableMatch.Data P Q) (j : P.even)
 
-set_option maxHeartbeats 1500000
+set_option maxHeartbeats 3600000
 set_option maxRecDepth 4096
 
 theorem preserves {D : End k P.E} (h : D ∈ operators P.form) : push d.g D ∈ operators Q.form :=
@@ -27,10 +27,8 @@ noncomputable def transport : Coordinates P →ₗ[k] Coordinates Q :=
 
 theorem invert : Function.Bijective (transport d) := by
   have b : Function.Injective (transport d) := by
-    apply ker_eq_bot.mp
-    apply bot_unique
-    intro x hx
-    have e : transport d x = 0 := mem_ker.mp hx
+    refine (injective_iff_map_eq_zero (transport d)).mpr ?_
+    intro x e
     have a : (d.c^2)⁻¹ * x.1 = 0 := congrArg Prod.fst e
     have u : push d.g (x.2.1 : End k P.E) = 0 := congrArg (fun y : Coordinates Q => (y.2.1 : End k Q.E)) e
     have z : d.c^2 * x.2.2 = 0 := congrArg (fun y : Coordinates Q => y.2.2) e
@@ -41,7 +39,10 @@ theorem invert : Function.Bijective (transport d) := by
     exact Prod.ext ((mul_eq_zero.mp a).resolve_left (inv_ne_zero n))
       (Prod.ext (Subtype.ext t) ((mul_eq_zero.mp z).resolve_left n))
   have dim : finrank k (Coordinates P) = finrank k (Coordinates Q) := by
-    simp only [Coordinates,Module.finrank_prod,P.T.dim,Q.T.dim]
+    have u : finrank k (operators P.form) = 6 := P.T.dim
+    have v : finrank k (operators Q.form) = 6 := Q.T.dim
+    change finrank k (k × ↥(operators P.form) × k) = finrank k (k × ↥(operators Q.form) × k)
+    simp only [Module.finrank_prod,u,v]
   exact ⟨b,(LinearMap.injective_iff_surjective_of_finrank_eq_finrank dim).mp b⟩
 
 theorem block : ∃ F : L →ₗ[k] R, (P.W j.val).map F = Q.W (d.σ j.val) ∧

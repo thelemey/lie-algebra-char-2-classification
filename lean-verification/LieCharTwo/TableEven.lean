@@ -7,7 +7,7 @@ open Module LinearMap FanoDirections PencilSwitch OddMoves OddLayers OddAtlas Od
 variable {k L : Type*} [Field k] [CharP k 2] [LieRing L] [LieAlgebra k L] [FiniteDimensional k L]
   (P : MarkedTable k L)
 
-set_option maxHeartbeats 1500000
+set_option maxHeartbeats 3600000
 set_option maxRecDepth 4096
 
 variable (j : P.even) {x : L}
@@ -94,10 +94,8 @@ theorem chart : ∃ U : P.W j.val ≃ₗ[k] Coordinates P, ∀ x : P.W j.val,
   let R := ((matrix P j).comp W).codRestrict (operators P.form) (fun x => (decode P j x.property).1)
   let F := ((lower P j).comp W).prod (R.prod ((upper P j).comp W))
   have g : Function.Injective F := by
-    apply ker_eq_bot.mp
-    apply bot_unique
-    intro x hx
-    have e : F x = 0 := mem_ker.mp hx
+    refine (injective_iff_map_eq_zero F).mpr ?_
+    intro x e
     have a : lower P j x = 0 := congrArg Prod.fst e
     have b : matrix P j x = 0 := congrArg (fun y : Coordinates P => (y.2.1 : End k P.E)) e
     have z : upper P j x = 0 := congrArg (fun y : Coordinates P => y.2.2) e
@@ -111,7 +109,9 @@ theorem chart : ∃ U : P.W j.val ≃ₗ[k] Coordinates P, ∀ x : P.W j.val,
     rw [z,zero_smul] at t
     exact t
   have dim : finrank k (P.W j.val) = finrank k (Coordinates P) := by
-    rw [P.G.dim _ j.property.1,Coordinates,Module.finrank_prod,Module.finrank_prod,P.T.dim,finrank_self]
+    have d : finrank k (operators P.form) = 6 := P.T.dim
+    change finrank k (P.W j.val) = finrank k (k × ↥(operators P.form) × k)
+    rw [P.G.dim _ j.property.1,Module.finrank_prod,Module.finrank_prod,d,finrank_self]
   exact ⟨LinearEquiv.ofBijective F ⟨g,(LinearMap.injective_iff_surjective_of_finrank_eq_finrank dim).mp g⟩,
     fun _ => ⟨rfl,rfl,rfl⟩⟩
 
