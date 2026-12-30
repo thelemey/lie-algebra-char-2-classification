@@ -2766,3 +2766,11 @@ import LieCharTwo
 #print axioms LieCharTwo.EvenPlane.diagonal
 #print axioms LieCharTwo.EvenPlane.simple
 #print axioms LieCharTwo.EvenPlane.identify
+#print axioms LieCharTwo.PlaneCharacter.representation
+#print axioms LieCharTwo.PlaneCharacter.scale
+#print axioms LieCharTwo.PlaneCharacter.external
+#print axioms LieCharTwo.PlaneCharacter.vector
+#print axioms LieCharTwo.PlaneCharacter.unique
+#print axioms LieCharTwo.PlaneCharacter.scalar
+#print axioms LieCharTwo.PlaneCharacter.nonzero
+#print axioms LieCharTwo.PlaneCharacter.character
