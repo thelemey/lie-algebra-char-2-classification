@@ -1,0 +1,86 @@
+% !TeX program = xelatex
+% Сборка xelatex, два запуска. Внешние таблицы не нужны.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,mathtools,booktabs,array,longtable,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{DejaVu Serif}}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\definecolor{bluegreen}{HTML}{02625C}
+\definecolor{navy}{HTML}{163240}
+\hypersetup{colorlinks=true,urlcolor=bluegreen,linkcolor=bluegreen,bookmarksopen=true}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{5em}
+\rightskip=0pt plus 2em\relax\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{bluegreen}\bfseries АЛГЕБРЫ ЛИ\enspace / \enspace ХАРАКТЕРИСТИКА 2}
+\fancyhead[R]{\small\sffamily\color{navy}Исследовательская записка 253}
+\fancyfoot[L]{\small\sffamily\color{navy}30 декабря 2026 г.\enspace •\enspace Для проверки}
+\fancyfoot[R]{\sffamily\color{bluegreen}\bfseries\thepage}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}}
+\newcommand{\real}[1]{#1}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2ex}{1ex}{\sffamily\LARGE\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.6ex}{0.7ex}{\sffamily\large\bfseries\color{bluegreen}}}
+\makeatother
+\setcounter{secnumdepth}{-1}
+\begin{document}
+\color{navy}
+\section{253. Не более одного центрального направления в трёхмерном сечении}\label{ux43dux435-ux431ux43eux43bux435ux435-ux43eux434ux43dux43eux433ux43e-ux446ux435ux43dux442ux440ux430ux43bux44cux43dux43eux433ux43e-ux43dux430ux43fux440ux430ux432ux43bux435ux43dux438ux44f-ux432-ux442ux440ux451ux445ux43cux435ux440ux43dux43eux43c-ux441ux435ux447ux435ux43dux438ux438}
+
+Работаем над алгебраически замкнутым полем \(k\) характеристики 2 в условиях \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/252-eight-centres.md}{252}. Используем редукцию \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/215-eight-sections.md}{215} и единственность 59-мерного фактора по \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/214-classification59.md}{214}.
+
+\textbf{Теорема с конечной проверкой.} В общем положении при \(d=r=8\) выполнено \[
+ \boxed{p=\dim[X_i,X_i]\le3.}
+\] При \(p\ge2\) тем самым остаются только размерности \(8\cdot2^n-5\) и \(8\cdot2^n-4\). Во втором случае всякое совершенное трёхмерное сечение имеет размерность 60 и одномерный центр. Его класс с точностью до выбора образующей центра лежит на явной гладкой шестимерной квадрике в \(\mathbb P^7\). Это пока только необходимое условие.
+
+\subsection{1. Одно расширение при разных торах}\label{ux43eux434ux43dux43e-ux440ux430ux441ux448ux438ux440ux435ux43dux438ux435-ux43fux440ux438-ux440ux430ux437ux43dux44bux445-ux442ux43eux440ux430ux445}
+
+Фиксируем общее положение и тройку \(U\). По 252 имеем центральное расширение \[
+ 0\longrightarrow Z\longrightarrow M_U\longrightarrow S\longrightarrow0,
+ \qquad \dim S=59,\qquad \dim Z=p-2 .
+\] Алгебра \(S\) отождествляется с \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/212-model59.md}{таблицей 212}. Изоморфизм переносит ограниченную структуру по нулевому центру. Выбор линейного расщепления даёт коцикл \(c\) со значениями в \(Z\). Отображение \(Z^*\to H^2(S,k)\), \(\lambda\mapsto[\lambda c]\), инъективно. Иначе после вычитания кограницы получился бы ненулевой функционал на \(M_U\), зануляющий все скобки, вопреки совершенности. Обозначим образ через \(W\).
+
+Хорошим назовём размеченный тор \(S\) с тремя тороидальными базисными векторами, кратностями \(3,8,\ldots,8\) и всеми 42 невырожденными формами. На его пространстве веса \(i\) выберем форму \(B=B_i^j\), а также вторую форму \(C=B_i^a\). Для представителя \(z\) класса из \(W\) положим \[
+ D=B^{-1}C,\qquad A_z=B^{-1}(z|_{X_i\times X_i}).
+\]
+
+\textbf{Лемма.} На любом хорошем торе для любого такого выбора и \(z,z'\) из указанных классов \[
+ [D,A_z]=0,\qquad [A_z,A_{z'}]=0,\qquad A_z^2\in kI . \tag{1}
+\]
+
+\textbf{Доказательство.} Сначала возьмём тор, полученный проекцией исходного. В качестве подъёмов векторов одного веса используем их прообразы того же веса в \(M_U\), а тор поднимем в \(H\). Тогда форма \(z\) на весе есть \(f([x,y])\) для продолжения \(\lambda\) на \(H\), обнуляющего выбранный подъём тора. Замена подъёмов весов добавляет к ним лишь центральные элементы. Произвольная кограница добавляет ограничение линейной комбинации внутренних форм. Поэтому (1) следует из 252 сразу для всех представителей.
+
+Проверим, что при перемене тора тестируется \textbf{то же} \(W\). Пусть \(F=C_E(\operatorname{Ann}_T U)=T+\sum_{i\in U\setminus0}X_i\). Тогда \([F,F]=M_U\) и \(F/\operatorname{Ann}_T U=S\). На полном торе проделаем по одному переключению в каждом из семи центров из \(U\), как в пункте 1 \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/232-eight-ordinary.md}{232}. Эти шаги оставляют \(\operatorname{Ann}_T U\) поточечно неподвижным, значит сохраняются \(F\), его коммутант и естественная проекция. Достаточно открытой окрестности нулевых шагов, где остаются выполнены условия общего положения 252.
+
+Отображение семейства в пространство хороших торов \(S\) доминантно. Действительно, в начале параметры каждого шага свободно пробегают \(X_i\), поскольку уравнение для поправки \(\pi^{[2]}+\pi=x^{[2]}\) этально по \(\pi\). В проекции дифференциал равен сумме \(t\mapsto\sum_i i(t)\dot x_i\) и имеет ранг 56. По аргументу пункта 1 записки 232 пространство хороших торов \(S\) гладко, неприводимо и имеет размерность 56. Этот аргумент использует только полноту весов и невырожденность поляризаций. В частности, компоненты содержат двоичные перемаркировки посредством переключений, а их образы по регулярным элементам тора содержат пересекающиеся открытые множества в \(S\). Тем самым (1) выполнено на плотном множестве. В локальных базисах весовых расслоений это замкнутые условия при \(\det B\ne0\). Лемма доказана.
+
+\subsection{2. Вычисление в когомологиях}\label{ux432ux44bux447ux438ux441ux43bux435ux43dux438ux435-ux432-ux43aux43eux433ux43eux43cux43eux43bux43eux433ux438ux44fux445}
+
+Все последующие матрицы заданы над \(\mathbb F_8\) в кодировке \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/model59.py}{model59.py}. Ранги не меняются при расширении поля. В \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/centres59.py}{centres59.py} записаны все исходные данные для переключений и проверка каждой итоговой системы весовых базисов непосредственно по скобке. Воспроизведение из каталога проекта командой \texttt{python3\ -B\ centres59.py}. Нужны также \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/graded59.py}{graded59.py} и \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/correction59.txt}{correction59.txt}.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Для исходного специального тора модели используем только коцепи веса нуль. Действительно, при ненулевом весе можно выбрать тороидальный \(t\) со значением веса 1. Тогда уравнение коцикла на \((t,x,y)\) даёт \(z(x,y)=z(t,[x,y])\) на соответствующих парах, то есть кограницу. Нулевая компонента дифференциала вычисляется отдельно. У неё \(7\binom82+\binom32=199\) столбцов, ранг 176, пространство коциклов размерности 23, кограниц 3. Следовательно, \(\dim H^2(S,k)=20\).
+\item
+  Используем 14 хороших торов. Первый из них из 212, затем 13 явных шагов. На каждом весе берём первую по двоичному номеру допустимую форму \(B\) и первую отличную от неё \(C\). На первых шести торах линейные уравнения \([D,A_z]=0\) в 23 переменных дают накопленные ранги \(7,8,9,10,11,12\). После факторизации остатка по трём кограницам получаем пространство \(P\) размерности 8 с \(W\subset P\). Программа выбирает представители базиса \(P\) посредством исключения Гаусса.
+\item
+  Для этих представителей \(z_0,\dots,z_7\) на каждом из 14 торов и каждом весе накладываем на бивектор \(w\) линейное условие \[
+   \sum_{a<b}w_{ab}[A_{z_a},A_{z_b}]=0 .
+  \] Накопленные ранги в 28 переменных равны \[
+   4,6,8,10,12,14,16,18,20,22,24,26,27,27 .
+  \] Ядро порождается вектором \(e_{07}+6e_{15}+6e_{24}+e_{36}\), где \(e_{ab}=e_a\wedge e_b\), а 6 обозначает код элемента поля. Его знакопеременная матрица имеет ранг 8.
+\item
+  Для квадратов \(A_z^2\) по модулю скаляров собираем коэффициенты при \(z_a z_b\) в координатах на \(P\). На проверенных торах ранг системы равен одному. Получается уравнение \[
+   z_0z_7+3z_1z_5+3z_2z_4+z_3z_6=0 , \tag{2}
+  \] где 3 также код элемента поля. Поляризация имеет ранг 8.
+\end{enumerate}
+
+\subsection{3. Вывод}\label{ux432ux44bux432ux43eux434}
+
+По (1) в найденном одномерном ядре лежит \(\bigwedge^2W\). Если \(\dim W\ge2\), оно содержит ненулевое произведение двух независимых векторов. Такое произведение имеет матричный ранг 2, что невозможно. Следовательно, \(p-2=\dim W\le1\). Уравнение (2) даёт оставшееся ограничение при равенстве.
+
+Для верхней оценки не требуется ни достаточность теста на 14 торах, ни классификация орбит квадрики под действием автоморфизмов. Также не используется гипотеза о существовании глобальной фильтрации при \(p\ge3\).
+
+\end{document}
