@@ -1865,3 +1865,11 @@ import LieCharTwo
 #print axioms LieCharTwo.OddAtlas.mem
 #print axioms LieCharTwo.OddAtlas.inter
 #print axioms LieCharTwo.OddAtlas.onto
+#print axioms LieCharTwo.OddShifts.high_mem
+#print axioms LieCharTwo.OddShifts.low_mem
+#print axioms LieCharTwo.OddShifts.vwt
+#print axioms LieCharTwo.OddShifts.dual
+#print axioms LieCharTwo.OddShifts.test
+#print axioms LieCharTwo.OddShifts.up
+#print axioms LieCharTwo.OddShifts.down
+#print axioms LieCharTwo.OddShifts.coordinates
