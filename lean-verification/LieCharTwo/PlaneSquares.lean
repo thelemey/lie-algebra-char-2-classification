@@ -67,6 +67,7 @@ theorem on_weight (hx : x ∈ T.X a) : ∃ v ∈ T.H, ∃ d, Acts z x v d := by
   intro y r hy hr
   rw [lie_add,lie_add,lie_add,hy,hr,smul_add,add_add_add_comm]
 
+include k in
 theorem polar (x y w : L) :
     ⁅x+y,⁅x+y,w⁆⁆ = ⁅x,⁅x,w⁆⁆ + ⁅y,⁅y,w⁆⁆ + ⁅⁅x,y⁆,w⁆ := by
   simp only [add_lie,lie_add]
@@ -79,8 +80,8 @@ theorem polar (x y w : L) :
 theorem add {v r : L} {d e : k} (a : Acts z x v d) (b : Acts z y r e) :
     Acts z (x+y) (v+r+⁅x,y⁆) (d+e) := by
   constructor
-  · intro w hw; rw [polar,a.1 _ hw,b.1 _ hw,add_lie,add_lie]
-  intro w hw; rw [polar,a.2 _ hw,b.2 _ hw,add_lie,add_lie,add_smul]; ac_rfl
+  · intro w hw; rw [polar (k := k),a.1 _ hw,b.1 _ hw,add_lie,add_lie]
+  intro w hw; rw [polar (k := k),a.2 _ hw,b.2 _ hw,add_lie,add_lie,add_smul]; ac_rfl
 
 theorem all (hx : x ∈ plus z) : ∃ v ∈ plus z, ∃ d, Acts z x v d := by
   suffices g : x ∈ plus z ∧ ∃ v ∈ plus z, ∃ d, Acts z x v d from g.2

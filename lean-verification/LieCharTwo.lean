@@ -379,3 +379,5 @@ import LieCharTwo.PlaneLie
 import LieCharTwo.QuadraticChange
 import LieCharTwo.ChangeCheck
 import LieCharTwo.ChangeTable
+import LieCharTwo.TablePlane
+import LieCharTwo.TableDiagram
