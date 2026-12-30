@@ -1579,3 +1579,16 @@ import LieCharTwo
 #print axioms LieCharTwo.SpecialShift.bracket_same
 #print axioms LieCharTwo.SpecialShift.sqr
 #print axioms LieCharTwo.SpecialShift.tor
+#print axioms LieCharTwo.SpecialGrading.apply_total
+#print axioms LieCharTwo.SpecialGrading.twice_total
+#print axioms LieCharTwo.SpecialGrading.bijective
+#print axioms LieCharTwo.SpecialGrading.internal
+#print axioms LieCharTwo.SpecialGrading.mem
+#print axioms LieCharTwo.SpecialGrading.lift
+#print axioms LieCharTwo.SpecialGrading.eval
+#print axioms LieCharTwo.SpecialGrading.image
+#print axioms LieCharTwo.SpecialGrading.form_move
+#print axioms LieCharTwo.SpecialGrading.center
+#print axioms LieCharTwo.SpecialGrading.neighbor
+#print axioms LieCharTwo.SpecialGrading.transport
+#print axioms LieCharTwo.SpecialGrading.regular
