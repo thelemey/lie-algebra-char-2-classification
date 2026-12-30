@@ -4,6 +4,9 @@ import LieCharTwo.MatrixSystem
 
 namespace LieCharTwo.TwoRows
 
+set_option maxHeartbeats 1500000
+set_option maxRecDepth 4096
+
 open Module LinearMap FanoDirections PencilTable PencilSwitch PencilTwist SpecialForms SpecialRanks OddNeighbors SpecialSizes WeightBlocks OddLayers OddGlobal OddProducts OddRelations OddMoves OddTransport OddAtlas OddShifts OddMatrices GradedPair GradedForm OddFiltration FilteredOrder FilteredTorus Corrections RelativeMaps FourShift GradedLabels FirstClass FirstWeight TwoCoords SymplecticSix GradedRep GradedTable
 
 variable {k L : Type*} [Field k] [CharP k 2] [LieRing L] [LieAlgebra k L] [FiniteDimensional k L]
@@ -23,7 +26,6 @@ variable {X : ∀ j : J G t, W j.val} (h : ∀ j : J G t, ⁅(r j.val : L),(X j 
 variable (q : Atlas G p X) (j : J G t) (ha : G.χ a t = 1)
 
 local notation "E" => range (N i)
-
 
 local notation "A" => (LieAlgebra.ad k L : C2 k L)
 local notation "s₁" => high G p q
@@ -107,7 +109,8 @@ theorem toral (hy : y ∈ W l.val) :
   have g := FirstWeight.bilinear G p c.rel (low_wt G p q l) hy
   rw [PencilSwitch.cancel] at g
   refine ⟨G.χ a (C (x₁ l) y),?_⟩
-  ext u
+  apply LinearMap.ext
+  intro u
   change π₁ (l.val+(l.val+a)) ⁅C (x₁ l) y,V₁ a u⁆ = G.χ a (C (x₁ l) y) • u
   rw [← add_assoc,PencilSwitch.cancel,zero_add,G.act _ g _ _ (vwt G p q ha u),map_smul,TwoCoords.left G p q ha]
 
@@ -119,7 +122,8 @@ theorem action (hy : y ∈ Y₀) (hw : y ∈ W l.val) (n : J G t) (e : n.val = m
   rw [← e] at r
   obtain ⟨D,⟨d,v⟩,_⟩ := T.full n _ s r
   refine ⟨D,d,v,?_⟩
-  ext u
+  apply LinearMap.ext
+  intro u
   change π₁ (m.val+(l.val+a)) ⁅C (x₁ m) y,V₁ a u⁆ = D u + (G.χ (n.val+a) w / G.χ n.val w * τ D) • u
   rw [← add_assoc,← e]
   exact TwoCoords.read G p q (OddNeighbors.odd G p.data n.property.2 ha rfl) (T.odd n D d _ v _ ha u).2

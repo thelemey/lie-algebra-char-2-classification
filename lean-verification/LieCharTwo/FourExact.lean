@@ -31,11 +31,10 @@ local notation "A" => (LieAlgebra.ad k L : C2 k L)
 local notation "P" => flag (laws G p)
 
 variable {C : C2 k L} (c : FourCycle.Closed (laws G p) (W 0) C)
-  (gen : product O O = S)
+  (gen : product (eig t (1 : k)) (eig t (1 : k)) = eig t (0 : k))
 
 open LayerSpan
 
-set_option maxHeartbeats 600000 in
 include c h q in
 theorem remove : ∃ f : End k L, (∀ x, f x ∈ U₂) ∧ (∀ x ∈ Y₀ ⊔ O, f x = 0) ∧
     ∀ x ∈ O, ∀ y ∈ O, f ⁅x,y⁆ = C x y := by
@@ -57,7 +56,8 @@ theorem remove : ∃ f : End k L, (∀ x, f x ∈ U₂) ∧ (∀ x ∈ Y₀ ⊔ 
       (low_value G p h q j ha c hi d m n)
     have g := fy _ (GradedForm.negative G p h q j ha u v)
     rw [map_sub,map_smul,sub_eq_zero] at g
-    rw [g,t,FourValues.factor G p h q j ha c hb d]
+    rw [g,t]
+    exact (FourValues.factor G p h q j ha c hb d u v).symm
   let H : C2 k L := (A : C2 k L).compr₂ f - C
   have m (x : L) (hx : x ∈ M₁) (y : L) (hy : y ∈ O) : H x y = 0 := by
     change f ⁅x,y⁆ - C x y = 0

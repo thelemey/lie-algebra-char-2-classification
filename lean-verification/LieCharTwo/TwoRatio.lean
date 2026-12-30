@@ -3,6 +3,9 @@ import LieCharTwo.MatrixRatio
 
 namespace LieCharTwo.TwoRatio
 
+set_option maxHeartbeats 1500000
+set_option maxRecDepth 4096
+
 open Module LinearMap FanoDirections PencilTable PencilSwitch PencilTwist SpecialForms SpecialRanks OddNeighbors SpecialSizes WeightBlocks OddLayers OddGlobal OddProducts OddRelations OddMoves OddTransport OddAtlas OddShifts OddMatrices GradedPair GradedForm OddFiltration FilteredOrder FilteredTorus Corrections RelativeMaps FourShift GradedLabels FirstClass FirstWeight TwoCoords SymplecticSix GradedRep GradedTable TwoRows TwoNormal
 
 variable {k L : Type*} [Field k] [CharP k 2] [LieRing L] [LieAlgebra k L] [FiniteDimensional k L]
@@ -23,7 +26,6 @@ variable (q : Atlas G p X) (j : J G t) (ha : G.χ a t = 1)
 
 local notation "E" => range (N i)
 
-
 local notation "A" => (LieAlgebra.ad k L : C2 k L)
 local notation "s₁" => high G p q
 local notation "x₁" => low G p q
@@ -38,10 +40,9 @@ local notation "β" => B G p q j
 local notation "τ" => SymplecticFour.tau β f
 local notation "π₁" => coord G p q
 
-
-
 variable {s : J G t → I → k} (b : Scalar G p q j C s)
-  {D : End k E} (hd : D ∈ operators β) (hy : Rep G p q l D y) (td : τ D = 1)
+  {D : End k (range (N i))} (hd : D ∈ operators (B G p q j)) (hy : Rep G p q l D y)
+  (td : SymplecticFour.tau (B G p q j) f D = 1)
   (n : J G t) (e : n.val = m.val+l.val)
 
 include c ha T hy e in
@@ -50,7 +51,8 @@ theorem shift :
       (G.χ a w / G.χ n.val w * τ (middle G p q m l C y i)) • (1 : End k E) := by
   obtain ⟨K,hK,r,g⟩ := TwoRows.action G p q j p.data.torus.2.1 c l m T hy.inside hy.wt n e
   have z : middle G p q m l C y a = K + (G.χ (n.val+a) w / G.χ n.val w * τ K) • (1 : End k E) := by
-    ext u
+    apply LinearMap.ext
+    intro u
     change π₁ (m.val+(l.val+a)) ⁅C (x₁ m) y,V₁ a u⁆ = K u + (G.χ (n.val+a) w / G.χ n.val w * τ K) • u
     rw [← add_assoc,← e]
     exact TwoCoords.read G p q (OddNeighbors.odd G p.data n.property.2 ha rfl) (T.odd n K hK _ r _ ha u).2

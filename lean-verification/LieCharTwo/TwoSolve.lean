@@ -3,6 +3,9 @@ import LieCharTwo.TwoRatio
 
 namespace LieCharTwo.TwoSolve
 
+set_option maxHeartbeats 1500000
+set_option maxRecDepth 4096
+
 open Module LinearMap FanoDirections PencilTable PencilSwitch PencilTwist SpecialForms SpecialRanks OddNeighbors SpecialSizes WeightBlocks OddLayers OddGlobal OddProducts OddRelations OddMoves OddTransport OddAtlas OddShifts OddMatrices GradedPair GradedForm OddFiltration FilteredOrder FilteredTorus Corrections RelativeMaps FourShift GradedLabels FirstClass FirstWeight TwoCoords SymplecticSix GradedRep GradedTable TwoRows TwoNormal
 
 variable {k L : Type*} [Field k] [CharP k 2] [LieRing L] [LieAlgebra k L] [FiniteDimensional k L]
@@ -23,7 +26,6 @@ variable (q : Atlas G p X) (j : J G t) (ha : G.χ a t = 1)
 
 local notation "E" => range (N i)
 
-
 local notation "A" => (LieAlgebra.ad k L : C2 k L)
 local notation "s₁" => high G p q
 local notation "x₁" => low G p q
@@ -38,14 +40,8 @@ local notation "β" => B G p q j
 local notation "τ" => SymplecticFour.tau β f
 local notation "π₁" => coord G p q
 
-
-
 variable {s : J G t → I → k} (b : Scalar G p q j C s)
-  {D : End k E} (hd : D ∈ operators β) (hy : Rep G p q l D y) (td : τ D = 1)
   (n : J G t) (e : n.val = m.val+l.val)
-
-
-
 
 include c h T b in
 theorem sum (e : n.val = l.val+j.val) (v : m = l ∨ m = n) :
@@ -95,12 +91,12 @@ theorem formula (ne : j.val ≠ l.val) : ∃ d : k, ∀ m : J G t, ∀ a, G.χ a
   refine ⟨d,fun m => ?_⟩
   rcases OddTransport.cover G p j l ne m.property.2 with m₀|m₀|m₀|m₀
   · exact (m.property.1 m₀).elim
-  · obtain rfl : m = j := Subtype.ext m₀
+  · rw [show m = j from Subtype.ext m₀]
     intro a ha
     rw [b.first _ ha,T.label.unit,div_one,Transvections.twice (k := k),mul_zero,zero_mul]
-  · obtain rfl : m = l := Subtype.ext m₀
+  · rw [show m = l from Subtype.ext m₀]
     exact extend G p h q j c l l T b n ne e (Or.inl rfl) _ x y
-  obtain rfl : m = n := Subtype.ext (m₀.trans f₁.symm)
+  rw [show m = n from Subtype.ext (m₀.trans f₁.symm)]
   exact extend G p h q j c l n T b n ne e (Or.inr rfl) _ z t₀
 
 include h ha c T in

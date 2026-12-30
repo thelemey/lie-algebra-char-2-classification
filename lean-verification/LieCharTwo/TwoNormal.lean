@@ -4,10 +4,13 @@ import LieCharTwo.MatrixGauge
 
 namespace LieCharTwo.TwoNormal
 
+set_option maxHeartbeats 1500000
+set_option maxRecDepth 4096
+
 open Module LinearMap FanoDirections PencilTable PencilSwitch PencilTwist SpecialForms SpecialRanks OddNeighbors SpecialSizes WeightBlocks OddLayers OddGlobal OddProducts OddRelations OddMoves OddTransport OddAtlas OddShifts OddMatrices GradedPair GradedForm OddFiltration FilteredOrder FilteredTorus Corrections RelativeMaps FourShift GradedLabels FirstClass FirstWeight TwoCoords SymplecticSix GradedRep GradedTable
 
 variable {k L : Type*} [Field k] [CharP k 2] [LieRing L] [LieAlgebra k L] [FiniteDimensional k L]
-  {W : I → Submodule k L} (G : Grading W) {i a b : I} {t : L}
+  {W : I → Submodule k L} (G : Grading W) {i a : I} {t : L}
   {N : ∀ j, End k (W j)} {d : I → I → k} {r : ∀ j, W j}
 
 variable (p : Layers G i N d t r) {x y : L}
@@ -24,7 +27,6 @@ variable (q : Atlas G p X) (j : J G t) (ha : G.χ a t = 1)
 
 local notation "E" => range (N i)
 
-
 local notation "A" => (LieAlgebra.ad k L : C2 k L)
 local notation "s₁" => high G p q
 local notation "x₁" => low G p q
@@ -38,8 +40,6 @@ variable {C : C2 k L} (c : TwoCycle.Closed (laws G p) (W 0) C)
 local notation "β" => B G p q j
 local notation "τ" => SymplecticFour.tau β f
 local notation "π₁" => coord G p q
-
-
 
 include c h ha T in
 theorem origin (zero : Q G p q j l w a C = 0) (ne : j.val ≠ l.val) :

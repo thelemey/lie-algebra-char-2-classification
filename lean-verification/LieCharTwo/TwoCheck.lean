@@ -4,6 +4,9 @@ import LieCharTwo.TwoResult
 
 namespace LieCharTwo.TwoCheck
 
+set_option maxHeartbeats 1500000
+set_option maxRecDepth 4096
+
 open Module LinearMap FanoDirections PencilTable PencilSwitch PencilTwist SpecialForms SpecialRanks OddNeighbors SpecialSizes WeightBlocks OddLayers OddGlobal OddProducts OddRelations OddMoves OddTransport OddAtlas OddShifts OddMatrices GradedPair GradedForm OddFiltration FilteredOrder FilteredTorus Corrections RelativeMaps FourShift GradedLabels FirstClass FirstWeight TwoCoords SymplecticSix GradedRep GradedTable TwoRows TwoNormal
 
 variable {k L : Type*} [Field k] [CharP k 2] [LieRing L] [LieAlgebra k L] [FiniteDimensional k L]
@@ -24,7 +27,6 @@ variable (q : Atlas G p X) (j : J G t) (ha : G.χ a t = 1)
 
 local notation "E" => range (N i)
 
-
 local notation "A" => (LieAlgebra.ad k L : C2 k L)
 local notation "s₁" => high G p q
 local notation "x₁" => low G p q
@@ -39,15 +41,7 @@ local notation "β" => B G p q j
 local notation "τ" => SymplecticFour.tau β f
 local notation "π₁" => coord G p q
 
-
-
-variable {s : J G t → I → k} (b : Scalar G p q j C s)
-  {D : End k E} (hd : D ∈ operators β) (hy : Rep G p q l D y) (td : τ D = 1)
-  (n : J G t) (e : n.val = m.val+l.val)
-
-
 variable (z : ∀ l, ∀ a, G.χ a t = 1 → mat G p q l C a = 0)
-
 
 include q in
 theorem onM (f : End k L) (g : ∀ a, G.χ a t = 1 → ∀ u, f (Z₁ a u) = 0) : ∀ x ∈ M₁, f x = 0 := by
@@ -67,7 +61,7 @@ theorem ym (hx : x ∈ Y₀) (hy : y ∈ M₁) : C x y = 0 := by
   rw [show (0 : ℤ)+1+2 = 3 by decide,(flag (laws G p)).hi] at g
   exact g
 
-variable (v : ∀ l : J G t, ∀ y ∈ Y₀, y ∈ W l.val → ∀ a, G.χ a t = 1 → ∀ u, C y (V₁ a u) = 0)
+variable (v : ∀ l : J G t, ∀ y ∈ Y G i t r, y ∈ W l.val → ∀ a, G.χ a t = 1 → ∀ u, C y (V G p q a u) = 0)
 
 include h c v in
 theorem yo (hx : x ∈ Y₀) (hy : y ∈ O) : C x y = 0 := by

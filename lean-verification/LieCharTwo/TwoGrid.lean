@@ -3,6 +3,9 @@ import LieCharTwo.MatrixGrid
 
 namespace LieCharTwo.TwoGrid
 
+set_option maxHeartbeats 1500000
+set_option maxRecDepth 4096
+
 open Module LinearMap FanoDirections PencilTable PencilSwitch PencilTwist SpecialForms SpecialRanks OddNeighbors SpecialSizes WeightBlocks OddLayers OddGlobal OddProducts OddRelations OddMoves OddTransport OddAtlas OddShifts OddMatrices GradedPair GradedForm OddFiltration FilteredOrder FilteredTorus Corrections RelativeMaps FourShift GradedLabels FirstClass FirstWeight TwoCoords SymplecticSix GradedRep GradedTable
 
 variable {k L : Type*} [Field k] [CharP k 2] [LieRing L] [LieAlgebra k L] [FiniteDimensional k L]
@@ -23,7 +26,6 @@ variable (q : Atlas G p X) (j : J G t) (ha : G.χ a t = 1)
 
 local notation "E" => range (N i)
 
-
 local notation "A" => (LieAlgebra.ad k L : C2 k L)
 local notation "s₁" => high G p q
 local notation "x₁" => low G p q
@@ -37,7 +39,6 @@ variable {C : C2 k L} (c : TwoCycle.Closed (laws G p) (W 0) C)
 local notation "β" => B G p q j
 local notation "τ" => SymplecticFour.tau β f
 local notation "Λ" => {a : I // G.χ a t = 1}
-
 
 variable (n : J G t) (e : n.val = m.val+l.val)
 
@@ -116,15 +117,16 @@ theorem normalize (zero : Q G p q j l w a C = 0) (ne : j.val ≠ l.val) (m : J G
     exact (tests G p h q j ha c l j T n rfl).2
   rcases OddTransport.cover G p j l ne m.property.2 with z|z|z|z
   · exact (m.property.1 z).elim
-  · obtain rfl : m = j := Subtype.ext z
-    refine ⟨0,Submodule.zero_mem _,fun _ => 0,rfl,fun _ _ => ?_⟩
-    rw [Transvections.twice (k := k),add_zero,zero_smul]
-  · obtain rfl : m = l := Subtype.ext z
+  · rw [show m = j from Subtype.ext z]
+    refine ⟨0,Submodule.zero_mem _,fun _ => 0,rfl,fun x _ => ?_⟩
+    rw [add_zero,zero_smul]
+    exact Transvections.twice (k := k) (mat G p q j C x)
+  · rw [show m = l from Subtype.ext z]
     obtain ⟨D,s,d,sa,u⟩ := MatrixGrid.normalize β (GradedForm.dual G p h q j) (GradedForm.sym G p q j)
       ⟨a,ha⟩ (grid G p h q j c l j T n rfl) g
     refine ⟨D,d,fun b => if e : G.χ b t = 1 then s ⟨b,e⟩ else 0,by simpa [ha] using sa,fun b hb => ?_⟩
     simpa only [dif_pos hb] using u ⟨b,hb⟩
-  obtain rfl : m = n := Subtype.ext z
+  rw [show m = n from Subtype.ext z]
   have e : l.val = j.val+n.val := by
     change l.val = j.val+(j.val+l.val)
     rw [← add_assoc,PencilSwitch.cancel,zero_add]

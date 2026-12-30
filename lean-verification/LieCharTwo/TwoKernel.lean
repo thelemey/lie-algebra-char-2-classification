@@ -3,6 +3,9 @@ import LieCharTwo.TwoTrace
 
 namespace LieCharTwo.TwoKernel
 
+set_option maxHeartbeats 1500000
+set_option maxRecDepth 4096
+
 open Module LinearMap FanoDirections PencilTable PencilSwitch PencilTwist SpecialForms SpecialRanks OddNeighbors SpecialSizes WeightBlocks OddLayers OddGlobal OddProducts OddRelations OddMoves OddTransport OddAtlas OddShifts OddMatrices GradedPair GradedForm OddFiltration FilteredOrder FilteredTorus Corrections RelativeMaps FourShift GradedLabels FirstClass FirstWeight TwoCoords SymplecticSix GradedRep GradedTable
 
 variable {k L : Type*} [Field k] [CharP k 2] [LieRing L] [LieAlgebra k L] [FiniteDimensional k L]
@@ -23,7 +26,6 @@ variable (q : Atlas G p X) (j : J G t) (ha : G.χ a t = 1)
 
 local notation "E" => range (N i)
 
-
 local notation "A" => (LieAlgebra.ad k L : C2 k L)
 local notation "s₁" => high G p q
 local notation "x₁" => low G p q
@@ -38,8 +40,7 @@ local notation "β" => B G p q j
 local notation "τ" => SymplecticFour.tau β f
 local notation "π₁" => coord G p q
 
-
-variable (v : TwoResult.Reduced S O Y₀ M₁ C)
+variable (v : TwoResult.Reduced (eig t (0 : k)) (eig t (1 : k)) (Y G i t r) (M G N t) C)
 
 include c in
 theorem om (hx : x ∈ O) (hy : y ∈ M₁) : C x y ∈ U₂ := by

@@ -3,6 +3,9 @@ import LieCharTwo.TwoRatio
 
 namespace LieCharTwo.TwoResidual
 
+set_option maxHeartbeats 1500000
+set_option maxRecDepth 4096
+
 open Module LinearMap FanoDirections PencilTable PencilSwitch PencilTwist SpecialForms SpecialRanks OddNeighbors SpecialSizes WeightBlocks OddLayers OddGlobal OddProducts OddRelations OddMoves OddTransport OddAtlas OddShifts OddMatrices GradedPair GradedForm OddFiltration FilteredOrder FilteredTorus Corrections RelativeMaps FourShift GradedLabels FirstClass FirstWeight TwoCoords SymplecticSix GradedRep GradedTable TwoRows TwoNormal
 
 variable {k L : Type*} [Field k] [CharP k 2] [LieRing L] [LieAlgebra k L] [FiniteDimensional k L]
@@ -23,7 +26,6 @@ variable (q : Atlas G p X) (j : J G t) (ha : G.χ a t = 1)
 
 local notation "E" => range (N i)
 
-
 local notation "A" => (LieAlgebra.ad k L : C2 k L)
 local notation "s₁" => high G p q
 local notation "x₁" => low G p q
@@ -38,12 +40,9 @@ local notation "β" => B G p q j
 local notation "τ" => SymplecticFour.tau β f
 local notation "π₁" => coord G p q
 
-
-
-variable {s : J G t → I → k} (b : Scalar G p q j C s)
-  {D : End k E} (hd : D ∈ operators β) (hy : Rep G p q l D y) (td : τ D = 1)
+variable {D : End k (range (N i))} (hd : D ∈ operators (B G p q j)) (hy : Rep G p q l D y)
+  (td : SymplecticFour.tau (B G p q j) f D = 1)
   (n : J G t) (e : n.val = m.val+l.val)
-
 
 variable (z : ∀ l, ∀ a, G.χ a t = 1 → mat G p q l C a = 0)
 
@@ -53,7 +52,8 @@ theorem toral : ∃ d : k, upper G p q l C y a = d • (1 : End k E) := by
   have g := TwoRows.equal G p h q j ha c l T hd hy
   rw [z _ _ ha,z _ _ (OddNeighbors.odd G p.data l.property.2 ha rfl),r] at g
   refine ⟨d,?_⟩
-  ext u
+  apply LinearMap.ext
+  intro u
   have e := g u
   simp only [LinearMap.zero_apply,map_zero,smul_zero,zero_add,add_zero] at e
   exact (eq_neg_iff_add_eq_zero.mpr ((add_comm _ _).trans e)).trans (neg_eq_of_add_eq_zero_right (Transvections.twice (k := k) _))
@@ -62,7 +62,8 @@ include h ha c T z hd hy e in
 theorem equality : upper G p q l C y a = middle G p q m l C y a := by
   have g := TwoRows.other G p h q j ha c l m T hd hy n e
   rw [z m _ ha,z m _ (OddNeighbors.odd G p.data l.property.2 ha rfl),z n _ ha] at g
-  ext u
+  apply LinearMap.ext
+  intro u
   have r := g u
   simp only [LinearMap.zero_apply,map_zero,smul_zero,zero_add,add_zero] at r
   exact (eq_neg_iff_add_eq_zero.mpr ((add_comm _ _).trans r)).trans
@@ -128,7 +129,8 @@ theorem erase :
       LinearMap.zero_apply,LinearMap.zero_apply,lie_zero,add_zero,sub_zero,e,smul_lie,up G p q m ha]
   refine ⟨g,b,o,?_,?_⟩
   · intro m a ha
-    ext u
+    apply LinearMap.ext
+    intro u
     rw [TwoCoords.eval,eqn m _ (low_wt G p q m) _ ha,map_add,← TwoCoords.eval,z _ _ ha,
       LinearMap.zero_apply,zero_add,TwoCoords.kill G p q _ _
         (Submodule.mem_sup_right ((M₁).smul_mem _ (OddAtlas.mem G p q _ _)))]

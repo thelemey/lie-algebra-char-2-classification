@@ -3,6 +3,9 @@ import LieCharTwo.TwoBlocks
 
 namespace LieCharTwo.TwoChange
 
+set_option maxHeartbeats 1500000
+set_option maxRecDepth 4096
+
 open Module LinearMap FanoDirections PencilTable PencilSwitch PencilTwist SpecialForms SpecialRanks OddNeighbors SpecialSizes WeightBlocks OddLayers OddGlobal OddProducts OddRelations OddMoves OddTransport OddAtlas OddShifts OddMatrices GradedPair GradedForm OddFiltration FilteredOrder FilteredTorus Corrections RelativeMaps FourShift GradedLabels FirstClass FirstWeight TwoCoords SymplecticSix GradedRep GradedTable
 
 variable {k L : Type*} [Field k] [CharP k 2] [LieRing L] [LieAlgebra k L] [FiniteDimensional k L]
@@ -23,7 +26,6 @@ variable (q : Atlas G p X) (j : J G t) (ha : G.χ a t = 1)
 
 local notation "E" => range (N i)
 
-
 local notation "A" => (LieAlgebra.ad k L : C2 k L)
 local notation "s₁" => high G p q
 local notation "x₁" => low G p q
@@ -37,7 +39,6 @@ variable {C : C2 k L} (c : TwoCycle.Closed (laws G p) (W 0) C)
 local notation "β" => B G p q j
 local notation "τ" => SymplecticFour.tau β f
 local notation "π₁" => coord G p q
-
 
 include h in
 theorem assemble (y : J G t → L) (yw : ∀ l, y l ∈ W l.val) (ym : ∀ l, y l ∈ Y₀)
@@ -66,7 +67,8 @@ theorem boundary {D R : End k E} {g : End k L} (hg : g ∈ unary (W 0) A)
     (o : one (flag (laws G p)) 2 g) (hd : D ∈ operators β) (hy : Rep G p q m D (g (x₁ m)))
     (e : ∀ u, g (V₁ a u) = Z₁ a (R u)) :
     mat G p q m (d1 A g) a = D + (G.χ (m.val+a) w / G.χ m.val w * τ D) • (1 : End k E) + R := by
-  ext u
+  apply LinearMap.ext
+  intro u
   have b := OddNeighbors.odd G p.data m.property.2 ha rfl
   have v := G.close _ _ _ (low_wt G p q m) _ (vwt G p q ha u)
   have z := TwoCoords.kill G p q (m.val+a) _ (Submodule.mem_sup_right (odd_image G p hg o v b))
@@ -87,7 +89,8 @@ theorem realize (D : J G t → End k E) (hd : ∀ m, D m ∈ operators β) (R : 
 
 theorem add (C D : C2 k L) (a : I) :
     mat G p q j (C+D) a = mat G p q j C a + mat G p q j D a := by
-  ext u
+  apply LinearMap.ext
+  intro u
   simp only [TwoCoords.eval,LinearMap.add_apply,map_add]
 
 end LieCharTwo.TwoChange

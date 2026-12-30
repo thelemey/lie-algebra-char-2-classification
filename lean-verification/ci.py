@@ -74,26 +74,30 @@ def diagnose(graph, order, failed, out):
     file = out / "Blocked.lean"
     file.write_text("\n".join(lines) + "\n", encoding="utf-8")
     try:
-        diagnostic = subprocess.run(["lean", str(file)], cwd=ROOT, timeout=180, text=True,
+        diagnostic = subprocess.run(["lean", "-DmaxErrors=400", str(file)], cwd=ROOT, timeout=180, text=True,
                                     stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     except subprocess.TimeoutExpired:
         print("Downstream diagnostic timed out", flush=True)
         return
     # Keep errors and locations. Suppress cascading linter notices in the diagnostic only.
     report = []
+    seen = set()
     remaining = 0
     for line in diagnostic.stdout.splitlines():
         hit = re.match(r".*Blocked\.lean:(\d+):(\d+): (.*)", line)
         if hit:
             remaining = 0
             loc = locations.get(int(hit[1]))
-            if loc is not None and hit[3].startswith("error"):
+            if loc is not None and hit[3].startswith("error") and (loc,hit[3]) not in seen:
+                seen.add((loc,hit[3]))
                 report.append(f"Diagnostic {loc[0]}:{loc[1]}:{hit[2]}: {hit[3]}")
-                remaining = 24
-        elif remaining:
+                remaining = 40
+        elif line.startswith(("PANIC", "backtrace:")):
+            remaining = 0
+        elif remaining and not re.match(r"^(inst|[A-Za-z] : (Type |Field |Grading |Layers |I → |Atlas |J G |Table |I$|L$))", line):
             report.append(line)
             remaining -= 1
-    print("\n".join(report)[:90000], flush=True)
+    print("\n".join(report)[:130000], flush=True)
 
 
 def build(targets):

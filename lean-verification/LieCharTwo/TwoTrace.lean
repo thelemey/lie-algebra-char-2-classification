@@ -2,6 +2,9 @@ import LieCharTwo.TwoEnds
 
 namespace LieCharTwo.TwoTrace
 
+set_option maxHeartbeats 1500000
+set_option maxRecDepth 4096
+
 open Module LinearMap FanoDirections PencilTable PencilSwitch PencilTwist SpecialForms SpecialRanks OddNeighbors SpecialSizes WeightBlocks OddLayers OddGlobal OddProducts OddRelations OddMoves OddTransport OddAtlas OddShifts OddMatrices GradedPair GradedForm OddFiltration FilteredOrder FilteredTorus Corrections RelativeMaps FourShift GradedLabels FirstClass FirstWeight TwoCoords SymplecticSix GradedRep GradedTable TwoRows TwoNormal
 
 variable {k L : Type*} [Field k] [CharP k 2] [LieRing L] [LieAlgebra k L] [FiniteDimensional k L]
@@ -22,7 +25,6 @@ variable (q : Atlas G p X) (j : J G t) (ha : G.χ a t = 1)
 
 local notation "E" => range (N i)
 
-
 local notation "A" => (LieAlgebra.ad k L : C2 k L)
 local notation "s₁" => high G p q
 local notation "x₁" => low G p q
@@ -37,13 +39,8 @@ local notation "β" => B G p q j
 local notation "τ" => SymplecticFour.tau β f
 local notation "π₁" => coord G p q
 
-
-
 variable {s : J G t → I → k} (b : Scalar G p q j C s)
-  {D : End k E} (hd : D ∈ operators β) (hy : Rep G p q l D y) (td : τ D = 1)
   (n : J G t) (e : n.val = m.val+l.val)
-
-
 
 include h in
 theorem extract (f : SymplecticFour.Frame β) :
@@ -61,7 +58,7 @@ theorem extract (f : SymplecticFour.Frame β) :
   have hi := p.data.torus.2.1
   rw [g,TwoCoords.read G p q (OddNeighbors.odd G p.data n.property.2 hi rfl) (down G p h q n hi f.y),f.xy]
 
-variable {π : L →ₗ[k] k} (kill : ∀ v ∈ Y₀ ⊔ O, π v = 0) (unit : π (x₁ n) = 1)
+variable {π : L →ₗ[k] k} (kill : ∀ v ∈ Y G i t r ⊔ eig t (1 : k), π v = 0) (unit : π (low G p q n) = 1)
 
 include kill unit in
 theorem read {z : k} (g : x - z • x₁ n ∈ Y₀) : π x = z := by

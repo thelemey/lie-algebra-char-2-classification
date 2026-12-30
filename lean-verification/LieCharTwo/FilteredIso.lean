@@ -23,17 +23,15 @@ variable (q : Atlas G p X) (j : J G t) (ha : G.χ a t = 1)
 
 local notation "E" => range (N i)
 
-
 local notation "A" => (LieAlgebra.ad k L : C2 k L)
 local notation "s₁" => high G p q
 local notation "x₁" => low G p q
 local notation "Z₁" => Z G p q
 local notation "V₁" => V G p q
 
-
 variable (l : J G t) {w : L} {f : SymplecticFour.Frame (B G p q j)}
   (T : Table G p q j f w)
-  (gen : product O O = S) (ne : j.val ≠ l.val)
+  (gen : product (eig t (1 : k)) (eig t (1 : k)) = eig t (0 : k)) (ne : j.val ≠ l.val)
 
 set_option maxHeartbeats 1500000
 
