@@ -122,3 +122,4 @@ import LieCharTwo.PencilAdjoint
 import LieCharTwo.PencilEvaluations
 import LieCharTwo.PencilImage
 import LieCharTwo.PencilPolarization
+import LieCharTwo.PencilLocal
