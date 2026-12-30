@@ -2286,3 +2286,14 @@ import LieCharTwo
 #print axioms LieCharTwo.MatrixRows.test
 #print axioms LieCharTwo.MatrixRows.relation
 #print axioms LieCharTwo.MatrixRows.transfer
+#print axioms LieCharTwo.MatrixTransport.edge
+#print axioms LieCharTwo.MatrixTransport.diagonal_step
+#print axioms LieCharTwo.MatrixTransport.triangle
+#print axioms LieCharTwo.MatrixTransport.polar
+#print axioms LieCharTwo.MatrixTransport.scalar
+#print axioms LieCharTwo.MatrixTransport.square
+#print axioms LieCharTwo.MatrixGrid.loop
+#print axioms LieCharTwo.MatrixGrid.line
+#print axioms LieCharTwo.MatrixGrid.constant
+#print axioms LieCharTwo.MatrixGrid.normalize
+#print axioms LieCharTwo.MatrixGrid.third

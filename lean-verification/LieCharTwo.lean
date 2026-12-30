@@ -276,3 +276,5 @@ import LieCharTwo.PolarLine
 import LieCharTwo.OrbitFive
 import LieCharTwo.MatrixTest
 import LieCharTwo.MatrixRows
+import LieCharTwo.MatrixTransport
+import LieCharTwo.MatrixGrid
