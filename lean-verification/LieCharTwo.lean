@@ -307,3 +307,7 @@ import LieCharTwo.LayerDilation
 import LieCharTwo.WeightDilation
 import LieCharTwo.ScaleLayers
 import LieCharTwo.ScaleForm
+import LieCharTwo.MatchForms
+import LieCharTwo.TransportEnd
+import LieCharTwo.MarkedFour
+import LieCharTwo.TableMark
