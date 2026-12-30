@@ -86,3 +86,4 @@ import LieCharTwo.PairFlags
 import LieCharTwo.PairCount
 import LieCharTwo.CentreBound
 import LieCharTwo.CentreMinor
+import LieCharTwo.SpinObstruction

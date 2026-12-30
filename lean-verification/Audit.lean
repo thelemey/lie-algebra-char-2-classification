@@ -1011,3 +1011,12 @@ import LieCharTwo
 #print axioms LieCharTwo.CentreMinor.solve
 #print axioms LieCharTwo.CentreMinor.bound
 #print axioms LieCharTwo.CentreMinor.rank_selected
+#print axioms LieCharTwo.SpinObstruction.cancel
+#print axioms LieCharTwo.SpinObstruction.quotient_square
+#print axioms LieCharTwo.SpinObstruction.projector
+#print axioms LieCharTwo.SpinObstruction.scalar
+#print axioms LieCharTwo.SpinObstruction.eigen
+#print axioms LieCharTwo.SpinObstruction.obstruction
+#print axioms LieCharTwo.SpinObstruction.centralizes
+#print axioms LieCharTwo.SpinObstruction.block_commute
+#print axioms LieCharTwo.SpinObstruction.block_obstruction
