@@ -2325,3 +2325,12 @@ import LieCharTwo
 #print axioms LieCharTwo.MatrixSystem.compare
 #print axioms LieCharTwo.MatrixSystem.reduce
 #print axioms LieCharTwo.MatrixSystem.difference
+#print axioms LieCharTwo.TwoRows.even
+#print axioms LieCharTwo.TwoRows.mixed
+#print axioms LieCharTwo.TwoRows.act
+#print axioms LieCharTwo.TwoRows.row
+#print axioms LieCharTwo.TwoRows.equal
+#print axioms LieCharTwo.TwoRows.other
+#print axioms LieCharTwo.TwoRows.toral
+#print axioms LieCharTwo.TwoRows.action
+#print axioms LieCharTwo.TwoRows.equation
