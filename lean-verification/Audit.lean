@@ -2159,3 +2159,12 @@ import LieCharTwo
 #print axioms LieCharTwo.Corrections.alternating
 #print axioms LieCharTwo.Corrections.skew
 #print axioms LieCharTwo.Corrections.toral
+#print axioms LieCharTwo.FilteredDefect.eval
+#print axioms LieCharTwo.FilteredDefect.change
+#print axioms LieCharTwo.FilteredDefect.identity
+#print axioms LieCharTwo.FilteredDefect.bijective
+#print axioms LieCharTwo.FilteredOrder.one.down
+#print axioms LieCharTwo.FilteredOrder.two.down
+#print axioms LieCharTwo.FilteredOrder.two.zero
+#print axioms LieCharTwo.FilteredOrder.cycle_error
+#print axioms LieCharTwo.FilteredOrder.closed

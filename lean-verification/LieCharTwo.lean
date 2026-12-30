@@ -250,3 +250,5 @@ import LieCharTwo.FrameDiagonal
 import LieCharTwo.FramePencil
 import LieCharTwo.FrameReduction
 import LieCharTwo.Corrections
+import LieCharTwo.FilteredDefect
+import LieCharTwo.FilteredOrder
