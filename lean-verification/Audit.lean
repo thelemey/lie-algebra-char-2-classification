@@ -1973,3 +1973,15 @@ import LieCharTwo
 #print axioms LieCharTwo.GradedTable.exists_table
 #print axioms LieCharTwo.Note211.recover
 #print axioms LieCharTwo.Note211.note
+#print axioms LieCharTwo.SparseEight.zero
+#print axioms LieCharTwo.SparseEight.unit
+#print axioms LieCharTwo.SparseEight.sum
+#print axioms LieCharTwo.SparseEight.mul
+#print axioms LieCharTwo.SparseEight.linear
+#print axioms LieCharTwo.SparseEight.basis
+#print axioms LieCharTwo.SparseEight.nested
+#print axioms LieCharTwo.SparseEight.jacobi
+#print axioms LieCharTwo.SparseEight.square
+#print axioms LieCharTwo.ModelData59.symmetric
+#print axioms LieCharTwo.ModelData59.diagonal
+#print axioms LieCharTwo.ModelData59.inner

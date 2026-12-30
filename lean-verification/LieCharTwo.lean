@@ -219,3 +219,5 @@ import LieCharTwo.GradedScale
 import LieCharTwo.GradedDerived
 import LieCharTwo.GradedTable
 import LieCharTwo.Note211
+import LieCharTwo.SparseEight
+import LieCharTwo.ModelData59
