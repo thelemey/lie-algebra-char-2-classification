@@ -242,3 +242,5 @@ import LieCharTwo.Note212
 import LieCharTwo.FieldEight
 import LieCharTwo.ModelField59
 import LieCharTwo.BracketPlanes
+import LieCharTwo.OddPolar
+import LieCharTwo.Original59
