@@ -2886,3 +2886,11 @@ import LieCharTwo
 #print axioms LieCharTwo.TableDiagram.hit
 #print axioms LieCharTwo.TableDiagram.nil
 #print axioms LieCharTwo.TableDiagram.outer_lie
+#print axioms LieCharTwo.CharacterOrbit.reach
+#print axioms LieCharTwo.CharacterOrbit.step
+#print axioms LieCharTwo.CharacterOrbit.spans
+#print axioms LieCharTwo.CharacterOrbit.pivot
+#print axioms LieCharTwo.CharacterNormalize.clean
+#print axioms LieCharTwo.CharacterNormalize.covers
+#print axioms LieCharTwo.CharacterNormalize.reduce
+#print axioms LieCharTwo.CharacterNormalize.normalize

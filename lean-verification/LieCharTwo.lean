@@ -381,3 +381,5 @@ import LieCharTwo.ChangeCheck
 import LieCharTwo.ChangeTable
 import LieCharTwo.TablePlane
 import LieCharTwo.TableDiagram
+import LieCharTwo.CharacterOrbit
+import LieCharTwo.CharacterNormalize
