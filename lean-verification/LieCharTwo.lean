@@ -187,3 +187,4 @@ import LieCharTwo.OddAction
 import LieCharTwo.OddRigid
 import LieCharTwo.OddLine
 import LieCharTwo.OddStabilizer
+import LieCharTwo.OddBrackets

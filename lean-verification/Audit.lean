@@ -1774,3 +1774,10 @@ import LieCharTwo
 #print axioms LieCharTwo.OddStabilizer.stable
 #print axioms LieCharTwo.OddStabilizer.perp
 #print axioms LieCharTwo.OddStabilizer.kernel
+#print axioms LieCharTwo.OddBrackets.tor
+#print axioms LieCharTwo.OddBrackets.abelian
+#print axioms LieCharTwo.OddBrackets.transfer
+#print axioms LieCharTwo.OddBrackets.mixed
+#print axioms LieCharTwo.OddBrackets.orth
+#print axioms LieCharTwo.OddBrackets.line
+#print axioms LieCharTwo.OddBrackets.duality
