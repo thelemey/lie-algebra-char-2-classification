@@ -179,3 +179,6 @@ import LieCharTwo.PlaneRadical
 import LieCharTwo.SpecialFactor
 import LieCharTwo.PlaneRegular
 import LieCharTwo.Note209
+import LieCharTwo.SpinScalar
+import LieCharTwo.SpinPair
+import LieCharTwo.SpinLift

@@ -1736,3 +1736,11 @@ import LieCharTwo
 #print axioms LieCharTwo.PlaneRegular.outside
 #print axioms LieCharTwo.Note209.outside
 #print axioms LieCharTwo.Note209.note
+#print axioms LieCharTwo.SpinScalar.rigidity
+#print axioms LieCharTwo.SpinPair.sym
+#print axioms LieCharTwo.SpinPair.formula
+#print axioms LieCharTwo.SpinPair.choose
+#print axioms LieCharTwo.SpinLift.commute
+#print axioms LieCharTwo.SpinLift.equal
+#print axioms LieCharTwo.SpinLift.image
+#print axioms LieCharTwo.SpinLift.nonsingular
