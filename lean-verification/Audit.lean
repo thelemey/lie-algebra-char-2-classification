@@ -1316,3 +1316,12 @@ import LieCharTwo
 #print axioms LieCharTwo.PencilElimination.eliminate
 #print axioms LieCharTwo.PencilAdjoint.transfer
 #print axioms LieCharTwo.PencilAdjoint.obstruction
+#print axioms LieCharTwo.PencilEvaluations.four
+#print axioms LieCharTwo.PencilEvaluations.lift
+#print axioms LieCharTwo.PencilEvaluations.impossible
+#print axioms LieCharTwo.PencilImage.exists_form
+#print axioms LieCharTwo.PencilImage.nondegenerate
+#print axioms LieCharTwo.PencilImage.alternating
+#print axioms LieCharTwo.PencilImage.adjoint
+#print axioms LieCharTwo.PencilImage.change_form
+#print axioms LieCharTwo.PencilImage.nonzero

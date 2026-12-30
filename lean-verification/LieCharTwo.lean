@@ -119,3 +119,5 @@ import LieCharTwo.PencilCoefficients
 import LieCharTwo.PencilEdges
 import LieCharTwo.PencilElimination
 import LieCharTwo.PencilAdjoint
+import LieCharTwo.PencilEvaluations
+import LieCharTwo.PencilImage

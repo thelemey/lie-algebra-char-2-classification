@@ -45,7 +45,7 @@ jobs:
       # Compile each source unchanged with the pinned compiler. No shared
       # project cache, no flattened files, no unchecked cross-module imports.
       - name: Operator identities in the revised Note 207
-        run: lake env python3 ci.py build LieCharTwo.PencilAdjoint
+        run: lake env python3 ci.py build LieCharTwo.PencilEvaluations LieCharTwo.PencilImage
       - name: Pencils and Jordan chains (206–207)
         run: lake env python3 ci.py build LieCharTwo.PencilEdges
       - name: Spectral certificates (257)
