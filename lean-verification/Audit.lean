@@ -2404,3 +2404,13 @@ import LieCharTwo
 #print axioms LieCharTwo.TwoCheck.yo
 #print axioms LieCharTwo.TwoCheck.lowM
 #print axioms LieCharTwo.TwoCheck.reduced
+#print axioms LieCharTwo.TwoKernel.om
+#print axioms LieCharTwo.TwoKernel.oo
+#print axioms LieCharTwo.TwoKernel.triple
+#print axioms LieCharTwo.TwoKernel.same
+#print axioms LieCharTwo.TwoKernel.different
+#print axioms LieCharTwo.TwoKernel.vanish
+#print axioms LieCharTwo.TwoKernel.image
+#print axioms LieCharTwo.TwoKernel.raise
+#print axioms LieCharTwo.TwoExact.exact_of_zero
+#print axioms LieCharTwo.TwoExact.criterion

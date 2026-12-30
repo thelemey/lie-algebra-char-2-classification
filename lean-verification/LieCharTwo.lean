@@ -299,3 +299,5 @@ import LieCharTwo.TwoResidual
 import LieCharTwo.LayerSpan
 import LieCharTwo.TwoResult
 import LieCharTwo.TwoCheck
+import LieCharTwo.TwoKernel
+import LieCharTwo.TwoExact
