@@ -1498,3 +1498,7 @@ import LieCharTwo
 #print axioms LieCharTwo.CentralWitness.dual
 #print axioms LieCharTwo.CentralWitness.transverse
 #print axioms LieCharTwo.CentralWitness.witness
+#print axioms LieCharTwo.CentralClifford.extra
+#print axioms LieCharTwo.CentralClifford.alternating
+#print axioms LieCharTwo.CentralClifford.half
+#print axioms LieCharTwo.CentralClifford.exclude
