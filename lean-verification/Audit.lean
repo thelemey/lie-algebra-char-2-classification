@@ -1517,3 +1517,15 @@ import LieCharTwo
 #print axioms LieCharTwo.CentralSpace.sum
 #print axioms LieCharTwo.CentralSpace.combine
 #print axioms LieCharTwo.CentralSpace.expand
+#print axioms LieCharTwo.CentralBlocks.disjoint
+#print axioms LieCharTwo.CentralBlocks.dim_add
+#print axioms LieCharTwo.CentralBlocks.inner
+#print axioms LieCharTwo.CentralBlocks.labels
+#print axioms LieCharTwo.CentralBlocks.external
+#print axioms LieCharTwo.CentralBlocks.shift
+#print axioms LieCharTwo.CentralBlocks.swap
+#print axioms LieCharTwo.CentralBlocks.stays
+#print axioms LieCharTwo.CentralBlocks.out
+#print axioms LieCharTwo.CentralBlocks.cross
+#print axioms LieCharTwo.CentralBlocks.scalar
+#print axioms LieCharTwo.CentralBlocks.central

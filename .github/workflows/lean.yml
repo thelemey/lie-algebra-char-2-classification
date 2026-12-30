@@ -47,7 +47,7 @@ jobs:
       - name: Operator identities in the revised Note 207
         run: lake env python3 ci.py build LieCharTwo.PencilEvaluations LieCharTwo.PencilImage LieCharTwo.PencilPolarization
       - name: Pencils and central test (206–208)
-        run: lake env python3 ci.py build LieCharTwo.CentralTest LieCharTwo.CentralSpace
+        run: lake env python3 ci.py build LieCharTwo.CentralTest LieCharTwo.CentralBlocks
       - name: Spectral certificates (257)
         run: lake env python3 ci.py build LieCharTwo.SixSpectrum
       - name: Characters and centralizers
