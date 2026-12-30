@@ -360,3 +360,4 @@ import LieCharTwo.WeightForm
 import LieCharTwo.InvariantEight
 import LieCharTwo.PlaneParity
 import LieCharTwo.PlaneSquares
+import LieCharTwo.EvenPlane

@@ -2756,3 +2756,13 @@ import LieCharTwo
 #print axioms LieCharTwo.PlaneSquares.polar
 #print axioms LieCharTwo.PlaneSquares.add
 #print axioms LieCharTwo.PlaneSquares.all
+#print axioms LieCharTwo.EvenPlane.mem
+#print axioms LieCharTwo.EvenPlane.one
+#print axioms LieCharTwo.EvenPlane.two
+#print axioms LieCharTwo.EvenPlane.three
+#print axioms LieCharTwo.EvenPlane.nonzero
+#print axioms LieCharTwo.EvenPlane.inclusion
+#print axioms LieCharTwo.EvenPlane.cover
+#print axioms LieCharTwo.EvenPlane.diagonal
+#print axioms LieCharTwo.EvenPlane.simple
+#print axioms LieCharTwo.EvenPlane.identify

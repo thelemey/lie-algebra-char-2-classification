@@ -2,7 +2,7 @@ import LieCharTwo.PlaneParity
 
 namespace LieCharTwo.PlaneSquares
 
-open Module LinearMap FanoDirections PencilTwist FullEight DualAxes PlaneParity
+open Module LinearMap FanoDirections FullEight DualAxes PlaneParity
 
 variable {k L : Type*} [Field k] [CharP k 2] [LieRing L] [LieAlgebra k L]
   {T : Frame k L 3} {p : Data T} (z : Axes p) {a b : I} {x y : L}
