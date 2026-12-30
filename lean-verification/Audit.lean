@@ -1030,3 +1030,13 @@ import LieCharTwo
 #print axioms LieCharTwo.SpinRestriction.one_direction
 #print axioms LieCharTwo.SpinRestriction.dual_rank
 #print axioms LieCharTwo.SpinRestriction.restriction
+#print axioms LieCharTwo.SquareConstraints.eliminate
+#print axioms LieCharTwo.SquareConstraints.difference
+#print axioms LieCharTwo.SquareConstraints.vanish
+#print axioms LieCharTwo.SquareConstraints.columns
+#print axioms LieCharTwo.SquareConstraints.on_free
+#print axioms LieCharTwo.SquareConstraints.right_inverse
+#print axioms LieCharTwo.SquareConstraints.dim
+#print axioms LieCharTwo.SquareConstraints.annihilator
+#print axioms LieCharTwo.SquareConstraints.determined
+#print axioms LieCharTwo.SquareConstraints.unique
