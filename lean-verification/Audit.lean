@@ -1859,3 +1859,9 @@ import LieCharTwo
 #print axioms LieCharTwo.OddTransport.cover
 #print axioms LieCharTwo.OddTransport.invol
 #print axioms LieCharTwo.OddTransport.shift
+#print axioms LieCharTwo.OddAtlas.exists_atlas
+#print axioms LieCharTwo.OddAtlas.inj
+#print axioms LieCharTwo.OddAtlas.wt
+#print axioms LieCharTwo.OddAtlas.mem
+#print axioms LieCharTwo.OddAtlas.inter
+#print axioms LieCharTwo.OddAtlas.onto

@@ -200,3 +200,4 @@ import LieCharTwo.Note210
 import LieCharTwo.OddInvolutions
 import LieCharTwo.OddMoves
 import LieCharTwo.OddTransport
+import LieCharTwo.OddAtlas
