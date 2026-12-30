@@ -350,3 +350,7 @@ import LieCharTwo.SpinTorus58
 import LieCharTwo.ExtensionAction
 import LieCharTwo.ExtensionSquare
 import LieCharTwo.ExtensionFrame
+import LieCharTwo.ExtensionDerived
+import LieCharTwo.SpinCut58
+import LieCharTwo.SpinChart58
+import LieCharTwo.Note204
