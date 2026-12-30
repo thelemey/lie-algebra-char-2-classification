@@ -1936,3 +1936,8 @@ import LieCharTwo
 #print axioms LieCharTwo.GradedRep.unique
 #print axioms LieCharTwo.GradedRep.edge
 #print axioms LieCharTwo.GradedRep.complete
+#print axioms LieCharTwo.GradedAction.shift
+#print axioms LieCharTwo.GradedAction.step
+#print axioms LieCharTwo.GradedAction.positive
+#print axioms LieCharTwo.GradedAction.negative
+#print axioms LieCharTwo.GradedAction.mixed

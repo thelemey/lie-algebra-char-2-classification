@@ -212,3 +212,4 @@ import LieCharTwo.GradedAlt
 import LieCharTwo.SymplecticFour
 import LieCharTwo.SymplecticSix
 import LieCharTwo.GradedRep
+import LieCharTwo.GradedAction
