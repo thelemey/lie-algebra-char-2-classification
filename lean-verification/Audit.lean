@@ -1344,3 +1344,12 @@ import LieCharTwo
 #print axioms LieCharTwo.PencilLocal.shift
 #print axioms LieCharTwo.PencilLocal.onK
 #print axioms LieCharTwo.PencilLocal.derive
+#print axioms LieCharTwo.PencilJacobi.symm
+#print axioms LieCharTwo.PencilJacobi.jac
+#print axioms LieCharTwo.PencilJacobi.close
+#print axioms LieCharTwo.PencilJacobi.image
+#print axioms LieCharTwo.PencilJacobi.kill
+#print axioms LieCharTwo.PencilJacobi.derivK
+#print axioms LieCharTwo.PencilJacobi.symmetric
+#print axioms LieCharTwo.PencilJacobi.expand
+#print axioms LieCharTwo.PencilJacobi.six
