@@ -204,3 +204,4 @@ import LieCharTwo.OddAtlas
 import LieCharTwo.OddShifts
 import LieCharTwo.OddMatrices
 import LieCharTwo.GradedPair
+import LieCharTwo.GradedForm

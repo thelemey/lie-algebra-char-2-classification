@@ -1888,3 +1888,11 @@ import LieCharTwo
 #print axioms LieCharTwo.GradedPair.flip
 #print axioms LieCharTwo.GradedPair.symmetric
 #print axioms LieCharTwo.GradedPair.uniform
+#print axioms LieCharTwo.GradedForm.sym
+#print axioms LieCharTwo.GradedForm.eval
+#print axioms LieCharTwo.GradedForm.same
+#print axioms LieCharTwo.GradedForm.dual
+#print axioms LieCharTwo.GradedForm.nondeg
+#print axioms LieCharTwo.GradedForm.positive
+#print axioms LieCharTwo.GradedForm.testY
+#print axioms LieCharTwo.GradedForm.negative
