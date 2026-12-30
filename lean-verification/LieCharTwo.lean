@@ -124,3 +124,4 @@ import LieCharTwo.PencilImage
 import LieCharTwo.PencilPolarization
 import LieCharTwo.PencilLocal
 import LieCharTwo.PencilJacobi
+import LieCharTwo.PencilSmall

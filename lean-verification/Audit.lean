@@ -1353,3 +1353,12 @@ import LieCharTwo
 #print axioms LieCharTwo.PencilJacobi.symmetric
 #print axioms LieCharTwo.PencilJacobi.expand
 #print axioms LieCharTwo.PencilJacobi.six
+#print axioms LieCharTwo.PencilSmall.gap
+#print axioms LieCharTwo.PencilSmall.cube
+#print axioms LieCharTwo.PencilSmall.quiet
+#print axioms LieCharTwo.PencilSmall.reduce
+#print axioms LieCharTwo.PencilSmall.four
+#print axioms LieCharTwo.PencilSmall.square
+#print axioms LieCharTwo.PencilSmall.five
+#print axioms LieCharTwo.PencilSmall.zero
+#print axioms LieCharTwo.PencilSmall.all_planes
