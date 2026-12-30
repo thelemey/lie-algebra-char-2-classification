@@ -1020,3 +1020,13 @@ import LieCharTwo
 #print axioms LieCharTwo.SpinObstruction.centralizes
 #print axioms LieCharTwo.SpinObstruction.block_commute
 #print axioms LieCharTwo.SpinObstruction.block_obstruction
+#print axioms LieCharTwo.SpinRestriction.mem_common
+#print axioms LieCharTwo.SpinRestriction.half
+#print axioms LieCharTwo.SpinRestriction.nullity
+#print axioms LieCharTwo.SpinRestriction.isotropic
+#print axioms LieCharTwo.SpinRestriction.six
+#print axioms LieCharTwo.SpinRestriction.tangent
+#print axioms LieCharTwo.SpinRestriction.exact_rank
+#print axioms LieCharTwo.SpinRestriction.one_direction
+#print axioms LieCharTwo.SpinRestriction.dual_rank
+#print axioms LieCharTwo.SpinRestriction.restriction
