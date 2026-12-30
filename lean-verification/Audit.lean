@@ -1482,3 +1482,11 @@ import LieCharTwo
 #print axioms LieCharTwo.PlaneNorm.zero
 #print axioms LieCharTwo.PlaneNorm.auxiliary
 #print axioms LieCharTwo.PlaneNorm.nonzero
+#print axioms LieCharTwo.CentralTest.pencil
+#print axioms LieCharTwo.CentralTest.binary
+#print axioms LieCharTwo.CentralTest.rank
+#print axioms LieCharTwo.CentralTest.image_eq
+#print axioms LieCharTwo.CentralTest.choose
+#print axioms LieCharTwo.CentralTest.switch_test
+#print axioms LieCharTwo.CentralTest.rank_of_switch
+#print axioms LieCharTwo.CentralTest.consequence

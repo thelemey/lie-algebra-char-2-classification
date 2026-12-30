@@ -138,3 +138,4 @@ import LieCharTwo.PencilZero
 import LieCharTwo.Note207
 import LieCharTwo.SpinPlane
 import LieCharTwo.PlaneNorm
+import LieCharTwo.CentralTest
