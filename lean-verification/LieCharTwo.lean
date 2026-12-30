@@ -131,3 +131,4 @@ import LieCharTwo.PencilGeneric
 import LieCharTwo.PencilMaximum
 import LieCharTwo.PencilIsotropic
 import LieCharTwo.PencilSwitch
+import LieCharTwo.PencilOpen

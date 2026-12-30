@@ -1426,3 +1426,17 @@ import LieCharTwo
 #print axioms LieCharTwo.PencilSwitch.fixed
 #print axioms LieCharTwo.PencilSwitch.center
 #print axioms LieCharTwo.PencilSwitch.tor_square
+#print axioms LieCharTwo.PencilOpen.const
+#print axioms LieCharTwo.PencilOpen.param
+#print axioms LieCharTwo.PencilOpen.Scalar.mul
+#print axioms LieCharTwo.PencilOpen.Scalar.nz
+#print axioms LieCharTwo.PencilOpen.fourth
+#print axioms LieCharTwo.PencilOpen.Scalar.add
+#print axioms LieCharTwo.PencilOpen.Curve.map
+#print axioms LieCharTwo.PencilOpen.Curve.eval
+#print axioms LieCharTwo.PencilOpen.bilinear
+#print axioms LieCharTwo.PencilOpen.quadratic
+#print axioms LieCharTwo.PencilOpen.affine
+#print axioms LieCharTwo.PencilOpen.power
+#print axioms LieCharTwo.PencilOpen.cubic
+#print axioms LieCharTwo.PencilOpen.regular
