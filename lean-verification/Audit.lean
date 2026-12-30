@@ -2348,3 +2348,13 @@ import LieCharTwo
 #print axioms LieCharTwo.TwoBlocks.on_block
 #print axioms LieCharTwo.TwoBlocks.order
 #print axioms LieCharTwo.TwoBlocks.assemble
+#print axioms LieCharTwo.MatrixGauge.adjust
+#print axioms LieCharTwo.MatrixGauge.erase
+#print axioms LieCharTwo.MatrixGauge.base
+#print axioms LieCharTwo.TwoChange.assemble
+#print axioms LieCharTwo.TwoChange.boundary
+#print axioms LieCharTwo.TwoChange.realize
+#print axioms LieCharTwo.TwoChange.add
+#print axioms LieCharTwo.TwoNormal.origin
+#print axioms LieCharTwo.TwoNormal.reduce
+#print axioms LieCharTwo.TwoNormal.erase

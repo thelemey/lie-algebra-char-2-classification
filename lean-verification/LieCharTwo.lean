@@ -286,3 +286,6 @@ import LieCharTwo.TwoRows
 import LieCharTwo.TwoGrid
 import LieCharTwo.TwoGauge
 import LieCharTwo.TwoBlocks
+import LieCharTwo.MatrixGauge
+import LieCharTwo.TwoChange
+import LieCharTwo.TwoNormal
