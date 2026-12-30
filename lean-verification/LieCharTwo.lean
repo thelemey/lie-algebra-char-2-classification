@@ -329,3 +329,7 @@ import LieCharTwo.TableAction
 import LieCharTwo.TableEdges
 import LieCharTwo.TableCompare
 import LieCharTwo.Note213
+import LieCharTwo.Rechart
+import LieCharTwo.RechartBase
+import LieCharTwo.RechartParam
+import LieCharTwo.RechartCoeff
