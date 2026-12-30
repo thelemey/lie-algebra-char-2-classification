@@ -105,3 +105,6 @@ import LieCharTwo.PencilLabels
 import LieCharTwo.PencilChange
 import LieCharTwo.PencilTwist
 import LieCharTwo.PencilPlanes
+import LieCharTwo.PencilCoordinates
+import LieCharTwo.PencilPropagation
+import LieCharTwo.PencilTable

@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-24.04
     concurrency:
       group: lean-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
-      cancel-in-progress: true
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     timeout-minutes: 100
     env:
       LEAN_NUM_THREADS: '2'
@@ -50,7 +50,7 @@ jobs:
       - name: Pencils and Fano plane (206)
         timeout-minutes: 12
         run: |
-          lake build LieCharTwo.PencilPlanes
+          lake build LieCharTwo.PencilTable
       - name: Packed matrices and the 59-dimensional spectrum (257)
         timeout-minutes: 12
         run: |
@@ -66,10 +66,16 @@ jobs:
         run: |
           lake build LieCharTwo.Characters LieCharTwo.Spectrum
           lake build LieCharTwo.Centralizer LieCharTwo.Models
-      - name: Toral rank and the criterion for simplicity
-        timeout-minutes: 12
+      - name: Restricted envelope and toral rank
+        timeout-minutes: 15
         run: |
           lake build LieCharTwo.Restricted
+          lake build LieCharTwo.GeneralRank
+      - name: Cubic torus and the criterion for simplicity
+        timeout-minutes: 20
+        run: |
+          lake build LieCharTwo.CubicTorus
+          lake build LieCharTwo.CubicCriterion
           lake build LieCharTwo.WeightIdeals
       - name: Classical models and support
         timeout-minutes: 12
