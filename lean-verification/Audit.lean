@@ -2135,3 +2135,8 @@ import LieCharTwo
 #print axioms LieCharTwo.Original59.polar
 #print axioms LieCharTwo.Original59.switch_square
 #print axioms LieCharTwo.Original59.switch
+#print axioms LieCharTwo.ChartPlanes.plane
+#print axioms LieCharTwo.ChartPlanes.coordinate
+#print axioms LieCharTwo.ChartPlanes.four
+#print axioms LieCharTwo.ModelPlanes59.old
+#print axioms LieCharTwo.ModelPlanes59.switched
