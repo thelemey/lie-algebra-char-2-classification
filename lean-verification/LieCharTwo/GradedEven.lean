@@ -38,7 +38,7 @@ theorem plus {A : Type*} [AddCommGroup A] [Module k A] (z : A) : -z = z := by
 variable (l m : J G t) {w' : L} (d₁ : Label G p q l w') (g : Frame (B G p q l))
   {F : End k (range (N i))} (hf : F ∈ operators (B G p q l)) (hx : Rep G p q l F x)
 
-def matrix (D F : End k E) (c d : k) := D * F - F * D + c • F + d • D
+def matrix {V' : Type*} [AddCommGroup V'] [Module k V'] (D F : End k V') (c d : k) := D * F - F * D + c • F + d • D
 
 include h d₀ hd hy d₁ hf hx in
 theorem action : ⁅⁅y,x⁆,Z G p q i u⁆ = Z G p q (j.val+l.val+i)

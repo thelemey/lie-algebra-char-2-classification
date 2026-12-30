@@ -83,7 +83,7 @@ theorem boundary : Q G p q j l w a (d1 A f) = 0 := by
   obtain ⟨v,e⟩ := g
   rw [Q,LinearMap.add_apply,LinearMap.smul_apply,Pi.add_apply,Pi.smul_apply,smul_eq_mul,
     coboundary G p h q j ha hf o u v e,coboundary G p h q l ha hf o u v e,
-    d₀.scale,← mul_assoc,inv_mul_cancel₀ (d₀.nz l),one_mul,PencilElimination.twice (k := k)] <;> rfl
+    d₀.scale l,← mul_assoc,inv_mul_cancel₀ (d₀.nz l),one_mul,PencilElimination.twice (k := k)] <;> rfl
 
 variable {C : C2 k L} (hc : C ∈ binary (W 0) (fun x => LieAlgebra.ad k L x)) (ord : two (flag (laws G p)) 3 C)
 

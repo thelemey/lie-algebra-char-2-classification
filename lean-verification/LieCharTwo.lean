@@ -320,3 +320,6 @@ import LieCharTwo.TableBlock
 import LieCharTwo.TableSum
 import LieCharTwo.TableOrder
 import LieCharTwo.TableMap
+import LieCharTwo.TableSpan
+import LieCharTwo.TableLayers
+import LieCharTwo.TableQuadratic

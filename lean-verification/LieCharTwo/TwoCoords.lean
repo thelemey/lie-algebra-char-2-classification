@@ -108,7 +108,7 @@ include h ha hc in
 theorem value (l : J G t) {w : L} (d₀ : Label G p q j w) (u : E) :
     Q G p q j l w a C u = B G p q j ((mat G p q j C a + mat G p q l C a) u) u := by
   rw [Q,LinearMap.add_apply,LinearMap.smul_apply,Pi.add_apply,Pi.smul_apply,smul_eq_mul,
-    slot_value G p h q j ha C hc,slot_value G p h q l ha C hc,d₀.scale,inv_mul_cancel_left₀ (d₀.nz l),
+    slot_value G p h q j ha C hc,slot_value G p h q l ha C hc,d₀.scale l,inv_mul_cancel_left₀ (d₀.nz l),
     LinearMap.add_apply,map_add,LinearMap.add_apply]
 
 end LieCharTwo.TwoCoords
