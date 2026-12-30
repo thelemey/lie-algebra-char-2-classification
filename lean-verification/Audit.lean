@@ -1833,3 +1833,11 @@ import LieCharTwo
 #print axioms LieCharTwo.FiveLayers.left
 #print axioms LieCharTwo.FiveLayers.right
 #print axioms LieCharTwo.FiveLayers.bracket
+#print axioms LieCharTwo.FiveFactors.bottom
+#print axioms LieCharTwo.FiveFactors.faithful
+#print axioms LieCharTwo.FiveFactors.dim
+#print axioms LieCharTwo.FiveFactors.plus
+#print axioms LieCharTwo.FiveFactors.sizes
+#print axioms LieCharTwo.OddFiltration.laws
+#print axioms LieCharTwo.OddFiltration.filtration
+#print axioms LieCharTwo.Note210.filtration

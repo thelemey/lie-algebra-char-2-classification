@@ -194,3 +194,6 @@ import LieCharTwo.OddGlobal
 import LieCharTwo.OddProducts
 import LieCharTwo.OddRelations
 import LieCharTwo.FiveLayers
+import LieCharTwo.FiveFactors
+import LieCharTwo.OddFiltration
+import LieCharTwo.Note210
