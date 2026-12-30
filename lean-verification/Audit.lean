@@ -1440,3 +1440,10 @@ import LieCharTwo
 #print axioms LieCharTwo.PencilOpen.power
 #print axioms LieCharTwo.PencilOpen.cubic
 #print axioms LieCharTwo.PencilOpen.regular
+#print axioms LieCharTwo.PencilLabelPath.square
+#print axioms LieCharTwo.PencilLabelPath.extract
+#print axioms LieCharTwo.PencilLabelPath.label
+#print axioms LieCharTwo.PencilLabelPath.transfer
+#print axioms LieCharTwo.PencilLabelPath.normalize
+#print axioms LieCharTwo.PencilLabelPath.nil
+#print axioms LieCharTwo.PencilLabelPath.test
