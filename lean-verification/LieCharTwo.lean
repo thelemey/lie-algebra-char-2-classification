@@ -206,3 +206,5 @@ import LieCharTwo.OddMatrices
 import LieCharTwo.GradedPair
 import LieCharTwo.GradedForm
 import LieCharTwo.GradedLabels
+import LieCharTwo.GradedWedge
+import LieCharTwo.GradedSix

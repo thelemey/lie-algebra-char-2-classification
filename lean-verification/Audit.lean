@@ -1901,3 +1901,11 @@ import LieCharTwo
 #print axioms LieCharTwo.GradedLabels.parameter
 #print axioms LieCharTwo.GradedLabels.separate
 #print axioms LieCharTwo.GradedLabels.diagonal
+#print axioms LieCharTwo.GradedWedge.weight
+#print axioms LieCharTwo.GradedWedge.inside
+#print axioms LieCharTwo.GradedWedge.against
+#print axioms LieCharTwo.GradedWedge.coefficient
+#print axioms LieCharTwo.GradedWedge.action
+#print axioms LieCharTwo.GradedSix.dual
+#print axioms LieCharTwo.GradedSix.lower
+#print axioms LieCharTwo.GradedSix.kernel
