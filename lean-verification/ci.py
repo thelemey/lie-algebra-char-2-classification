@@ -1,6 +1,9 @@
 """Import and axiom checks for the verified library, run from lean-verification."""
 from collections import Counter
+from graphlib import TopologicalSorter
 from pathlib import Path
+import os
+import time
 import re
 import subprocess
 import sys
@@ -43,7 +46,41 @@ def sources():
     missing = graph.keys() - seen
     if missing:
         raise SystemExit(f"Unreachable modules: {sorted(missing)}")
-    print(f"{len(seen)-1} modules reachable, {len(entries())} audit entries")
+    order = tuple(TopologicalSorter({
+        name: [item for item in imports if item in graph]
+        for name, imports in graph.items()
+    }).static_order())
+    print(f"{len(seen)-1} modules reachable, {len(entries())} audit entries", flush=True)
+    return graph, order
+
+
+def build(targets):
+    """Compile the transitive closure of targets in a single lake env.
+    CI creates a fresh directory per job. Only previous steps of the same
+    checkout can supply compiled project modules.
+    """
+    graph, order = sources()
+    out = Path(os.environ["CI_LEAN_DIR"]).resolve(strict=True)
+    needed = set(targets)
+    if not needed or not needed <= graph.keys():
+        raise SystemExit(f"Missing or invalid build targets: {targets}")
+    for name in reversed(order):
+        if name in needed:
+            needed.update(mod for mod in graph[name] if mod in graph)
+    for name in order:
+        if name not in needed:
+            continue
+        path = Path(*name.split("."))
+        result = (out / path).with_suffix(".olean")
+        if result.exists():
+            continue
+        result.parent.mkdir(parents=True, exist_ok=True)
+        print(f"Compiling {name}", flush=True)
+        start = time.monotonic()
+        subprocess.run(["lean", "-o", str(result), str(path.with_suffix(".lean"))],
+                       cwd=ROOT, timeout=300, check=True)
+        print(f"  {time.monotonic()-start:.1f}s, {result.stat().st_size} bytes", flush=True)
+    print(f"Compiled closure of {len(needed)} modules", flush=True)
 
 
 def validate(output, expected):
@@ -60,7 +97,8 @@ def validate(output, expected):
 
 
 def audit():
-    proc = subprocess.run(["lake", "env", "lean", "Audit.lean"], cwd=ROOT, text=True,
+    cmd = ["lean"] if "CI_LEAN_DIR" in os.environ else ["lake", "env", "lean"]
+    proc = subprocess.run([*cmd, "Audit.lean"], cwd=ROOT, text=True,
                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     if proc.returncode:
         print(proc.stdout)
@@ -69,9 +107,13 @@ def audit():
 
 
 if __name__ == "__main__":
+    if "CI_LEAN_DIR" in os.environ:
+        os.environ["LEAN_PATH"] = os.pathsep.join([os.environ["CI_LEAN_DIR"], os.environ["LEAN_PATH"]])
     if sys.argv[1:] == ["sources"]:
         sources()
+    elif sys.argv[1:2] == ["build"]:
+        build(sys.argv[2:])
     elif sys.argv[1:] == ["audit"]:
         audit()
     else:
-        raise SystemExit("usage: python3 ci.py {sources|audit}")
+        raise SystemExit("usage: python3 ci.py {sources|build TARGET...|audit}")

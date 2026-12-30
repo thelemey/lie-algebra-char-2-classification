@@ -111,3 +111,6 @@ import LieCharTwo.PencilTable
 import LieCharTwo.PencilChains
 import LieCharTwo.PencilPart
 import LieCharTwo.PencilBeta
+import LieCharTwo.PencilTransition
+import LieCharTwo.PencilNormal
+import LieCharTwo.PencilVolume

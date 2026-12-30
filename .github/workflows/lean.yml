@@ -19,8 +19,8 @@ jobs:
     name: Lake build and axiom audit
     runs-on: ubuntu-24.04
     concurrency:
-      group: lean-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
-      cancel-in-progress: true
+      group: lean-check-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
     timeout-minutes: 100
     env:
       LEAN_NUM_THREADS: '1'
@@ -30,13 +30,6 @@ jobs:
           persist-credentials: false
       - name: Check import closure and isolation of open targets
         run: python3 ci.py sources
-      - name: Cache compiled project modules
-        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
-        with:
-          path: lean-verification/.lake/build
-          key: lean-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-verification/lean-toolchain', 'lean-verification/lake-manifest.json', 'lean-verification/lakefile.toml') }}-${{ github.sha }}
-          restore-keys: |
-            lean-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-verification/lean-toolchain', 'lean-verification/lake-manifest.json', 'lean-verification/lakefile.toml') }}-
       - name: Install Lean and fetch the pinned Mathlib cache
         uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1
         with:
@@ -45,97 +38,36 @@ jobs:
           use-github-cache: 'false'
           use-mathlib-cache: 'true'
           build: 'false'
-      # Build small subgraphs first so cold jobs do not launch all independent
-      # Mathlib imports at once. The last build also covers any new modules.
-      - name: Pencils, Fano plane and Jordan chains (206–207)
-        timeout-minutes: 12
+      - name: Allocate a fresh module directory
         run: |
-          lake build LieCharTwo.PencilPlanes
-          lake build LieCharTwo.PencilPart LieCharTwo.PencilBeta
-      - name: Packed matrices and the 59-dimensional spectrum (257)
-        timeout-minutes: 12
-        run: |
-          lake build LieCharTwo.SixSpectrum
-      - name: Alternating forms and the toral weight decomposition
-        timeout-minutes: 12
-        run: |
-          lake build LieCharTwo.FlagPairs LieCharTwo.IsotropicFlag
-          lake build LieCharTwo.OddPair LieCharTwo.Arithmetic
-          lake build LieCharTwo.RankTwo
+          out=$(mktemp -d)
+          echo "CI_LEAN_DIR=$out" >> "$GITHUB_ENV"
+      # Compile each source unchanged with the pinned compiler. No shared
+      # project cache, no flattened files, no unchecked cross-module imports.
+      - name: Pencils and Jordan chains (206–207)
+        run: lake env python3 ci.py build LieCharTwo.PencilVolume
+      - name: Spectral certificates (257)
+        run: lake env python3 ci.py build LieCharTwo.SixSpectrum
       - name: Characters and centralizers
-        timeout-minutes: 12
-        run: |
-          lake build LieCharTwo.Characters LieCharTwo.Spectrum
-          lake build LieCharTwo.Centralizer LieCharTwo.Models
-      - name: Switching and multiplicity
-        timeout-minutes: 15
-        run: |
-          df -h .
-          free -h
-          lake build LieCharTwo.Multiplicity
-      - name: Restricted envelope
-        timeout-minutes: 15
-        run: lake build LieCharTwo.Restricted
-      - name: General toral rank
-        timeout-minutes: 15
-        run: lake build LieCharTwo.GeneralRank
-      - name: Cubic torus
-        timeout-minutes: 15
-        run: lake build LieCharTwo.CubicTorus
-      - name: Cubic criterion
-        timeout-minutes: 15
-        run: lake build LieCharTwo.CubicCriterion
-      - name: Criterion for simplicity
-        timeout-minutes: 15
-        run: lake build LieCharTwo.WeightIdeals
-      - name: Classical models and support
-        timeout-minutes: 12
-        run: |
-          lake build LieCharTwo.Doubling LieCharTwo.Isotope
-          lake build LieCharTwo.Symplectic LieCharTwo.Projective
-          lake build LieCharTwo.ProjectiveSL LieCharTwo.Hyperplane
-          lake build LieCharTwo.Wall LieCharTwo.BinaryFlag
-      - name: Sharp bound (22) and the large weight case
-        timeout-minutes: 12
-        run: |
-          lake build LieCharTwo.Sharp LieCharTwo.Alternating
-          lake build LieCharTwo.CommonKernel LieCharTwo.SmallOrbit
-          lake build LieCharTwo.CenterThree
-      - name: Absolute rank two (23–26)
-        timeout-minutes: 12
-        run: |
-          lake build LieCharTwo.DimensionsTwo
-          lake build LieCharTwo.LinearRows LieCharTwo.Witt
-          lake build LieCharTwo.RootTable LieCharTwo.RankIso
-          lake build LieCharTwo.ClassificationTwo
+        run: lake env python3 ci.py build LieCharTwo.Centralizer
+      - name: Restricted envelope and toral rank
+        run: lake env python3 ci.py build LieCharTwo.GeneralRank
+      - name: Cubic torus and criterion for simplicity
+        run: lake env python3 ci.py build LieCharTwo.WeightIdeals
+      - name: Sharp bound (22)
+        run: lake env python3 ci.py build LieCharTwo.Sharp
+      - name: Large weight case
+        run: lake env python3 ci.py build LieCharTwo.CenterThree
+      - name: Absolute toral rank two (23–26)
+        run: lake env python3 ci.py build LieCharTwo.ClassificationTwo
       - name: Chains, profiles and counting
-        timeout-minutes: 12
-        run: |
-          lake build LieCharTwo.ChainClassification LieCharTwo.PairCount
-          lake build LieCharTwo.SemiRecovery
-          lake build LieCharTwo.SemiCounts LieCharTwo.Series
-          lake build LieCharTwo.SemiModels
-      - name: Bivectors, central extensions and filtrations
-        timeout-minutes: 12
-        run: |
-          lake build LieCharTwo.GlobalForm LieCharTwo.BivectorAction
-          lake build LieCharTwo.CentreMinor LieCharTwo.SquareConstraints
-          lake build LieCharTwo.SixFiltration LieCharTwo.TenRecognition
-      - name: Other rank and orbit calculations
-        timeout-minutes: 12
-        run: |
-          lake build LieCharTwo.FlagReduction LieCharTwo.IntrinsicRank
-          lake build LieCharTwo.SpinRestriction LieCharTwo.OuterSquares
-          lake build LieCharTwo.GradedExtension LieCharTwo.Jacobi14
-          lake build LieCharTwo.Quadric124 LieCharTwo.EightEquation
-          lake build LieCharTwo.PairFlags LieCharTwo.SpinObstruction
-          lake build LieCharTwo.Charts
-      - name: Complete library including all remaining modules
-        run: lake build
+        run: lake env python3 ci.py build LieCharTwo.SemiModels LieCharTwo.SemiCounts LieCharTwo.PairCount
+      - name: Remaining modules and the aggregate import
+        run: lake env python3 ci.py build LieCharTwo
       - name: Validate every entry in Audit.lean
-        run: python3 ci.py audit
+        run: lake env python3 ci.py audit
       - name: Typecheck statements of open targets separately
-        run: lake env lean Targets.lean
+        run: lake env bash -c 'LEAN_PATH="$CI_LEAN_DIR:$LEAN_PATH" lean Targets.lean'
 
   certificates:
     name: Recompute finite certificates
