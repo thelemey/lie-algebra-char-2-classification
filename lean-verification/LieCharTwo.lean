@@ -283,3 +283,4 @@ import LieCharTwo.TwoCycle
 import LieCharTwo.TwoCoords
 import LieCharTwo.MatrixSystem
 import LieCharTwo.TwoRows
+import LieCharTwo.TwoGrid

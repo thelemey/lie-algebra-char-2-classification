@@ -2334,3 +2334,8 @@ import LieCharTwo
 #print axioms LieCharTwo.TwoRows.toral
 #print axioms LieCharTwo.TwoRows.action
 #print axioms LieCharTwo.TwoRows.equation
+#print axioms LieCharTwo.TwoGrid.tests
+#print axioms LieCharTwo.TwoGrid.cover
+#print axioms LieCharTwo.TwoGrid.grid
+#print axioms LieCharTwo.TwoGrid.polar
+#print axioms LieCharTwo.TwoGrid.normalize
