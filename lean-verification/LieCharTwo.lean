@@ -314,3 +314,6 @@ import LieCharTwo.TableMark
 import LieCharTwo.TableLabels
 import LieCharTwo.MarkedTable
 import LieCharTwo.TableMatch
+import LieCharTwo.TableEven
+import LieCharTwo.TableOdd
+import LieCharTwo.TableBlock
