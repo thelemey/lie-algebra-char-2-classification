@@ -2195,3 +2195,12 @@ import LieCharTwo
 #print axioms LieCharTwo.FilteredLayers.six
 #print axioms LieCharTwo.FilteredLayers.first
 #print axioms LieCharTwo.FilteredLayers.comparison
+#print axioms LieCharTwo.FourPair.factor
+#print axioms LieCharTwo.FourPair.third
+#print axioms LieCharTwo.FourPair.pair
+#print axioms LieCharTwo.FourShift.oddV
+#print axioms LieCharTwo.FourShift.tor
+#print axioms LieCharTwo.FourShift.part
+#print axioms LieCharTwo.FourShift.coefficient
+#print axioms LieCharTwo.FourShift.isolate
+#print axioms LieCharTwo.FourShift.faithful

@@ -259,3 +259,5 @@ import LieCharTwo.FilteredTorus
 import LieCharTwo.FilteredCriterion
 import LieCharTwo.FilteredAction
 import LieCharTwo.FilteredLayers
+import LieCharTwo.FourPair
+import LieCharTwo.FourShift

@@ -49,7 +49,7 @@ jobs:
       - name: Corrected model of dimension 59 (212)
         run: lake env python3 ci.py build LieCharTwo.ModelPlanes59
       - name: Pencils, special torus and odd weights (206–211)
-        run: lake env python3 ci.py build LieCharTwo.Note208 LieCharTwo.SpecialPoint LieCharTwo.SpecialNil LieCharTwo.PlaneEven LieCharTwo.PlaneRegular LieCharTwo.PlaneRadical LieCharTwo.GradedTable LieCharTwo.FilteredLayers
+        run: lake env python3 ci.py build LieCharTwo.Note208 LieCharTwo.SpecialPoint LieCharTwo.SpecialNil LieCharTwo.PlaneEven LieCharTwo.PlaneRegular LieCharTwo.PlaneRadical LieCharTwo.GradedTable LieCharTwo.FilteredLayers LieCharTwo.FourShift LieCharTwo.FourPair
       - name: Spectral certificates (257)
         run: lake env python3 ci.py build LieCharTwo.SixSpectrum
       - name: Characters and centralizers
