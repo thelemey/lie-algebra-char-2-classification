@@ -94,3 +94,5 @@ import LieCharTwo.SixAction
 import LieCharTwo.SixFiltration
 import LieCharTwo.GeneralRank
 import LieCharTwo.CubicTorus
+import LieCharTwo.PackedEight
+import LieCharTwo.SixSpectrum

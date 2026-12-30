@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: lean-${{ github.workflow }}-${{ github.ref }}
+  group: lean-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 defaults:
@@ -31,6 +31,13 @@ jobs:
           persist-credentials: false
       - name: Check import closure and isolation of open targets
         run: python3 ci.py sources
+      - name: Cache compiled project modules
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
+        with:
+          path: lean-verification/.lake/build
+          key: lean-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-verification/lean-toolchain', 'lean-verification/lake-manifest.json', 'lean-verification/lakefile.toml') }}-${{ github.sha }}
+          restore-keys: |
+            lean-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-verification/lean-toolchain', 'lean-verification/lake-manifest.json', 'lean-verification/lakefile.toml') }}-
       - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1
         with:
           lake-package-directory: lean-verification
