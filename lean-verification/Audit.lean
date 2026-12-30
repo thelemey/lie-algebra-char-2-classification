@@ -2385,3 +2385,7 @@ import LieCharTwo
 #print axioms LieCharTwo.TwoTrace.pair
 #print axioms LieCharTwo.TwoTrace.trace
 #print axioms LieCharTwo.TwoTrace.last
+#print axioms LieCharTwo.TwoSolve.sum
+#print axioms LieCharTwo.TwoSolve.extend
+#print axioms LieCharTwo.TwoSolve.formula
+#print axioms LieCharTwo.TwoSolve.eliminate

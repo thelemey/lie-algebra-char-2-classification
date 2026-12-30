@@ -294,3 +294,4 @@ import LieCharTwo.TwoRatio
 import LieCharTwo.TwoExtreme
 import LieCharTwo.TwoEnds
 import LieCharTwo.TwoTrace
+import LieCharTwo.TwoSolve
