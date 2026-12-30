@@ -1325,3 +1325,7 @@ import LieCharTwo
 #print axioms LieCharTwo.PencilImage.adjoint
 #print axioms LieCharTwo.PencilImage.change_form
 #print axioms LieCharTwo.PencilImage.nonzero
+#print axioms LieCharTwo.PencilPolarization.pair
+#print axioms LieCharTwo.PencilPolarization.witness
+#print axioms LieCharTwo.PencilPolarization.exclude
+#print axioms LieCharTwo.PencilPolarization.compare
