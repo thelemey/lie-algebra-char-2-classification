@@ -369,3 +369,7 @@ import LieCharTwo.CoreComm
 import LieCharTwo.SpinRelations
 import LieCharTwo.SpinAgree
 import LieCharTwo.SpinModule
+import LieCharTwo.ProportionalForms
+import LieCharTwo.PartForms
+import LieCharTwo.MomentScale
+import LieCharTwo.MomentGlue
