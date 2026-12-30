@@ -358,3 +358,5 @@ import LieCharTwo.FullEight
 import LieCharTwo.DualAxes
 import LieCharTwo.WeightForm
 import LieCharTwo.InvariantEight
+import LieCharTwo.PlaneParity
+import LieCharTwo.PlaneSquares
