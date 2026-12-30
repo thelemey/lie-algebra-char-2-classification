@@ -239,3 +239,5 @@ import LieCharTwo.ModelJacobi59E
 import LieCharTwo.ModelJacobi59F
 import LieCharTwo.TorusFrame
 import LieCharTwo.Note212
+import LieCharTwo.FieldEight
+import LieCharTwo.ModelField59

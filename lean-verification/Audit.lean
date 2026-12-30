@@ -2108,3 +2108,10 @@ import LieCharTwo
 #print axioms LieCharTwo.Note212.rank
 #print axioms LieCharTwo.Note212.model
 #print axioms LieCharTwo.Note212.note
+#print axioms LieCharTwo.FieldEight.root
+#print axioms LieCharTwo.FieldEight.concrete
+#print axioms LieCharTwo.ModelField59.finite
+#print axioms LieCharTwo.ModelField59.coordinates
+#print axioms LieCharTwo.ModelField59.cubic
+#print axioms LieCharTwo.ModelField59.constants
+#print axioms LieCharTwo.ModelField59.extension

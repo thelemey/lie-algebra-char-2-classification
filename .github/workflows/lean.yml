@@ -57,7 +57,7 @@ jobs:
       - name: Restricted envelope and toral rank
         run: lake env python3 ci.py build LieCharTwo.GeneralRank
       - name: Cubic torus and criterion for simplicity
-        run: lake env python3 ci.py build LieCharTwo.WeightIdeals LieCharTwo.Note212
+        run: lake env python3 ci.py build LieCharTwo.WeightIdeals LieCharTwo.ModelField59
       - name: Sharp bound (22)
         run: lake env python3 ci.py build LieCharTwo.Sharp
       - name: Large weight case
@@ -83,7 +83,7 @@ jobs:
           persist-credentials: false
       - name: Compare tables, ranks and witnesses with source data
         run: |
-          for test in ../classification-process/check_pencil207.py ../classification-process/graded59.py ../classification-process/model59.py check_*.py; do
+          for test in ../classification-process/check_pencil207.py ../classification-process/graded59.py ../classification-process/model59.py ../classification-process/cohomology59.py check_*.py; do
             echo "::group::$test"
             python3 -B "$test"
             echo "::endgroup::"
