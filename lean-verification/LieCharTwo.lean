@@ -270,3 +270,4 @@ import LieCharTwo.FirstClass
 import LieCharTwo.FirstRank
 import LieCharTwo.FirstWeight
 import LieCharTwo.FirstBoundary
+import LieCharTwo.Transvections

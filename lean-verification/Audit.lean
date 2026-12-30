@@ -2259,3 +2259,10 @@ import LieCharTwo
 #print axioms LieCharTwo.FirstBoundary.boundary
 #print axioms LieCharTwo.FirstBoundary.higher
 #print axioms LieCharTwo.FirstBoundary.descends
+#print axioms LieCharTwo.Transvections.apply
+#print axioms LieCharTwo.Transvections.twice
+#print axioms LieCharTwo.Transvections.involution
+#print axioms LieCharTwo.Transvections.isometry
+#print axioms LieCharTwo.Transvections.expand
+#print axioms LieCharTwo.Transvections.extract
+#print axioms LieCharTwo.Transvections.squares
