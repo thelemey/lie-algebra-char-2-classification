@@ -1649,3 +1649,13 @@ import LieCharTwo
 #print axioms LieCharTwo.SpecialSizes.disjoint
 #print axioms LieCharTwo.SpecialSizes.identify
 #print axioms LieCharTwo.SpecialSizes.sizes
+#print axioms LieCharTwo.SpecialPoint.data
+#print axioms LieCharTwo.SpecialPoint.exists_data
+#print axioms LieCharTwo.SpecialForms.even
+#print axioms LieCharTwo.SpecialForms.vanish
+#print axioms LieCharTwo.SpecialForms.row
+#print axioms LieCharTwo.SpecialForms.free
+#print axioms LieCharTwo.SpecialForms.radical
+#print axioms LieCharTwo.SpecialForms.ranks
+#print axioms LieCharTwo.SpecialForms.regular
+#print axioms LieCharTwo.SpecialForms.mixed
