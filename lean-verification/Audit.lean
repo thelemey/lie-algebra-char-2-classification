@@ -1961,3 +1961,11 @@ import LieCharTwo
 #print axioms LieCharTwo.GradedScale.outer
 #print axioms LieCharTwo.GradedScale.distinct
 #print axioms LieCharTwo.GradedScale.same
+#print axioms LieCharTwo.GradedDerived.reduce
+#print axioms LieCharTwo.GradedDerived.middle
+#print axioms LieCharTwo.GradedDerived.extreme
+#print axioms LieCharTwo.GradedDerived.oddPair
+#print axioms LieCharTwo.GradedDerived.toral
+#print axioms LieCharTwo.GradedDerived.dimension
+#print axioms LieCharTwo.GradedDerived.proper
+#print axioms LieCharTwo.GradedDerived.nonzero

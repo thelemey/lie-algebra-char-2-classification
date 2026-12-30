@@ -216,3 +216,4 @@ import LieCharTwo.GradedAction
 import LieCharTwo.GradedEven
 import LieCharTwo.GradedOuter
 import LieCharTwo.GradedScale
+import LieCharTwo.GradedDerived
