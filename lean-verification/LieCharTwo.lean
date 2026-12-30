@@ -100,3 +100,5 @@ import LieCharTwo.CubicCriterion
 import LieCharTwo.WeightIdeals
 import LieCharTwo.PencilSpectrum
 import LieCharTwo.PencilAction
+import LieCharTwo.FanoDirections
+import LieCharTwo.PencilLabels
