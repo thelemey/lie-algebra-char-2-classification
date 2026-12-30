@@ -2185,3 +2185,13 @@ import LieCharTwo
 #print axioms LieCharTwo.FilteredSix.exact_six
 #print axioms LieCharTwo.FilteredTorus.faithful
 #print axioms LieCharTwo.FilteredTorus.degree
+#print axioms LieCharTwo.FilteredCriterion.first
+#print axioms LieCharTwo.FilteredCriterion.comparison
+#print axioms LieCharTwo.FilteredAction.law
+#print axioms LieCharTwo.FilteredAction.weight
+#print axioms LieCharTwo.FilteredLayers.order
+#print axioms LieCharTwo.FilteredLayers.parity
+#print axioms LieCharTwo.FilteredLayers.top
+#print axioms LieCharTwo.FilteredLayers.six
+#print axioms LieCharTwo.FilteredLayers.first
+#print axioms LieCharTwo.FilteredLayers.comparison

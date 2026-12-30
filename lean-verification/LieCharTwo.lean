@@ -256,3 +256,6 @@ import LieCharTwo.FilteredLift
 import LieCharTwo.RelativeMaps
 import LieCharTwo.FilteredSix
 import LieCharTwo.FilteredTorus
+import LieCharTwo.FilteredCriterion
+import LieCharTwo.FilteredAction
+import LieCharTwo.FilteredLayers
