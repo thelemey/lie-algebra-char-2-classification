@@ -268,3 +268,5 @@ import LieCharTwo.FourExact
 import LieCharTwo.FirstPolar
 import LieCharTwo.FirstClass
 import LieCharTwo.FirstRank
+import LieCharTwo.FirstWeight
+import LieCharTwo.FirstBoundary
