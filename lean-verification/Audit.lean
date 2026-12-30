@@ -1200,3 +1200,11 @@ import LieCharTwo
 #print axioms LieCharTwo.PencilTwist.swap
 #print axioms LieCharTwo.PencilTwist.cycle
 #print axioms LieCharTwo.PencilTwist.exclude
+#print axioms LieCharTwo.PencilPlanes.cover
+#print axioms LieCharTwo.PencilPlanes.extend
+#print axioms LieCharTwo.PencilPlanes.closure
+#print axioms LieCharTwo.PencilPlanes.bracket
+#print axioms LieCharTwo.PencilPlanes.regular
+#print axioms LieCharTwo.PencilPlanes.separate
+#print axioms LieCharTwo.PencilPlanes.nonzero
+#print axioms LieCharTwo.PencilPlanes.impossible

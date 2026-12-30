@@ -19,8 +19,8 @@ jobs:
     name: Lake build and axiom audit
     runs-on: ubuntu-24.04
     concurrency:
-      group: lake-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
-      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+      group: lean-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+      cancel-in-progress: true
     timeout-minutes: 100
     env:
       LEAN_NUM_THREADS: '2'
@@ -45,22 +45,74 @@ jobs:
           use-github-cache: 'false'
           use-mathlib-cache: 'true'
           build: 'false'
-      # Limit simultaneous cold imports of Mathlib. Lake reuses these targets
-      # in the final build and still checks the entire default library.
+      # Build small subgraphs first so cold jobs do not launch all independent
+      # Mathlib imports at once. The last build also covers any new modules.
       - name: Pencils and Fano plane (206)
-        run: lake build LieCharTwo.PencilAction LieCharTwo.PencilLabels
-      - name: Packed matrices and the 59-dimensional spectrum (257)
-        run: lake build LieCharTwo.SixSpectrum
-      - name: Toral rank and the criterion for simplicity
-        run: lake build LieCharTwo.WeightIdeals
-      - name: Absolute rank two (22–26)
-        run: lake build LieCharTwo.ClassificationTwo
-      - name: Chains, profiles and counting
-        run: lake build LieCharTwo.ChainClassification LieCharTwo.SemiModels LieCharTwo.PairCount
-      - name: Bracket forms and finite certificates
+        timeout-minutes: 12
         run: |
-          lake build LieCharTwo.GlobalForm LieCharTwo.BivectorAction LieCharTwo.TenRecognition
-          lake build LieCharTwo.CentreMinor LieCharTwo.SquareConstraints LieCharTwo.SixFiltration
+          lake build LieCharTwo.PencilPlanes
+      - name: Packed matrices and the 59-dimensional spectrum (257)
+        timeout-minutes: 12
+        run: |
+          lake build LieCharTwo.SixSpectrum
+      - name: Alternating forms and the toral weight decomposition
+        timeout-minutes: 12
+        run: |
+          lake build LieCharTwo.FlagPairs LieCharTwo.IsotropicFlag
+          lake build LieCharTwo.OddPair LieCharTwo.Arithmetic
+          lake build LieCharTwo.RankTwo
+      - name: Characters and centralizers
+        timeout-minutes: 12
+        run: |
+          lake build LieCharTwo.Characters LieCharTwo.Spectrum
+          lake build LieCharTwo.Centralizer LieCharTwo.Models
+      - name: Toral rank and the criterion for simplicity
+        timeout-minutes: 12
+        run: |
+          lake build LieCharTwo.Restricted
+          lake build LieCharTwo.WeightIdeals
+      - name: Classical models and support
+        timeout-minutes: 12
+        run: |
+          lake build LieCharTwo.Doubling LieCharTwo.Isotope
+          lake build LieCharTwo.Symplectic LieCharTwo.Projective
+          lake build LieCharTwo.ProjectiveSL LieCharTwo.Hyperplane
+          lake build LieCharTwo.Wall LieCharTwo.BinaryFlag
+      - name: Sharp bound (22) and the large weight case
+        timeout-minutes: 12
+        run: |
+          lake build LieCharTwo.Sharp LieCharTwo.Alternating
+          lake build LieCharTwo.CommonKernel LieCharTwo.SmallOrbit
+          lake build LieCharTwo.CenterThree
+      - name: Absolute rank two (23–26)
+        timeout-minutes: 12
+        run: |
+          lake build LieCharTwo.DimensionsTwo
+          lake build LieCharTwo.LinearRows LieCharTwo.Witt
+          lake build LieCharTwo.RootTable LieCharTwo.RankIso
+          lake build LieCharTwo.ClassificationTwo
+      - name: Chains, profiles and counting
+        timeout-minutes: 12
+        run: |
+          lake build LieCharTwo.ChainClassification LieCharTwo.PairCount
+          lake build LieCharTwo.SemiRecovery
+          lake build LieCharTwo.SemiCounts LieCharTwo.Series
+          lake build LieCharTwo.SemiModels
+      - name: Bivectors, central extensions and filtrations
+        timeout-minutes: 12
+        run: |
+          lake build LieCharTwo.GlobalForm LieCharTwo.BivectorAction
+          lake build LieCharTwo.CentreMinor LieCharTwo.SquareConstraints
+          lake build LieCharTwo.SixFiltration LieCharTwo.TenRecognition
+      - name: Other rank and orbit calculations
+        timeout-minutes: 12
+        run: |
+          lake build LieCharTwo.FlagReduction LieCharTwo.IntrinsicRank
+          lake build LieCharTwo.SpinRestriction LieCharTwo.OuterSquares
+          lake build LieCharTwo.GradedExtension LieCharTwo.Jacobi14
+          lake build LieCharTwo.Quadric124 LieCharTwo.EightEquation
+          lake build LieCharTwo.PairFlags LieCharTwo.SpinObstruction
+          lake build LieCharTwo.Charts
       - name: Complete library including all remaining modules
         run: lake build
       - name: Validate every entry in Audit.lean
