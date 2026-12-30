@@ -47,7 +47,7 @@ jobs:
       - name: Operator identities in the revised Note 207
         run: lake env python3 ci.py build LieCharTwo.PencilEvaluations LieCharTwo.PencilImage LieCharTwo.PencilPolarization
       - name: Pencils, special torus and odd weights (206–211)
-        run: lake env python3 ci.py build LieCharTwo.Note208 LieCharTwo.SpecialPoint LieCharTwo.SpecialNil LieCharTwo.PlaneEven LieCharTwo.PlaneRegular LieCharTwo.PlaneRadical LieCharTwo.GradedAlt LieCharTwo.GradedOuter
+        run: lake env python3 ci.py build LieCharTwo.Note208 LieCharTwo.SpecialPoint LieCharTwo.SpecialNil LieCharTwo.PlaneEven LieCharTwo.PlaneRegular LieCharTwo.PlaneRadical LieCharTwo.GradedAlt LieCharTwo.GradedScale
       - name: Spectral certificates (257)
         run: lake env python3 ci.py build LieCharTwo.SixSpectrum
       - name: Characters and centralizers
@@ -81,7 +81,7 @@ jobs:
           persist-credentials: false
       - name: Compare tables, ranks and witnesses with source data
         run: |
-          for test in ../classification-process/check_pencil207.py ../classification-process/graded59.py check_*.py; do
+          for test in ../classification-process/check_pencil207.py ../classification-process/graded59.py ../classification-process/model59.py check_*.py; do
             echo "::group::$test"
             python3 -B "$test"
             echo "::endgroup::"

@@ -1951,3 +1951,13 @@ import LieCharTwo
 #print axioms LieCharTwo.GradedOuter.against
 #print axioms LieCharTwo.GradedOuter.lower
 #print axioms LieCharTwo.GradedOuter.coincident
+#print axioms LieCharTwo.GradedScale.normalize
+#print axioms LieCharTwo.GradedScale.space
+#print axioms LieCharTwo.GradedScale.exterior
+#print axioms LieCharTwo.GradedScale.frame
+#print axioms LieCharTwo.GradedScale.ratio
+#print axioms LieCharTwo.GradedScale.mixed
+#print axioms LieCharTwo.GradedScale.oddActions
+#print axioms LieCharTwo.GradedScale.outer
+#print axioms LieCharTwo.GradedScale.distinct
+#print axioms LieCharTwo.GradedScale.same
