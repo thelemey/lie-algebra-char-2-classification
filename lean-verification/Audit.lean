@@ -1845,3 +1845,13 @@ import LieCharTwo
 #print axioms LieCharTwo.OddInvolutions.commute
 #print axioms LieCharTwo.OddInvolutions.scale
 #print axioms LieCharTwo.OddInvolutions.normalize
+#print axioms LieCharTwo.OddMoves.dual
+#print axioms LieCharTwo.OddMoves.pos
+#print axioms LieCharTwo.OddMoves.neg
+#print axioms LieCharTwo.OddMoves.act
+#print axioms LieCharTwo.OddMoves.formula
+#print axioms LieCharTwo.OddMoves.diag
+#print axioms LieCharTwo.OddMoves.reduce
+#print axioms LieCharTwo.OddMoves.comp
+#print axioms LieCharTwo.OddMoves.square
+#print axioms LieCharTwo.OddMoves.normalize
