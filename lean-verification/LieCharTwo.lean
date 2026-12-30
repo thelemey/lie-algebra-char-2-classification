@@ -98,3 +98,5 @@ import LieCharTwo.PackedEight
 import LieCharTwo.SixSpectrum
 import LieCharTwo.CubicCriterion
 import LieCharTwo.WeightIdeals
+import LieCharTwo.PencilSpectrum
+import LieCharTwo.PencilAction
