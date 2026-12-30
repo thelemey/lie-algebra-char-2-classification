@@ -1453,3 +1453,10 @@ import LieCharTwo
 #print axioms LieCharTwo.PencilPreserve.along
 #print axioms LieCharTwo.PencilPreserve.retain
 #print axioms LieCharTwo.PencilPreserve.preserve
+#print axioms LieCharTwo.PencilZero.span
+#print axioms LieCharTwo.PencilZero.null
+#print axioms LieCharTwo.PencilZero.transfer_center
+#print axioms LieCharTwo.PencilZero.gain
+#print axioms LieCharTwo.PencilZero.good
+#print axioms LieCharTwo.PencilZero.note207
+#print axioms LieCharTwo.PencilZero.unique
