@@ -54,6 +54,48 @@ def sources():
     return graph, order
 
 
+def diagnose(graph, order, failed, out):
+    """Report likely downstream errors after a failed build, never produce oleans."""
+    if len(failed) < 2:
+        return
+    imports = sorted({dep for name in failed for dep in graph[name] if dep not in failed})
+    lines = [f"import {mod}" for mod in imports]
+    locations = {}
+    for name in order:
+        if name not in failed:
+            continue
+        path = Path(*name.split(".")).with_suffix(".lean")
+        source = (ROOT / path).read_text(encoding="utf-8").splitlines()
+        for number, line in enumerate(source, 1):
+            locations[len(lines) + 1] = (path, number)
+            lines.append("" if line.lstrip().startswith("import ") else line)
+        lines.append("")
+    print("Diagnostic only: blocked sources in one file. The build remains failed.", flush=True)
+    file = out / "Blocked.lean"
+    file.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    try:
+        diagnostic = subprocess.run(["lean", str(file)], cwd=ROOT, timeout=180, text=True,
+                                    stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    except subprocess.TimeoutExpired:
+        print("Downstream diagnostic timed out", flush=True)
+        return
+    # Keep errors and locations. Suppress cascading linter notices in the diagnostic only.
+    report = []
+    remaining = 0
+    for line in diagnostic.stdout.splitlines():
+        hit = re.match(r".*Blocked\.lean:(\d+):(\d+): (.*)", line)
+        if hit:
+            remaining = 0
+            loc = locations.get(int(hit[1]))
+            if loc is not None and hit[3].startswith("error"):
+                report.append(f"Diagnostic {loc[0]}:{loc[1]}:{hit[2]}: {hit[3]}")
+                remaining = 24
+        elif remaining:
+            report.append(line)
+            remaining -= 1
+    print("\n".join(report)[:90000], flush=True)
+
+
 def build(targets):
     """Compile the transitive closure of targets in a single lake env.
     CI creates a fresh directory per job. Only previous steps of the same
@@ -92,6 +134,7 @@ def build(targets):
             continue
         print(f"  {time.monotonic()-start:.1f}s, {result.stat().st_size} bytes", flush=True)
     if failed:
+        diagnose(graph, order, failed, out)
         raise SystemExit(f"Failed or blocked modules: {sorted(failed)}")
     print(f"Compiled closure of {len(needed)} modules", flush=True)
 

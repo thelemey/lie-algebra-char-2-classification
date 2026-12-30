@@ -2414,3 +2414,6 @@ import LieCharTwo
 #print axioms LieCharTwo.TwoKernel.raise
 #print axioms LieCharTwo.TwoExact.exact_of_zero
 #print axioms LieCharTwo.TwoExact.criterion
+#print axioms LieCharTwo.FilteredIso.comparison
+#print axioms LieCharTwo.FilteredIso.law
+#print axioms LieCharTwo.FilteredIso.match_laws

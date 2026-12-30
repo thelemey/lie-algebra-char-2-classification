@@ -301,3 +301,4 @@ import LieCharTwo.TwoResult
 import LieCharTwo.TwoCheck
 import LieCharTwo.TwoKernel
 import LieCharTwo.TwoExact
+import LieCharTwo.FilteredIso
