@@ -1985,3 +1985,4 @@ import LieCharTwo
 #print axioms LieCharTwo.ModelData59.symmetric
 #print axioms LieCharTwo.ModelData59.diagonal
 #print axioms LieCharTwo.ModelData59.inner
+#print axioms LieCharTwo.ModelJacobi59.sorted

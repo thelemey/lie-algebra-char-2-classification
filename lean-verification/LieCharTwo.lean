@@ -221,3 +221,4 @@ import LieCharTwo.GradedTable
 import LieCharTwo.Note211
 import LieCharTwo.SparseEight
 import LieCharTwo.ModelData59
+import LieCharTwo.ModelJacobi59
