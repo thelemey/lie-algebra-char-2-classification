@@ -2339,3 +2339,12 @@ import LieCharTwo
 #print axioms LieCharTwo.TwoGrid.grid
 #print axioms LieCharTwo.TwoGrid.polar
 #print axioms LieCharTwo.TwoGrid.normalize
+#print axioms LieCharTwo.TwoGauge.order
+#print axioms LieCharTwo.TwoGauge.correct
+#print axioms LieCharTwo.TwoGauge.combine
+#print axioms LieCharTwo.TwoGauge.exact_of_high
+#print axioms LieCharTwo.TwoBlocks.on_weight
+#print axioms LieCharTwo.TwoBlocks.relative
+#print axioms LieCharTwo.TwoBlocks.on_block
+#print axioms LieCharTwo.TwoBlocks.order
+#print axioms LieCharTwo.TwoBlocks.assemble
