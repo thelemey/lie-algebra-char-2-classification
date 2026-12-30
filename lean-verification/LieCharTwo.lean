@@ -130,3 +130,4 @@ import LieCharTwo.PencilOmega
 import LieCharTwo.PencilGeneric
 import LieCharTwo.PencilMaximum
 import LieCharTwo.PencilIsotropic
+import LieCharTwo.PencilSwitch
