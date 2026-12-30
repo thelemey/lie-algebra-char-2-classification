@@ -17,12 +17,12 @@ theorem diagonalize (D : LieDerivation k L L) (m : D ∈ Submodule.span k (Set.r
   | add u v _ _ a b =>
     obtain ⟨c,e,h⟩ := a
     obtain ⟨d,f,g⟩ := b
-    exact ⟨fun i => c i+d i,fun i j => by rw [e,f]; ring,
-      fun i w m => by rw [LieDerivation.add_apply,h _ _ m,g _ _ m,add_smul]⟩
+    exact ⟨fun i => c i+d i,fun i j => by dsimp only; rw [e,f]; ring,
+      fun i w m => by dsimp only; rw [LieDerivation.add_apply,h _ _ m,g _ _ m,add_smul]⟩
   | smul a u _ b =>
     obtain ⟨c,e,h⟩ := b
-    exact ⟨fun j => a*c j,fun i j => by rw [e,mul_add],
-      fun i w m => by rw [LieDerivation.smul_apply,h _ _ m,smul_smul]⟩
+    exact ⟨fun j => a*c j,fun i j => by dsimp only; rw [e,mul_add],
+      fun i w m => by dsimp only; rw [LieDerivation.smul_apply,h _ _ m,smul_smul]⟩
 
 theorem interpolate (c : I → k) (add : ∀ a b, c (a+b) = c a + c b) :
     ∃ v ∈ T.H, ∃ d : k, (∀ a, inside z a → c a = p.χ a v) ∧
@@ -36,7 +36,7 @@ theorem interpolate (c : I → k) (add : ∀ a b, c (a+b) = c a + c b) :
     · have u := add 0 0
       rw [zero_add] at u
       rw [InvariantEight.trivial_weight p m]
-      exact add_left_cancel ((add_zero (c 0)).trans u)
+      exact (add_left_cancel ((add_zero (c 0)).trans u)).symm
     · exact f.symm
     · exact g.symm
     rw [add,p.add _ m,f,g]
@@ -53,7 +53,7 @@ def Acts (x v : L) (d : k) : Prop :=
 theorem on_weight (hx : x ∈ T.X a) : ∃ v ∈ T.H, ∃ d, Acts z x v d := by
   obtain ⟨c,e,h⟩ := diagonalize (T := T) _ (p.self _ (Frame.square_central hx))
   obtain ⟨v,m,d,u,g⟩ := interpolate z c e
-  have f (i) (w : L) (hw : w ∈ T.X i) : ⁅x,⁅x,w⁆⁆ = c i • w := h _ _ hw
+  have f (i) (w : L) (hw : w ∈ T.X i) : ⁅x,⁅x,w⁆⁆ = c i • w := by simpa only [square_apply,ad_apply] using h i w hw
   refine ⟨v,m,d,?_,?_⟩
   · intro w hw
     refine Submodule.iSup_induction (fun i : {i // inside z i} => T.X i.val)

@@ -10,7 +10,7 @@ variable {k L : Type*} [Field k] [CharP k 2] [LieRing L] [LieAlgebra k L]
 theorem trivial_weight (p : Data T) (hx : x ∈ T.H) : p.χ 0 x = 0 := by
   have t := p.add x hx 0 0
   rw [zero_add] at t
-  exact add_left_cancel ((add_zero (p.χ 0 x)).trans t)
+  exact (add_left_cancel ((add_zero (p.χ 0 x)).trans t)).symm
 
 theorem abelian (p : Data T) (hx : x ∈ T.H) (hy : y ∈ T.H) : ⁅x,y⁆ = 0 := by
   rw [p.act x hx 0 y hy,trivial_weight p hx,zero_smul]
@@ -51,12 +51,12 @@ theorem on_weights (hx : x ∈ T.X a) (hy : y ∈ T.X b) (hw : w ∈ T.X c) :
     by_cases nb : b = 0
     · subst b
       rw [add_zero] at hw
-      rw [← lie_skew y x,p.act _ hy _ _ hx,p.act _ hy _ _ hw,map_neg,LinearMap.neg_apply,
+      rw [← lie_skew x y,p.act _ hy _ _ hx,p.act _ hy _ _ hw,map_neg,LinearMap.neg_apply,
         map_smul,LinearMap.smul_apply,map_smul,PencilTable.minus]
     by_cases eq : a = b
     · subst b
       rw [PencilSwitch.cancel] at hw
-      rw [WeightForm.symm,tor z hw hx hy,← lie_skew w y,p.act _ hw _ _ hy,map_neg,
+      rw [WeightForm.symm,tor z hw hx hy,← lie_skew y w,p.act _ hw _ _ hy,map_neg,
         map_smul,smul_eq_mul,PencilTable.minus]
     exact triangle z ⟨na,nb,eq⟩ rfl hx hy hw
   have f : a ≠ b+c := by
@@ -68,13 +68,13 @@ theorem on_weights (hx : x ∈ T.X a) (hy : y ∈ T.X b) (hw : w ∈ T.X c) :
 theorem invariant (x y w : L) : form z ⁅x,y⁆ w = form z x ⁅y,w⁆ := by
   have span (v : L) : v ∈ ⨆ a, T.X a := by rw [T.span_weights]; trivial
   refine Submodule.iSup_induction T.X (motive := fun v => form z ⁅v,y⁆ w = form z v ⁅y,w⁆)
-    (span x) ?_ (by simp) (by intros; simp only [add_lie,map_add,LinearMap.add_apply,*])
+    (span x) ?_ (by simp) (by intros; simp only [add_lie,map_add,LinearMap.add_apply, *])
   intro a u hu
   refine Submodule.iSup_induction T.X (motive := fun v => form z ⁅u,v⁆ w = form z u ⁅v,w⁆)
-    (span y) ?_ (by simp) (by intros; simp only [lie_add,add_lie,map_add,LinearMap.add_apply,*])
+    (span y) ?_ (by simp) (by intros; simp only [lie_add,add_lie,map_add,LinearMap.add_apply, *])
   intro b v hv
   refine Submodule.iSup_induction T.X (motive := fun t => form z ⁅u,v⁆ t = form z u ⁅v,t⁆)
-    (span w) ?_ (by simp) (by intros; simp only [lie_add,map_add,*])
+    (span w) ?_ (by simp) (by intros; simp only [lie_add,map_add, *])
   intro c t ht
   exact on_weights z hu hv ht
 

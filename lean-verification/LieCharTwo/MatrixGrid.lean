@@ -58,4 +58,24 @@ theorem third (s t : k) (n : s+t ≠ 0) (h : ∀ u, B ((P a+Q a) u) u = 0)
   simp only [weighted,LinearMap.add_apply,map_add] at e f ⊢
   apply mul_left_cancel₀ n
   rw [mul_zero]
-  linear_combination f - t * e + t * twice (k := k) (B (P a u) u)end LieCharTwo.MatrixGrid
+  linear_combination f - t * e + t * twice (k := k) (B (P a u) u)/-- Work on a subset without reducing an ambient matrix entry at a subtype projection. -/
+variable (H : I → Prop) (A D F : I → End k E) {u v w : Subtype H → Subtype H}
+  (t : Grid B (fun x : Subtype H => A x.val) (fun x => D x.val) (fun x => F x.val) u v w)
+
+include sym t in
+theorem restricted_line (ha : H a) (q : E → k) (e : ∀ x, q x = B ((A a + D a) x) x) :
+    ∃ c : k, ∀ x y, pol q x y = c * B x y := by
+  rw [funext e]
+  exact line B sym (⟨a,ha⟩ : Subtype H) t
+
+include dual sym t in
+theorem restricted_normal (ha : H a) (e : ∀ x, B ((A a+D a) x) x = 0) :
+    ∃ T : End k E, (∀ x, B (T x) x = 0) ∧ ∃ c : I → k, c a = 0 ∧
+      ∀ b, H b → D b + A b + T = c b • (1 : End k E) := by
+  classical
+  obtain ⟨T,c,d,h,r⟩ := normalize B dual sym (⟨a,ha⟩ : Subtype H) t e
+  refine ⟨T,d,fun b => if z : H b then c ⟨b,z⟩ else 0,?_,fun b hb => ?_⟩
+  · rw [dif_pos ha]; exact h
+  rw [dif_pos hb]; exact r ⟨b,hb⟩
+
+end LieCharTwo.MatrixGrid

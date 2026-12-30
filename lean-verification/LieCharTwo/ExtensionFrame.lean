@@ -89,9 +89,10 @@ theorem full [FiniteDimensional k E] : (frame S b p h).Full 8 := by
     intro hx
     let y : S := ⟨x,member S b h closed ha hx⟩
     exact ⟨y,(weight S b h p a y).mpr hx,rfl⟩
-  rw [Frame.mult,(((frame S b p h).X a).equivMapOfInjective S.toSubmodule.subtype
-    S.toSubmodule.subtype_injective).finrank_eq,eq]
-  exact (TorusFrame.full b h).2 a ha
+  have r := (((frame S b p h).X a).equivMapOfInjective S.toSubmodule.subtype
+    S.toSubmodule.subtype_injective).finrank_eq
+  rw [eq] at r
+  exact r.trans ((TorusFrame.full b h).2 a ha)
 
 include closed in
 theorem pairs (g : Tests b) : ∀ a d, a ≠ 0 → d ≠ 0 → a ≠ d →

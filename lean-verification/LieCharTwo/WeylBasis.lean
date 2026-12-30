@@ -40,11 +40,11 @@ theorem commute (i j : Fin n ⊕ Fin n) :
   · exact ⟨0,by simp only [zero_smul,add_zero]; exact A.pp i j,
       by simp only [zero_smul,add_zero]; exact B.pp i j⟩
   · refine ⟨if i = j then 1 else 0,?_,?_⟩
-    · simpa only [ite_smul,one_smul,zero_smul] using A.pq i j
-    simpa only [ite_smul,one_smul,zero_smul] using B.pq i j
+    · simp only [ite_smul,one_smul,zero_smul]; exact A.pq i j
+    simp only [ite_smul,one_smul,zero_smul]; exact B.pq i j
   · refine ⟨if j = i then 1 else 0,?_,?_⟩
-    · simpa only [ite_smul,one_smul,zero_smul] using qp A j i
-    simpa only [ite_smul,one_smul,zero_smul] using qp B j i
+    · simp only [ite_smul,one_smul,zero_smul]; exact qp A j i
+    simp only [ite_smul,one_smul,zero_smul]; exact qp B j i
   exact ⟨0,by simp only [zero_smul,add_zero]; exact A.qq i j,
     by simp only [zero_smul,add_zero]; exact B.qq i j⟩
 

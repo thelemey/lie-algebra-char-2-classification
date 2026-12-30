@@ -24,8 +24,10 @@ theorem representation (x y : alg z) :
 theorem scale {x v : L} {d : k} (h : Acts z x v d) (c : k) :
     Acts z (c • x) (c^2 • v) (c^2*d) := by
   constructor
-  · intro w hw; rw [smul_lie,smul_lie,smul_lie,h.1 _ hw,smul_smul,pow_two]
-  intro w hw; rw [smul_lie,smul_lie,smul_lie,h.2 _ hw,smul_smul,smul_add,smul_smul,pow_two]
+  · intro w hw; rw [smul_lie,smul_lie,smul_lie,lie_smul,h.1 _ hw,smul_smul,pow_two]
+  intro w hw; rw [smul_lie,smul_lie,smul_lie,lie_smul,h.2 _ hw,smul_smul,smul_add,smul_smul,pow_two]
+
+variable [FiniteDimensional k L]
 
 theorem external (h : ¬ inside z a) : a ≠ 0 ∧ p.χ a z.h ≠ 0 ∧ p.χ a z.h ≠ 1 := by
   have n : a ≠ 0 := fun u => h (Or.inl u)
@@ -35,8 +37,8 @@ theorem external (h : ¬ inside z a) : a ≠ 0 ∧ p.χ a z.h ≠ 0 ∧ p.χ a z
   have e : z.i ≠ a+z.j := by
     intro t; apply h
     exact Or.inr (Or.inr (Or.inr (by rw [t,add_assoc,PencilSwitch.cancel,add_zero])))
-  have u := cross z (a := z.i) (b := a) ⟨z.pair.1,n,f⟩
-  have t := cross z (a := z.i) (b := a+z.j) ⟨z.pair.1,g,e⟩
+  have u := DualAxes.cross z (a := z.i) (b := a) ⟨z.pair.1,n,f⟩
+  have t := DualAxes.cross z (a := z.i) (b := a+z.j) ⟨z.pair.1,g,e⟩
   rw [DualAxes.first] at u t
   refine ⟨n,u,fun r => t ?_⟩
   rw [p.add _ z.hm,r,z.jh,PencilElimination.twice (k := k)]
@@ -46,14 +48,13 @@ theorem vector : ∃ w ∈ minus z, w ≠ 0 := by
   obtain ⟨w,m,e⟩ := FullEight.nonzero p (external z n).1
   exact ⟨w,part (T := T) (A := fun i => ¬inside z i) n m,e⟩
 
-variable [FiniteDimensional k L]
-
 theorem unique {x : L} {v r : alg z} (e : ∀ w ∈ plus z, ⁅x,⁅x,w⁆⁆ = ⁅(v : L),w⁆)
     (f : ∀ w ∈ plus z, ⁅x,⁅x,w⁆⁆ = ⁅(r : L),w⁆) : v = r := by
   letI := EvenPlane.simple z
   apply simple_ad_injective (k := k)
   apply LieDerivation.ext
   intro w
+  rw [ad_apply,ad_apply]
   exact Subtype.ext ((e w w.property).symm.trans (f w w.property))
 
 theorem scalar {x : L} {v r : alg z} {c d : k} (e : Acts z x v c) (f : Acts z x r d) : c = d := by

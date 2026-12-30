@@ -106,7 +106,7 @@ theorem dichotomy [FiniteDimensional k L] [LieAlgebra.IsSimple k L] :
     finrank k T.H = 2 ∧ finrank k L = 58 ∨ finrank k T.H = 3 ∧ finrank k L = 59 := by
   obtain ⟨i,n⟩ := exists_ne (0 : I)
   obtain ⟨j,a⟩ := PencilLocal.other _ n
-  have y := LinearMap.finrank_le_finrank_of_surjective (coords p i j) (surj p a)
+  have y := LinearMap.finrank_le_finrank_of_surjective (surj p a)
   have x := Submodule.finrank_mono (FrameDiagonal.toral T p.self)
   rw [← (T.H.equivMapOfInjective (ad k L) simple_ad_injective).finrank_eq,
     finrank_span_eq_card T.independent,Fintype.card_fin] at x

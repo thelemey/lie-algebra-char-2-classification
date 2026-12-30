@@ -3,7 +3,7 @@ import LieCharTwo.MatrixGrid
 
 namespace LieCharTwo.TwoGrid
 
-set_option maxHeartbeats 5000000
+set_option maxHeartbeats 1000000
 set_option maxRecDepth 4096
 
 open Module LinearMap FanoDirections PencilTable PencilSwitch PencilTwist SpecialForms SpecialRanks OddNeighbors SpecialSizes WeightBlocks OddLayers OddGlobal OddProducts OddRelations OddMoves OddTransport OddAtlas OddShifts OddMatrices GradedPair GradedForm OddFiltration FilteredOrder FilteredTorus Corrections RelativeMaps FourShift GradedLabels FirstClass FirstWeight TwoCoords SymplecticSix GradedRep GradedTable
@@ -90,31 +90,45 @@ theorem grid : MatrixGrid.Grid β (fun a : Λ => mat G p q m C a.val)
   change l.val+(m.val+x.val) = n.val+x.val
   rw [e,add_left_comm,add_assoc]
 
+include p in
+theorem remaining (ne : j.val ≠ l.val) : ∃ n : J G t, n.val = j.val+l.val := by
+  refine ⟨⟨j.val+l.val,?_,?_⟩,rfl⟩
+  · exact (line (show Pair j.val l.val from ⟨j.property.1,l.property.1,ne⟩) rfl).1.2.1
+  rw [G.add _ p.data.torus.1,j.property.2,l.property.2,zero_add]
+
+include c h ha T in
+theorem solve (en : n.val = j.val+l.val)
+    (g : ∀ u, β ((mat G p q j C a + mat G p q l C a) u) u = 0) :
+    ∃ D ∈ operators β, ∃ s : I → k, s a = 0 ∧ ∀ b, G.χ b t = 1 →
+      mat G p q l C b + mat G p q j C b + D = s b • (1 : End k E) := by
+  exact MatrixGrid.restricted_normal β (GradedForm.dual G p h q j) (GradedForm.sym G p q j) a
+    (fun b => G.χ b t = 1) (mat G p q j C) (mat G p q l C) (mat G p q n C)
+    (u := shift G p j) (v := shift G p l) (w := shift G p n)
+    (grid G p h q j c l j T n en) ha g
+
 include c h ha T in
 theorem polar (ne : j.val ≠ l.val) : ∃ z : k, ∀ u v,
     FirstPolar.pol (Q G p q j l w a C) u v = z * β u v := by
-  let n : J G t := ⟨j.val+l.val,(line (show Pair j.val l.val from ⟨j.property.1,l.property.1,ne⟩) rfl).1.2.1,
-    by rw [G.add _ p.data.torus.1,j.property.2,l.property.2,zero_add]⟩
-  have g := grid G p h q j c l j T n rfl
-  have hq : Q G p q j l w a C = fun u => β ((mat G p q j C a + mat G p q l C a) u) u :=
-    funext (TwoCoords.value G p h q j ha C c.rel l T.label)
-  rw [hq]
-  exact MatrixGrid.line (I := Λ) β (GradedForm.sym G p q j) (⟨a,ha⟩ : Λ) g
+  obtain ⟨n,en⟩ := remaining G p j l ne
+  exact MatrixGrid.restricted_line β (GradedForm.sym G p q j) a (fun b => G.χ b t = 1)
+    (mat G p q j C) (mat G p q l C) (mat G p q n C)
+    (u := shift G p j) (v := shift G p l) (w := shift G p n)
+    (grid G p h q j c l j T n en) ha (Q G p q j l w a C)
+    (TwoCoords.value G p h q j ha C c.rel l T.label)
 
 include c h ha T in
 theorem normalize (zero : Q G p q j l w a C = 0) (ne : j.val ≠ l.val) (m : J G t) :
     ∃ D ∈ operators β, ∃ s : I → k, s a = 0 ∧ ∀ b, G.χ b t = 1 →
       mat G p q m C b + mat G p q j C b + D = s b • (1 : End k E) := by
   classical
-  let n : J G t := ⟨j.val+l.val,(line (show Pair j.val l.val from ⟨j.property.1,l.property.1,ne⟩) rfl).1.2.1,
-    by rw [G.add _ p.data.torus.1,j.property.2,l.property.2,zero_add]⟩
+  obtain ⟨n,en⟩ := remaining G p j l ne
   have g : ∀ u, β ((mat G p q j C a + mat G p q l C a) u) u = 0 := by
     intro u
     rw [← TwoCoords.value G p h q j ha C c.rel l T.label,zero] <;> rfl
   have r : ∀ u, β ((mat G p q j C a + mat G p q n C a) u) u = 0 := by
     apply MatrixGrid.third β (P := mat G p q j C) (Q := mat G p q l C) (R := mat G p q n C) a (G.χ j.val w) (G.χ l.val w)
-      (by rw [← G.add _ T.label.tor]; exact T.label.nz n) g
-    exact (tests G p h q j ha c l j T n rfl).2
+      (by rw [← G.add _ T.label.tor,← en]; exact T.label.nz n) g
+    exact (tests G p h q j ha c l j T n en).2
   rcases OddTransport.cover G p j l ne m.property.2 with z|z|z|z
   · exact (m.property.1 z).elim
   · rw [show m = j from Subtype.ext z]
@@ -122,17 +136,10 @@ theorem normalize (zero : Q G p q j l w a C = 0) (ne : j.val ≠ l.val) (m : J G
     rw [add_zero,zero_smul]
     exact Transvections.twice (k := k) (mat G p q j C x)
   · rw [show m = l from Subtype.ext z]
-    obtain ⟨D,s,d,sa,u⟩ := MatrixGrid.normalize (I := Λ) β (GradedForm.dual G p h q j) (GradedForm.sym G p q j)
-      ⟨a,ha⟩ (grid G p h q j c l j T n rfl) g
-    refine ⟨D,d,fun b => if e : G.χ b t = 1 then s ⟨b,e⟩ else 0,by simpa [ha] using sa,fun b hb => ?_⟩
-    simpa only [dif_pos hb] using u (⟨b,hb⟩ : Λ)
-  rw [show m = n from Subtype.ext z]
+    exact solve G p h q j ha c l T n en g
+  rw [show m = n from Subtype.ext (z.trans en.symm)]
   have e : l.val = j.val+n.val := by
-    change l.val = j.val+(j.val+l.val)
-    rw [← add_assoc,PencilSwitch.cancel,zero_add]
-  obtain ⟨D,s,d,sa,u⟩ := MatrixGrid.normalize (I := Λ) β (GradedForm.dual G p h q j) (GradedForm.sym G p q j)
-    ⟨a,ha⟩ (grid G p h q j c n j T l e) r
-  refine ⟨D,d,fun b => if e : G.χ b t = 1 then s ⟨b,e⟩ else 0,by simpa [ha] using sa,fun b hb => ?_⟩
-  simpa only [dif_pos hb] using u (⟨b,hb⟩ : Λ)
+    rw [en,← add_assoc,PencilSwitch.cancel,zero_add]
+  exact solve G p h q j ha c n T l e r
 
 end LieCharTwo.TwoGrid

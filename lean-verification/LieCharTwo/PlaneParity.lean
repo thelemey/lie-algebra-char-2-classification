@@ -87,12 +87,15 @@ theorem dimensions : finrank k (plus z) = 26 ∧ finrank k (minus z) = 32 := by
   · let r : {j // inside z j} := ⟨0,origin z⟩
     rw [← Finset.add_sum_erase _ _ (Finset.mem_univ r)]
     have e : finrank k (T.X r.val) = 2 := z.dim
-    rw [e,Finset.sum_congr rfl (g := fun _ => 8) (fun j hj => p.full.2 j.val (fun q =>
-      (Finset.mem_erase.mp hj).1 (Subtype.ext q))),Finset.sum_const,Finset.card_erase_of_mem (Finset.mem_univ r),
+    have f (j : {j // inside z j}) (hj : j ∈ Finset.univ.erase r) :
+        finrank k (T.X j.val) = 8 :=
+      p.full.2 j.val (fun q => (Finset.mem_erase.mp hj).1 (Subtype.ext q))
+    rw [e,Finset.sum_congr rfl f,Finset.sum_const,Finset.card_erase_of_mem (Finset.mem_univ r),
       Finset.card_univ,a]
     decide
-  rw [Finset.sum_congr rfl (g := fun _ => 8) (fun j _ => p.full.2 j.val (fun q => j.property (q.symm ▸ origin z))),
-    Finset.sum_const,Finset.card_univ,b]
+  have f (j : {j // ¬inside z j}) (_ : j ∈ Finset.univ) : finrank k (T.X j.val) = 8 :=
+    p.full.2 j.val (fun q => j.property (Or.inl q))
+  rw [Finset.sum_congr rfl f,Finset.sum_const,Finset.card_univ,b]
   decide
 
 theorem complement : IsCompl (plus z) (minus z) := by

@@ -60,8 +60,9 @@ theorem alt (x : L) : form z x x = 0 := by
 
 theorem symm (x y : L) : form z x y = form z y x := by
   have h := alt z (x+y)
-  rw [map_add,LinearMap.add_apply,map_add,map_add,alt,alt,zero_add,add_zero] at h
-  rw [← sub_eq_zero,sub_eq_add_neg,PencilTable.minus,h]
+  simp only [map_add,LinearMap.add_apply,alt,zero_add,add_zero] at h
+  rw [← sub_eq_zero,sub_eq_add_neg,PencilTable.minus]
+  first | exact h | exact (add_comm _ _).trans h
 
 theorem one (x : L) (m : y ∈ T.X a) : form z x y = localForm z a (part T a x) y := by
   change ∑ i, localForm z i (part T i x) (part T i y) = _

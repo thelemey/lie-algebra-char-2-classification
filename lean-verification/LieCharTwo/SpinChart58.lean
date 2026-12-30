@@ -18,7 +18,7 @@ theorem chart :
   letI := SpinLie58.algebra z hz
   obtain ⟨b,e⟩ := SparseChange.basis z hz tor roots back SpinTorus58.inverse
   obtain ⟨co,ac,t⟩ := TorusCert.check z hz SpinData58.data tor roots SpinTorus58.inner SpinTorus58.dual
-    b LinearMap.id (SpinLie58.bracket z hz) e commute eigen brackets ranks
+    b LinearMap.id (SpinLie58.bracket z hz) e commute eigen SpinTorus58.brackets SpinTorus58.ranks
   refine ⟨b,⟨co,ac⟩,t,⟨⟨PairMinor.val z (PackedEight.get (factor 4) 0),?_⟩,
     ⟨PairMinor.val z (PackedEight.get (factor 6) 0),?_⟩⟩,?_⟩
   · simp only [TorusChart.root,TorusChart.tor,e,assemble,SpinLie58.bracket z hz,SparsePairs.bracket z hz,

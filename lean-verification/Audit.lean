@@ -2950,3 +2950,7 @@ import LieCharTwo
 #print axioms LieCharTwo.SectionLines.nonzero_eval
 #print axioms LieCharTwo.SectionLines.normalize
 #print axioms LieCharTwo.SectionLines.even
+#print axioms LieCharTwo.MatrixGrid.restricted_line
+#print axioms LieCharTwo.MatrixGrid.restricted_normal
+#print axioms LieCharTwo.TwoGrid.remaining
+#print axioms LieCharTwo.TwoGrid.solve

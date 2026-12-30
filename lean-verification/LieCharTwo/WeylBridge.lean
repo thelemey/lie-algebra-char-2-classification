@@ -50,10 +50,14 @@ theorem exist [Fintype I] (init : ∃ f : V →ₗ[k] W, f ≠ 0)
     | @insert i s _ ih =>
       obtain ⟨f,n,h⟩ := ih
       by_cases e : step A B i f = 0
-      · exact ⟨f,n,Finset.forall_mem_insert.mpr ⟨fixed A B e,h⟩⟩
+      · refine ⟨f,n,fun j m => ?_⟩
+        rcases Finset.mem_insert.mp m with rfl|u
+        · exact fixed A B e
+        exact h j u
       obtain ⟨c,u,v⟩ := sq i
-      refine ⟨_,e,Finset.forall_mem_insert.mpr ⟨gain A B i f c u v,?_⟩⟩
-      intro j m
+      refine ⟨_,e,fun j m => ?_⟩
+      rcases Finset.mem_insert.mp m with rfl|m
+      · exact gain A B _ f c u v
       obtain ⟨b,r,t⟩ := co i j
       exact keep A B i j f (h j m) b r t
   simpa only [Finset.mem_univ,true_implies] using aux Finset.univ

@@ -68,7 +68,7 @@ theorem perfect : ⁅(⊤ : LieIdeal k S),(⊤ : LieIdeal k S)⁆ = ⊤ := by
     obtain ⟨w,d,rfl⟩ := p.decompose y
     simp only [add_lie,lie_add,smul_lie,lie_smul,lie_self,smul_zero,add_zero]
     rw [← lie_skew (u : E) (tor b 2)]
-    exact V.add_mem (V.add_mem (t u w) (V.smul_mem _ (V.neg_mem (a u)))) (V.smul_mem _ (a w))
+    exact V.add_mem (V.add_mem (t u w) (V.smul_mem _ (a w))) (V.smul_mem _ (V.neg_mem (a u)))
   have top := generate b h g (V ⊔ k ∙ tor b 2)
     (Submodule.mem_sup_right (Submodule.mem_span_singleton_self _))
     (fun x y => Submodule.mem_sup_left (all x y))
