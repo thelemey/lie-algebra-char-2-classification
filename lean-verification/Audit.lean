@@ -1826,3 +1826,10 @@ import LieCharTwo
 #print axioms LieCharTwo.OddRelations.derived
 #print axioms LieCharTwo.OddRelations.perfect
 #print axioms LieCharTwo.OddRelations.odd_square
+#print axioms LieCharTwo.FiveLayers.anti
+#print axioms LieCharTwo.FiveLayers.swap
+#print axioms LieCharTwo.FiveLayers.enlarge
+#print axioms LieCharTwo.FiveLayers.sum
+#print axioms LieCharTwo.FiveLayers.left
+#print axioms LieCharTwo.FiveLayers.right
+#print axioms LieCharTwo.FiveLayers.bracket
