@@ -171,3 +171,5 @@ import LieCharTwo.SpecialNil
 import LieCharTwo.PlaneModel
 import LieCharTwo.PlaneFrame
 import LieCharTwo.PlaneRecognition
+import LieCharTwo.PlaneSection
+import LieCharTwo.PlaneQuotient

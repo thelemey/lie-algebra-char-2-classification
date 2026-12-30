@@ -1702,3 +1702,13 @@ import LieCharTwo
 #print axioms LieCharTwo.PlaneRecognition.sl
 #print axioms LieCharTwo.PlaneRecognition.eight
 #print axioms LieCharTwo.PlaneRecognition.large
+#print axioms LieCharTwo.SpecialSizes.binary
+#print axioms LieCharTwo.SpecialSizes.count_of_binary
+#print axioms LieCharTwo.SpecialSizes.dimensions_of_binary
+#print axioms LieCharTwo.SpecialSizes.identify_of_binary
+#print axioms LieCharTwo.SpecialSizes.sizes_of_binary
+#print axioms LieCharTwo.PlaneSection.binary
+#print axioms LieCharTwo.PlaneSection.coords
+#print axioms LieCharTwo.PlaneSection.cover
+#print axioms LieCharTwo.PlaneQuotient.project
+#print axioms LieCharTwo.PlaneQuotient.squares

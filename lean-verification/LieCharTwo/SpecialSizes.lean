@@ -26,12 +26,22 @@ theorem values (j : I) : G.χ j t = 0 ∨ G.χ j t = 1 := by
   have hi : i ≠ 0 := by rintro rfl; exact zero_ne_one ((zero G ht).symm.trans ht.2.1)
   exact (ht.2.2.2 j ⟨hi,a,b⟩).imp And.left And.left
 
+/-- Only the binary character values enter the dimensions. -/
+def Binary (i : I) (t : L) : Prop :=
+  t ∈ W 0 ∧ G.χ i t = 1 ∧ G.χ 0 t = 0 ∧ ∀ j, G.χ j t = 0 ∨ G.χ j t = 1
+
 omit [FiniteDimensional k L] in
 include ht in
-theorem count : Fintype.card {j // G.χ j t = 0} = 4 ∧ Fintype.card {j // G.χ j t ≠ 0} = 4 := by
+theorem binary : Binary G i t := ⟨ht.1,ht.2.1,zero G ht,values G ht⟩
+
+variable (hb : Binary G i t)
+
+omit [FiniteDimensional k L] in
+include hb in
+theorem count_of_binary : Fintype.card {j // G.χ j t = 0} = 4 ∧ Fintype.card {j // G.χ j t ≠ 0} = 4 := by
   let e : {j // G.χ j t = 0} ≃ {j // G.χ j t ≠ 0} :=
-    { toFun := fun j => ⟨i+j.val,by rw [G.add _ ht.1,ht.2.1,j.property,add_zero]; exact one_ne_zero⟩
-      invFun := fun j => ⟨i+j.val,by rw [G.add _ ht.1,ht.2.1,(values G ht j).resolve_left j.property,twice (k := k)]⟩
+    { toFun := fun j => ⟨i+j.val,by rw [G.add _ hb.1,hb.2.1,j.property,add_zero]; exact one_ne_zero⟩
+      invFun := fun j => ⟨i+j.val,by rw [G.add _ hb.1,hb.2.1,(hb.2.2.2 j).resolve_left j.property,twice (k := k)]⟩
       left_inv := fun j => Subtype.ext (by change i+(i+j.val) = j.val; rw [← add_assoc,PencilSwitch.cancel,zero_add])
       right_inv := fun j => Subtype.ext (by change i+(i+j.val) = j.val; rw [← add_assoc,PencilSwitch.cancel,zero_add]) }
   have h := Fintype.card_congr e
@@ -53,20 +63,20 @@ theorem size (P : I → Prop) [DecidablePred P] : finrank k (piece W P) = ∑ j 
   change finrank k ↥(⨆ j, A j) = _
   rw [← DirectSum.range_coeLinearMap,LinearMap.finrank_range_of_inj inj,Module.finrank_directSum]
 
-include ht s dim in
-theorem dimensions : finrank k (piece W (fun j => G.χ j t = 0)) = 27 ∧
+include hb s dim in
+theorem dimensions_of_binary : finrank k (piece W (fun j => G.χ j t = 0)) = 27 ∧
     finrank k (piece W (fun j => G.χ j t ≠ 0)) = 32 := by
-  obtain ⟨a,b⟩ := count G ht
+  obtain ⟨a,b⟩ := count_of_binary G hb
   rw [size s,size s]
   constructor
-  · let z : {j // G.χ j t = 0} := ⟨0,zero G ht⟩
+  · let z : {j // G.χ j t = 0} := ⟨0,hb.2.2.1⟩
     rw [← Finset.add_sum_erase _ _ (Finset.mem_univ z)]
     have e : finrank k (W z.val) = 3 := dim
     rw [e,Finset.sum_congr rfl (g := fun _ => 8) (fun j hj => G.dim j.val (fun q =>
       (Finset.mem_erase.mp hj).1 (Subtype.ext q))),Finset.sum_const,Finset.card_erase_of_mem (Finset.mem_univ z),
       Finset.card_univ,a]
     decide
-  rw [Finset.sum_congr rfl (g := fun _ => 8) (fun j _ => G.dim j.val (fun q => j.property (q.symm ▸ zero G ht))),
+  rw [Finset.sum_congr rfl (g := fun _ => 8) (fun j _ => G.dim j.val (fun q => j.property (q.symm ▸ hb.2.2.1))),
     Finset.sum_const,Finset.card_univ,b]
   decide
 
@@ -83,17 +93,18 @@ theorem disjoint (t : L) : Disjoint (eig t (0 : k)) (eig t (1 : k)) := by
   intro x hx hy
   simpa only [one_smul,zero_smul] using (mem.mp hy).symm.trans (mem.mp hx)
 
-include ht s in
-theorem identify : eig t (0 : k) = piece W (fun j => G.χ j t = 0) ∧
+omit [CharP k 2] in
+include hb s in
+theorem identify_of_binary : eig t (0 : k) = piece W (fun j => G.χ j t = 0) ∧
     eig t (1 : k) = piece W (fun j => G.χ j t ≠ 0) ∧ IsCompl (eig t (0 : k)) (eig t (1 : k)) := by
   let E := piece W (fun j => G.χ j t = 0)
   let O := piece W (fun j => G.χ j t ≠ 0)
   have he : E ≤ eig t (0 : k) := by
     apply iSup_le
-    exact fun j x hx => mem.mpr (by rw [G.act _ ht.1 _ _ hx,j.property])
+    exact fun j x hx => mem.mpr (by rw [G.act _ hb.1 _ _ hx,j.property])
   have ho : O ≤ eig t (1 : k) := by
     apply iSup_le
-    exact fun j x hx => mem.mpr (by rw [G.act _ ht.1 _ _ hx,(values G ht j).resolve_left j.property])
+    exact fun j x hx => mem.mpr (by rw [G.act _ hb.1 _ _ hx,(hb.2.2.2 j).resolve_left j.property])
   have sup : E ⊔ O = ⊤ := by
     apply top_le_iff.mp
     rw [← ((DirectSum.isInternal_submodule_iff_iSupIndep_and_iSup_eq_top W).mp s).2]
@@ -113,12 +124,32 @@ theorem identify : eig t (0 : k) = piece W (fun j => G.χ j t = 0) ∧
   exact ⟨(Submodule.eq_of_le_of_finrank_le he (by omega)).symm,
     (Submodule.eq_of_le_of_finrank_le ho (by omega)).symm,co⟩
 
-include ht s dim in
-theorem sizes : IsCompl (eig t (0 : k)) (eig t (1 : k)) ∧
+include hb s dim in
+theorem sizes_of_binary : IsCompl (eig t (0 : k)) (eig t (1 : k)) ∧
     finrank k (eig t (0 : k)) = 27 ∧ finrank k (eig t (1 : k)) = 32 := by
-  obtain ⟨a,b,c⟩ := identify G s ht
+  obtain ⟨a,b,c⟩ := identify_of_binary G s hb
   refine ⟨c,?_⟩
   rw [a,b]
-  exact dimensions G s dim ht
+  exact dimensions_of_binary G s dim hb
+
+omit [FiniteDimensional k L] in
+include ht in
+theorem count : Fintype.card {j // G.χ j t = 0} = 4 ∧ Fintype.card {j // G.χ j t ≠ 0} = 4 :=
+  count_of_binary G (binary G ht)
+
+include ht s dim in
+theorem dimensions : finrank k (piece W (fun j => G.χ j t = 0)) = 27 ∧
+    finrank k (piece W (fun j => G.χ j t ≠ 0)) = 32 :=
+  dimensions_of_binary G s dim (binary G ht)
+
+include ht s in
+theorem identify : eig t (0 : k) = piece W (fun j => G.χ j t = 0) ∧
+    eig t (1 : k) = piece W (fun j => G.χ j t ≠ 0) ∧ IsCompl (eig t (0 : k)) (eig t (1 : k)) :=
+  identify_of_binary G s (binary G ht)
+
+include ht s dim in
+theorem sizes : IsCompl (eig t (0 : k)) (eig t (1 : k)) ∧
+    finrank k (eig t (0 : k)) = 27 ∧ finrank k (eig t (1 : k)) = 32 :=
+  sizes_of_binary G s dim (binary G ht)
 
 end LieCharTwo.SpecialSizes
