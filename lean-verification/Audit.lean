@@ -2894,3 +2894,13 @@ import LieCharTwo
 #print axioms LieCharTwo.CharacterNormalize.covers
 #print axioms LieCharTwo.CharacterNormalize.reduce
 #print axioms LieCharTwo.CharacterNormalize.normalize
+#print axioms LieCharTwo.NormalAction.square
+#print axioms LieCharTwo.NormalAction.normalized
+#print axioms LieCharTwo.NormalAction.obtain_normal
+#print axioms LieCharTwo.NormalAction.irreducible
+#print axioms LieCharTwo.SpinReduction.normalized
+#print axioms LieCharTwo.SpinReduction.unique
+#print axioms LieCharTwo.Note205.input
+#print axioms LieCharTwo.Note205.unique
+#print axioms LieCharTwo.Note205.classify
+#print axioms LieCharTwo.Note205.note

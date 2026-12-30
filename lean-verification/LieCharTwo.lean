@@ -383,3 +383,6 @@ import LieCharTwo.TablePlane
 import LieCharTwo.TableDiagram
 import LieCharTwo.CharacterOrbit
 import LieCharTwo.CharacterNormalize
+import LieCharTwo.NormalAction
+import LieCharTwo.SpinReduction
+import LieCharTwo.Note205
