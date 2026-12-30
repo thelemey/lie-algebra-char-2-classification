@@ -9,10 +9,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: lean-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-
 defaults:
   run:
     working-directory: lean-verification
@@ -22,7 +18,10 @@ jobs:
   lean:
     name: Lake build and axiom audit
     runs-on: ubuntu-24.04
-    timeout-minutes: 90
+    concurrency:
+      group: lake-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    timeout-minutes: 100
     env:
       LEAN_NUM_THREADS: '2'
     steps:
@@ -38,13 +37,32 @@ jobs:
           key: lean-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-verification/lean-toolchain', 'lean-verification/lake-manifest.json', 'lean-verification/lakefile.toml') }}-${{ github.sha }}
           restore-keys: |
             lean-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-verification/lean-toolchain', 'lean-verification/lake-manifest.json', 'lean-verification/lakefile.toml') }}-
-      - uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1
+      - name: Install Lean and fetch the pinned Mathlib cache
+        uses: leanprover/lean-action@841eaf6e2f0625d0822542fb7d8c2ebde453927c # v1
         with:
           lake-package-directory: lean-verification
           auto-config: 'false'
           use-github-cache: 'false'
           use-mathlib-cache: 'true'
-          build: 'true'
+          build: 'false'
+      # Limit simultaneous cold imports of Mathlib. Lake reuses these targets
+      # in the final build and still checks the entire default library.
+      - name: Pencils and Fano plane (206)
+        run: lake build LieCharTwo.PencilAction LieCharTwo.PencilLabels
+      - name: Packed matrices and the 59-dimensional spectrum (257)
+        run: lake build LieCharTwo.SixSpectrum
+      - name: Toral rank and the criterion for simplicity
+        run: lake build LieCharTwo.WeightIdeals
+      - name: Absolute rank two (22–26)
+        run: lake build LieCharTwo.ClassificationTwo
+      - name: Chains, profiles and counting
+        run: lake build LieCharTwo.ChainClassification LieCharTwo.SemiModels LieCharTwo.PairCount
+      - name: Bracket forms and finite certificates
+        run: |
+          lake build LieCharTwo.GlobalForm LieCharTwo.BivectorAction LieCharTwo.TenRecognition
+          lake build LieCharTwo.CentreMinor LieCharTwo.SquareConstraints LieCharTwo.SixFiltration
+      - name: Complete library including all remaining modules
+        run: lake build
       - name: Validate every entry in Audit.lean
         run: python3 ci.py audit
       - name: Typecheck statements of open targets separately
