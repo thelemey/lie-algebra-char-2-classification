@@ -237,3 +237,4 @@ import LieCharTwo.ModelJacobi59C
 import LieCharTwo.ModelJacobi59D
 import LieCharTwo.ModelJacobi59E
 import LieCharTwo.ModelJacobi59F
+import LieCharTwo.TorusFrame

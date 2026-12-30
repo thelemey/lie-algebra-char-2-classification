@@ -2089,3 +2089,17 @@ import LieCharTwo
 #print axioms LieCharTwo.ModelJacobi59F.row56
 #print axioms LieCharTwo.ModelJacobi59F.row57
 #print axioms LieCharTwo.ModelJacobi59F.row58
+#print axioms LieCharTwo.TorusFrame.nz
+#print axioms LieCharTwo.TorusFrame.inj
+#print axioms LieCharTwo.TorusFrame.labels
+#print axioms LieCharTwo.TorusFrame.axis
+#print axioms LieCharTwo.TorusFrame.independent
+#print axioms LieCharTwo.TorusFrame.tor_mem
+#print axioms LieCharTwo.TorusFrame.root_mem
+#print axioms LieCharTwo.TorusFrame.bound
+#print axioms LieCharTwo.TorusFrame.H
+#print axioms LieCharTwo.TorusFrame.X
+#print axioms LieCharTwo.TorusFrame.dim
+#print axioms LieCharTwo.TorusFrame.full
+#print axioms LieCharTwo.TorusFrame.faithful
+#print axioms LieCharTwo.TorusFrame.frame
