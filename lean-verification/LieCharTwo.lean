@@ -92,3 +92,4 @@ import LieCharTwo.SquareConstraints
 import LieCharTwo.GradedExtension
 import LieCharTwo.SixAction
 import LieCharTwo.SixFiltration
+import LieCharTwo.GeneralRank

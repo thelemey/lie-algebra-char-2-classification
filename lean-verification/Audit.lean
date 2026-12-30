@@ -1090,3 +1090,17 @@ import LieCharTwo
 #print axioms LieCharTwo.SixFiltration.dimensions
 #print axioms LieCharTwo.SixFiltration.normalize_plane
 #print axioms LieCharTwo.SixFiltration.normalize_derived
+#print axioms LieCharTwo.GeneralRank.bracket
+#print axioms LieCharTwo.GeneralRank.squared
+#print axioms LieCharTwo.GeneralRank.polynomial
+#print axioms LieCharTwo.GeneralRank.power_curve
+#print axioms LieCharTwo.GeneralRank.powers_mem
+#print axioms LieCharTwo.GeneralRank.commute
+#print axioms LieCharTwo.GeneralRank.line
+#print axioms LieCharTwo.GeneralRank.distinct
+#print axioms LieCharTwo.GeneralRank.cyclic
+#print axioms LieCharTwo.GeneralRank.regular
+#print axioms LieCharTwo.GeneralRank.upper
+#print axioms LieCharTwo.GeneralRank.maximal
+#print axioms LieCharTwo.GeneralRank.le_centralizer
+#print axioms LieCharTwo.GeneralRank.of_finrank_le
