@@ -222,3 +222,6 @@ import LieCharTwo.Note211
 import LieCharTwo.SparseEight
 import LieCharTwo.ModelData59
 import LieCharTwo.ModelJacobi59
+import LieCharTwo.BasisJacobi
+import LieCharTwo.SparseLie
+import LieCharTwo.ModelLie59
