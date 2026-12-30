@@ -2358,3 +2358,7 @@ import LieCharTwo
 #print axioms LieCharTwo.TwoNormal.origin
 #print axioms LieCharTwo.TwoNormal.reduce
 #print axioms LieCharTwo.TwoNormal.erase
+#print axioms LieCharTwo.MatrixRatio.initial
+#print axioms LieCharTwo.MatrixRatio.measure
+#print axioms LieCharTwo.MatrixRatio.ratio
+#print axioms LieCharTwo.MatrixRatio.axis

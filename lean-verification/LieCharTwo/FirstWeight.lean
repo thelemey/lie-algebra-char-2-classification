@@ -1,5 +1,7 @@
 import LieCharTwo.FourCycle
-import LieCharTwo.FilteredLayers
+import LieCharTwo.OddFiltration
+import LieCharTwo.FilteredAction
+import LieCharTwo.FilteredTorus
 import LieCharTwo.GradedForm
 
 namespace LieCharTwo.FirstWeight

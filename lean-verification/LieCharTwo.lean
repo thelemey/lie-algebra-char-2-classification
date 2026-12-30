@@ -289,3 +289,4 @@ import LieCharTwo.TwoBlocks
 import LieCharTwo.MatrixGauge
 import LieCharTwo.TwoChange
 import LieCharTwo.TwoNormal
+import LieCharTwo.MatrixRatio

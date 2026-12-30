@@ -1,5 +1,7 @@
 import LieCharTwo.GradedLabels
-import LieCharTwo.FilteredLayers
+import LieCharTwo.OddFiltration
+import LieCharTwo.FilteredAction
+import LieCharTwo.FilteredTorus
 
 namespace LieCharTwo.FourShift
 

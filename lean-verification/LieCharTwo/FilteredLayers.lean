@@ -35,17 +35,19 @@ theorem top : Faithful P A :=
 theorem six : ExactAt P A (unary (W 0) A) (binary (W 0) A) 6 :=
   exact_six (top G p) _ _
 
-variable {B : C2 k L} (b : Law (W 0) A B) (h : two P 1 (B-A))
+set_option maxHeartbeats 1800000
+set_option maxRecDepth 4096
 
-include b h in
-theorem first : B-A ∈ binary (W 0) A ∧ two P 2 (B-A) ∧ three P 3 (d2 A (B-A)) :=
-  FilteredCriterion.first (FilteredAction.law (W 0)) b (order G p) h p.data.torus.1 (parity G p)
+theorem first {B : C2 k L} (b : Law (W 0) A B) (h : two P 1 (B-A)) : B-A ∈ binary (W 0) A ∧ two P 2 (B-A) ∧ three P 3 (d2 A (B-A)) :=
+  FilteredCriterion.first (p := P) (A := A) (B := B) (t := t) (T := W 0)
+    (D := fun x => A x) (FilteredAction.law (W 0)) b (order G p) h p.data.torus.1 (parity G p)
 
-include b h in
-theorem comparison (four : ExactAt P A (unary (W 0) A) (binary (W 0) A) 4)
+theorem comparison {B : C2 k L} (b : Law (W 0) A B) (h : two P 1 (B-A))
+    (four : ExactAt P A (unary (W 0) A) (binary (W 0) A) 4)
     (match2 : ∃ f ∈ unary (W 0) A, one P 2 f ∧ two P 3 (B-A + d1 A f)) :
     ∃ U : L ≃ₗ[k] L, (∀ t ∈ W 0, U t = t) ∧ ∀ x y, U ⁅x,y⁆ = B (U x) (U y) :=
-  FilteredCriterion.comparison (FilteredAction.law (W 0)) b (order G p) h
+  FilteredCriterion.comparison (p := P) (A := A) (B := B) (t := t) (T := W 0)
+    (D := fun x => A x) (FilteredAction.law (W 0)) b (order G p) h
     p.data.torus.1 (parity G p) (top G p) four match2
 
 end LieCharTwo.FilteredLayers

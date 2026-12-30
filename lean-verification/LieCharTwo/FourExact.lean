@@ -1,7 +1,10 @@
+import LieCharTwo.FilteredLayers
 import LieCharTwo.FourGauge
 import LieCharTwo.FourValues
 
 namespace LieCharTwo.FourExact
+
+set_option maxHeartbeats 1800000
 
 open Module LinearMap FanoDirections PencilTable PencilSwitch PencilTwist SpecialForms SpecialRanks OddNeighbors SpecialSizes WeightBlocks OddLayers OddGlobal OddProducts OddRelations OddMoves OddTransport OddAtlas OddShifts OddMatrices GradedPair GradedForm OddFiltration FilteredOrder FilteredTorus Corrections RelativeMaps FourShift FourValues FilteredLift
 
