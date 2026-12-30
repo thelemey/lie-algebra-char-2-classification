@@ -1551,3 +1551,14 @@ import LieCharTwo
 #print axioms LieCharTwo.CentralPath.transfer_center
 #print axioms LieCharTwo.CentralPath.direction
 #print axioms LieCharTwo.CentralPath.gain
+#print axioms LieCharTwo.CentralGenerated.proportional
+#print axioms LieCharTwo.CentralGenerated.relation
+#print axioms LieCharTwo.CentralGenerated.start
+#print axioms LieCharTwo.Note208.unit
+#print axioms LieCharTwo.Note208.propagate
+#print axioms LieCharTwo.Note208.active
+#print axioms LieCharTwo.Note208.result
+#print axioms LieCharTwo.Note208.total
+#print axioms LieCharTwo.Note208.maximize
+#print axioms LieCharTwo.Note208.at_max
+#print axioms LieCharTwo.Note208.note

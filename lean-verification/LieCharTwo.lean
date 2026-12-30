@@ -150,3 +150,5 @@ import LieCharTwo.CentralRadical
 import LieCharTwo.CentralLocal
 import LieCharTwo.CentralRank
 import LieCharTwo.CentralPath
+import LieCharTwo.CentralGenerated
+import LieCharTwo.Note208
