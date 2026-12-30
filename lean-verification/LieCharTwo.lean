@@ -160,3 +160,4 @@ import LieCharTwo.SpecialPencil
 import LieCharTwo.SpinNonzero
 import LieCharTwo.SpecialRanks
 import LieCharTwo.SpecialBinary
+import LieCharTwo.SpecialSection

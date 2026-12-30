@@ -1622,3 +1622,11 @@ import LieCharTwo
 #print axioms LieCharTwo.SpecialBinary.binary
 #print axioms LieCharTwo.SpecialBinary.separate
 #print axioms LieCharTwo.SpecialBinary.result
+#print axioms LieCharTwo.SpecialSection.other
+#print axioms LieCharTwo.SpecialSection.conjugate
+#print axioms LieCharTwo.SpecialSection.intertwine
+#print axioms LieCharTwo.SpecialSection.central
+#print axioms LieCharTwo.SpecialSection.split
+#print axioms LieCharTwo.SpecialSection.test
+#print axioms LieCharTwo.SpecialSection.one
+#print axioms LieCharTwo.SpecialSection.ranks
