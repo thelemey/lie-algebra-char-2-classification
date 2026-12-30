@@ -185,3 +185,5 @@ import LieCharTwo.SpinLift
 import LieCharTwo.OddNeighbors
 import LieCharTwo.OddAction
 import LieCharTwo.OddRigid
+import LieCharTwo.OddLine
+import LieCharTwo.OddStabilizer
