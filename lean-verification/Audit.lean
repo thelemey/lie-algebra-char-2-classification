@@ -1728,3 +1728,11 @@ import LieCharTwo
 #print axioms LieCharTwo.SpecialFactor.radical
 #print axioms LieCharTwo.SpecialFactor.simple
 #print axioms LieCharTwo.SpecialFactor.sl_three
+#print axioms LieCharTwo.SpecialPoint.exists_rule
+#print axioms LieCharTwo.PlaneRegular.dim
+#print axioms LieCharTwo.PlaneRegular.quotient
+#print axioms LieCharTwo.PlaneRegular.plane
+#print axioms LieCharTwo.PlaneRegular.toroidal
+#print axioms LieCharTwo.PlaneRegular.outside
+#print axioms LieCharTwo.Note209.outside
+#print axioms LieCharTwo.Note209.note

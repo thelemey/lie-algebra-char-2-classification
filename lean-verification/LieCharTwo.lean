@@ -177,3 +177,5 @@ import LieCharTwo.PlaneRows
 import LieCharTwo.PlaneEven
 import LieCharTwo.PlaneRadical
 import LieCharTwo.SpecialFactor
+import LieCharTwo.PlaneRegular
+import LieCharTwo.Note209

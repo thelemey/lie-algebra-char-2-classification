@@ -49,9 +49,11 @@ theorem data {t : L} (ht : Torus (SpecialGrading.move b s) i (SpecialPencil.op h
   exact SpecialSection.test h p s v res hi b kill g (SpecialSection.split h p s v res hi b kill g).1
 
 include s h hi in
-theorem exists_data (dim : finrank k (W 0) = 3) (gen : CentralGenerated.Generated W) :
+theorem exists_rule (dim : finrank k (W 0) = 3) (gen : CentralGenerated.Generated W) :
     ∃ (V : I → Submodule k L) (U : Grading V) (N : ∀ j, End k (V j)) (d : I → I → k) (t : L),
       U.sqr = G.sqr ∧ DirectSum.IsInternal V ∧ finrank k (V 0) = 3 ∧ SpecialForms.Data U i N d t ∧
+      (∀ {a b c : I} (e : a+b = c) (x : V a) (y : V b),
+        N c (SpecialRanks.mul U e x y) = SpecialRanks.mul U e (N a x) y + SpecialRanks.mul U e x (N b y)) ∧
       finrank k (LinearMap.range (N i)) = 4 ∧ ∀ x ∈ LinearMap.range (N i), U.sqr x = 0 := by
   obtain ⟨Y,F,a,q,e,u,d,_,r⟩ := Note208.note G h s dim gen
   obtain ⟨w,z⟩ := SpecialDerivation.choose a q r hi
@@ -61,8 +63,18 @@ theorem exists_data (dim : finrank k (W 0) = 3) (gen : CentralGenerated.Generate
   obtain ⟨l,g⟩ := PencilPropagation.basis _ _ ij
   have m := SpecialSection.central a q u w r hi c z g
   obtain ⟨x,hx,_⟩ := SpecialTorus.exists_unique _ t
-  exact ⟨_,SpecialGrading.move c u,SpecialPencil.op a q u w r hi c,label a q w c,x,e,SpecialGrading.internal c u,
-    (SpecialGrading.iso c u 0).finrank_eq.symm.trans d,data a q u w r hi c z hx,m⟩
+  refine ⟨_,SpecialGrading.move c u,SpecialPencil.op a q u w r hi c,label a q w c,x,e,SpecialGrading.internal c u,
+    (SpecialGrading.iso c u 0).finrank_eq.symm.trans d,data a q u w r hi c z hx,?_,m⟩
+  intro j l r e x y
+  exact Subtype.ext (SpecialDerivation.leibniz a q u w x y)
+
+include s h hi in
+theorem exists_data (dim : finrank k (W 0) = 3) (gen : CentralGenerated.Generated W) :
+    ∃ (V : I → Submodule k L) (U : Grading V) (N : ∀ j, End k (V j)) (d : I → I → k) (t : L),
+      U.sqr = G.sqr ∧ DirectSum.IsInternal V ∧ finrank k (V 0) = 3 ∧ SpecialForms.Data U i N d t ∧
+      finrank k (LinearMap.range (N i)) = 4 ∧ ∀ x ∈ LinearMap.range (N i), U.sqr x = 0 := by
+  obtain ⟨V,U,N,d,t,e,u,m,a,_,r⟩ := exists_rule h s hi dim gen
+  exact ⟨V,U,N,d,t,e,u,m,a,r⟩
 
 include s h hi in
 /-- At every prescribed nonzero index we obtain a toroidal element distinguishing
