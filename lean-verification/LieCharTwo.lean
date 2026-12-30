@@ -323,3 +323,9 @@ import LieCharTwo.TableMap
 import LieCharTwo.TableSpan
 import LieCharTwo.TableLayers
 import LieCharTwo.TableQuadratic
+import LieCharTwo.TableShifts
+import LieCharTwo.TablePairs
+import LieCharTwo.TableAction
+import LieCharTwo.TableEdges
+import LieCharTwo.TableCompare
+import LieCharTwo.Note213

@@ -59,7 +59,7 @@ theorem Data.parity (a : I) : Q.G.χ (d.σ a) Q.t = P.G.χ a P.t := by
 theorem Data.value (a : I) : Q.G.χ (d.σ a) Q.w = P.G.χ a P.w := by
   rw [← d.w]; exact d.wt a ⟨_,P.T.label.tor⟩
 
-def Data.even (j : P.even) : Q.even :=
+abbrev Data.even (j : P.even) : Q.even :=
   ⟨d.σ j.val,fun h => j.property.1 (d.σ.injective (h.trans (map_zero d.σ).symm)),(d.parity _).trans j.property.2⟩
 
 theorem Data.odd {a : I} (h : P.G.χ a P.t = 1) : Q.G.χ (d.σ a) Q.t = 1 := (d.parity a).trans h
