@@ -1285,3 +1285,12 @@ import LieCharTwo
 #print axioms LieCharTwo.PencilVolume.change_Z
 #print axioms LieCharTwo.PencilVolume.plane
 #print axioms LieCharTwo.PencilVolume.independent
+#print axioms LieCharTwo.PencilObstruction.commute
+#print axioms LieCharTwo.PencilObstruction.scalar
+#print axioms LieCharTwo.PencilObstruction.match_scalars
+#print axioms LieCharTwo.PencilObstruction.product
+#print axioms LieCharTwo.PencilObstruction.transport
+#print axioms LieCharTwo.PencilObstruction.twice
+#print axioms LieCharTwo.PencilObstruction.ratio
+#print axioms LieCharTwo.PencilObstruction.contradiction
+#print axioms LieCharTwo.PencilObstruction.exclude

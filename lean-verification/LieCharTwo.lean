@@ -114,3 +114,4 @@ import LieCharTwo.PencilBeta
 import LieCharTwo.PencilTransition
 import LieCharTwo.PencilNormal
 import LieCharTwo.PencilVolume
+import LieCharTwo.PencilObstruction
