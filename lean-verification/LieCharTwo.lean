@@ -82,3 +82,4 @@ import LieCharTwo.IntrinsicRank
 import LieCharTwo.MarkedCount
 import LieCharTwo.EightEquation
 import LieCharTwo.PairMinor
+import LieCharTwo.PairFlags

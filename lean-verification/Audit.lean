@@ -967,3 +967,14 @@ import LieCharTwo
 #print axioms LieCharTwo.PairMinor.left_inverse
 #print axioms LieCharTwo.PairMinor.rank_minor
 #print axioms LieCharTwo.PairMinor.lower
+#print axioms LieCharTwo.PairFlags.entry
+#print axioms LieCharTwo.PairFlags.profile_eq
+#print axioms LieCharTwo.PairFlags.rectangle
+#print axioms LieCharTwo.PairFlags.difference
+#print axioms LieCharTwo.PairFlags.equal_lengths
+#print axioms LieCharTwo.PairFlags.distinct_lengths
+#print axioms LieCharTwo.PairFlags.singleton_step
+#print axioms LieCharTwo.PairFlags.singles
+#print axioms LieCharTwo.PairFlags.recover
+#print axioms LieCharTwo.PairFlags.groups_count
+#print axioms LieCharTwo.PairFlags.complete
