@@ -1,0 +1,73 @@
+% !TeX program = xelatex
+% Сборка xelatex, два запуска. Внешние таблицы не нужны.
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=23mm,top=24mm,bottom=24mm,headheight=16pt]{geometry}
+\usepackage{fontspec,amsmath,amssymb,mathtools,booktabs,array,longtable,fancyhdr,xcolor,hyperref}
+\IfFontExistsTF{Liberation Serif}{\setmainfont{Liberation Serif}}{\setmainfont{DejaVu Serif}}
+\IfFontExistsTF{IBM Plex Sans}{\setsansfont{IBM Plex Sans}}{\setsansfont{DejaVu Sans}}
+\setmonofont{DejaVu Sans Mono}[Scale=0.82]
+\definecolor{bluegreen}{HTML}{02625C}
+\definecolor{navy}{HTML}{163240}
+\hypersetup{colorlinks=true,urlcolor=bluegreen,linkcolor=bluegreen,bookmarksopen=true}
+\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{5em}
+\rightskip=0pt plus 2em\relax\raggedbottom
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{bluegreen}\bfseries АЛГЕБРЫ ЛИ\enspace / \enspace ХАРАКТЕРИСТИКА 2}
+\fancyhead[R]{\small\sffamily\color{navy}Исследовательская записка 259}
+\fancyfoot[L]{\small\sffamily\color{navy}30 декабря 2026 г.\enspace •\enspace Для проверки}
+\fancyfoot[R]{\sffamily\color{bluegreen}\bfseries\thepage}
+\newcommand{\tightlist}{\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}}
+\newcommand{\real}[1]{#1}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2ex}{1ex}{\sffamily\LARGE\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-1.6ex}{0.7ex}{\sffamily\large\bfseries\color{bluegreen}}}
+\makeatother
+\setcounter{secnumdepth}{-1}
+\begin{document}
+\color{navy}
+\section{259. Второе уравнение для квадратов центрального расширения}\label{ux432ux442ux43eux440ux43eux435-ux443ux440ux430ux432ux43dux435ux43dux438ux435-ux434ux43bux44f-ux43aux432ux430ux434ux440ux430ux442ux43eux432-ux446ux435ux43dux442ux440ux430ux43bux44cux43dux43eux433ux43e-ux440ux430ux441ux448ux438ux440ux435ux43dux438ux44f}
+
+В характеристике 2 сохраняем условия и обозначения \href{https://github.com/thelemey/lie-algebra-char-2-classification/blob/main/classification-process/256-eight-squares.md}{256}. Здесь \(p=\dim[X_i,X_i]=3\). Фиксируем координату \(z\) центра 60-мерного сечения \(F\) так, чтобы \(z^{[2]}=z\). На 64-мерном внешнем модуле \(z\) действует как единица. Для расщепления над \(G=F/kz\) пишем \[
+ [s(x),s(y)]=s([x,y])+c(x,y)z,\qquad
+ s(x)^{[2]}=s(x^{[2]})+Q(x)z .
+\] Поляризация \(Q\) есть \(c\). Условия ниже необходимы для сечения полной таблицы. Одного существования представления без смешанных скобок для применения 256 недостаточно.
+
+\subsection{1. Два уравнения без выбора подъёма}\label{ux434ux432ux430-ux443ux440ux430ux432ux43dux435ux43dux438ux44f-ux431ux435ux437-ux432ux44bux431ux43eux440ux430-ux43fux43eux434ux44aux451ux43cux430}
+
+На весе \(X_i\) хорошего тора фактора используем независимые \(i,j,k_0\) и обозначения 256. В координатах этих трёх весов \(h=(0,1,d)\), \(t_1=(0,0,1)\). Для \(u\in X_i\) имеем \[
+ q(u)=j(u^{[2]}),\qquad u^{[2]}=q(u)h^{[2]}+P(u)t_1 .
+\] Пусть \(B\) есть поляризация \(q\) и \[
+ B^{-1}B_i^{k_0}=dI+N,\qquad
+ A=B^{-1}(c|_{X_i})=e_0 I+M_0 .
+\] Положим \(a(u)=c(t_0,u)\) при \(i(t_0)=1\). Функционал \(a\) здесь относится к подъёму весовых векторов. Он не обозначает компоненту коцикла из 258.
+
+\textbf{Предложение.} Предположим \(B(M_0 x,Nx)=0\) для всех \(x\) в этом весе. Определим \[
+ \Phi(u)=Q(u)+q(u) Q(h)+P(u) Q(t_1)+a(u)^2+e_0^2q(u).
+\] Тогда оставшиеся два условия на квадраты из формул (3) записки 256, при уже известном \(P(Nx)=0\), эквивалентны \[
+ \boxed{\Phi(Nx)=P(M_0x),\qquad \Phi(M_0x)=0 .} \tag{1}
+\] Первое равенство есть формула (5) записки 256. Второе использует условие \(R(Mx)=0\) ещё раз. Оба линейны по неизвестным значениям \(Q\) на базисе при фиксированном \(c\).
+
+\textbf{Доказательство.} Пусть \(l\) задаёт подъём тора, \(l(v)^2+l(v^{[2]})=Q(v)\), \(\lambda=l(t_1)\). По (2) записки 256 имеем \(M=M_0+\lambda N\) и \(e=e_0+l(h)\). Поэтому \[
+ \begin{aligned}
+ R(u)&=Q(u)+a(u)^2+l(u^{[2]})+e^2q(u)\\
+     &=\Phi(u)+\lambda^2 P(u).
+ \end{aligned} \tag{2}
+\] В последнем равенстве использовано \(Q(t_1)=\lambda^2+\lambda\).
+
+Операторы \(M_0,N\) самосопряжены для \(B\), коммутируют и имеют нулевые квадраты. На паре \(M_0x,Nx\) исчезают \(B\), \(B(N-,-)\) и \(B(M_0-,-)\). Для первой формы это наше условие, для остальных достаточно перенести один оператор на другой вход. Поэтому на этой паре исчезают поляризации \(P\) и \(R\).
+
+Раскрывая \((R+P)((M+N)x)=0\) с учётом \(P(Nx)=0\) и \(R(Mx)=0\), получаем \(R(Nx)=P(M_0x)\). По (2) это первое равенство (1). Далее \[
+ R(Mx)=R(M_0x)+\lambda^2R(Nx)
+       =\Phi(M_0x)+\lambda^2\big(P(M_0x)+R(Nx)\big).
+\] Скобка исчезает, откуда второе равенство. Все преобразования обратимы. В частности, после наложения (1) условия выполнены при каждом допустимом подъёме.
+
+\subsection{2. Направления оставшейся свободы}\label{ux43dux430ux43fux440ux430ux432ux43bux435ux43dux438ux44f-ux43eux441ux442ux430ux432ux448ux435ux439ux441ux44f-ux441ux432ux43eux431ux43eux434ux44b}
+
+Пусть \(Q\) и \(Q'\) отвечают одному \(c\) и удовлетворяют (1). Тогда \(Q+Q'=f^2\) для некоторой линейной формы \(f\) на \(G\). Вычитая равенства, получаем \[
+ f\big(u+\sqrt{q(u)}\,h+\sqrt{P(u)}\,t_1\big)=0,\qquad
+ u\in\operatorname{im}N\ \text{или}\ u\in\operatorname{im}M_0 . \tag{3}
+\] Векторы под знаком \(f\) имеют нулевой ограниченный квадрат в \(G\). Действительно, \(h,t_1\) коммутируют с \(u\) и друг с другом. В каждой из двух серий вектор в (3) линейно зависит от \(u\), так как поляризации \(q,P\) исчезают на каждом из двух образов по самосопряжённости, коммутированию и нулевым квадратам.
+
+Следовательно, для фиксированного класса с фиксированным представителем и масштабом размерность однородной свободы в системе (1) в точности равна коразмерности оболочки двух серий (3) по выбранным торам и весам. Первая серия дала оценку восемь в 256. Вторая зависит от коцикла. Утверждение о размерности относится к линейной системе, существование совместимых скобок из него не следует.
+
+\end{document}
