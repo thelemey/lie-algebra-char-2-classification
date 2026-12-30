@@ -388,3 +388,7 @@ import LieCharTwo.SpinReduction
 import LieCharTwo.Note205
 import LieCharTwo.FrameDimension
 import LieCharTwo.FullEightClassification
+import LieCharTwo.DirectionRank
+import LieCharTwo.DirectionPlane
+import LieCharTwo.DirectionLift
+import LieCharTwo.DirectionGlue

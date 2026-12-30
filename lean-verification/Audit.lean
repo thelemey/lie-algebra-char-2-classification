@@ -2913,3 +2913,17 @@ import LieCharTwo
 #print axioms LieCharTwo.FullEightClassification.classify
 #print axioms LieCharTwo.FullEightClassification.rows
 #print axioms LieCharTwo.FullEightClassification.note
+#print axioms LieCharTwo.DirectionRank.realize
+#print axioms LieCharTwo.DirectionRank.even
+#print axioms LieCharTwo.DirectionRank.rank
+#print axioms LieCharTwo.DirectionPlane.independent
+#print axioms LieCharTwo.DirectionPlane.contain
+#print axioms LieCharTwo.DirectionPlane.three
+#print axioms LieCharTwo.DirectionPlane.two
+#print axioms LieCharTwo.DirectionLift.isolate
+#print axioms LieCharTwo.DirectionLift.equal
+#print axioms LieCharTwo.DirectionGlue.nonzero
+#print axioms LieCharTwo.DirectionGlue.span
+#print axioms LieCharTwo.DirectionGlue.symmetry
+#print axioms LieCharTwo.DirectionGlue.add
+#print axioms LieCharTwo.DirectionGlue.even
