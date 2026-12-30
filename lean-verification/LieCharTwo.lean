@@ -192,3 +192,4 @@ import LieCharTwo.WeightBlocks
 import LieCharTwo.OddLayers
 import LieCharTwo.OddGlobal
 import LieCharTwo.OddProducts
+import LieCharTwo.OddRelations

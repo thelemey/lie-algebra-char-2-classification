@@ -1813,3 +1813,16 @@ import LieCharTwo
 #print axioms LieCharTwo.OddProducts.span
 #print axioms LieCharTwo.OddProducts.generate
 #print axioms LieCharTwo.OddProducts.onto
+#print axioms LieCharTwo.OddRelations.grade
+#print axioms LieCharTwo.OddRelations.ss
+#print axioms LieCharTwo.OddRelations.so
+#print axioms LieCharTwo.OddRelations.oo
+#print axioms LieCharTwo.OddRelations.yy
+#print axioms LieCharTwo.OddRelations.yu
+#print axioms LieCharTwo.OddRelations.us
+#print axioms LieCharTwo.OddRelations.uu
+#print axioms LieCharTwo.OddRelations.weight
+#print axioms LieCharTwo.OddRelations.ideal
+#print axioms LieCharTwo.OddRelations.derived
+#print axioms LieCharTwo.OddRelations.perfect
+#print axioms LieCharTwo.OddRelations.odd_square
