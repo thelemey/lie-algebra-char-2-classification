@@ -2460,3 +2460,16 @@ import LieCharTwo
 #print axioms LieCharTwo.MarkedFour.matrix
 #print axioms LieCharTwo.TableMark.diagonal
 #print axioms LieCharTwo.TableMark.mark
+#print axioms LieCharTwo.TableLabels.columns_eq
+#print axioms LieCharTwo.TableLabels.invert
+#print axioms LieCharTwo.TableLabels.match_labels
+#print axioms LieCharTwo.TableLabels.chart
+#print axioms LieCharTwo.MarkedTable.exists_mark
+#print axioms LieCharTwo.MarkedTable.free
+#print axioms LieCharTwo.MarkedTable.chart
+#print axioms LieCharTwo.MarkedTable.parameter
+#print axioms LieCharTwo.MarkedTable.marked
+#print axioms LieCharTwo.TableMatch.make
+#print axioms LieCharTwo.TableMatch.Data.parity
+#print axioms LieCharTwo.TableMatch.Data.value
+#print axioms LieCharTwo.TableMatch.Data.odd

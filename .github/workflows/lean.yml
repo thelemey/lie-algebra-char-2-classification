@@ -45,7 +45,7 @@ jobs:
       # Compile each source unchanged with the pinned compiler. No shared
       # project cache, no flattened files, no unchecked cross-module imports.
       - name: Pencil identities (207) and filtered corrections (213)
-        run: lake env python3 ci.py build LieCharTwo.PencilEvaluations LieCharTwo.PencilImage LieCharTwo.PencilPolarization LieCharTwo.FourExact LieCharTwo.TableMark
+        run: lake env python3 ci.py build LieCharTwo.PencilEvaluations LieCharTwo.PencilImage LieCharTwo.PencilPolarization LieCharTwo.FourExact LieCharTwo.TableMatch
       - name: Corrected model of dimension 59 (212)
         run: lake env python3 ci.py build LieCharTwo.ModelPlanes59
       - name: Pencils, special torus and odd weights (206–211)

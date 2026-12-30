@@ -311,3 +311,6 @@ import LieCharTwo.MatchForms
 import LieCharTwo.TransportEnd
 import LieCharTwo.MarkedFour
 import LieCharTwo.TableMark
+import LieCharTwo.TableLabels
+import LieCharTwo.MarkedTable
+import LieCharTwo.TableMatch
