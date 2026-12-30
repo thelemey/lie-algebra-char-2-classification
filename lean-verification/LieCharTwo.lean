@@ -110,3 +110,4 @@ import LieCharTwo.PencilPropagation
 import LieCharTwo.PencilTable
 import LieCharTwo.PencilChains
 import LieCharTwo.PencilPart
+import LieCharTwo.PencilBeta

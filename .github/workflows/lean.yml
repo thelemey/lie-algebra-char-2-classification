@@ -20,10 +20,10 @@ jobs:
     runs-on: ubuntu-24.04
     concurrency:
       group: lean-${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
-      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+      cancel-in-progress: true
     timeout-minutes: 100
     env:
-      LEAN_NUM_THREADS: '2'
+      LEAN_NUM_THREADS: '1'
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -50,7 +50,8 @@ jobs:
       - name: Pencils, Fano plane and Jordan chains (206–207)
         timeout-minutes: 12
         run: |
-          lake build LieCharTwo.PencilPart
+          lake build LieCharTwo.PencilPlanes
+          lake build LieCharTwo.PencilPart LieCharTwo.PencilBeta
       - name: Packed matrices and the 59-dimensional spectrum (257)
         timeout-minutes: 12
         run: |
@@ -68,7 +69,10 @@ jobs:
           lake build LieCharTwo.Centralizer LieCharTwo.Models
       - name: Switching and multiplicity
         timeout-minutes: 15
-        run: lake build LieCharTwo.Multiplicity
+        run: |
+          df -h .
+          free -h
+          lake build LieCharTwo.Multiplicity
       - name: Restricted envelope
         timeout-minutes: 15
         run: lake build LieCharTwo.Restricted

@@ -1245,3 +1245,6 @@ import LieCharTwo
 #print axioms LieCharTwo.PencilPart.paired
 #print axioms LieCharTwo.PencilPart.nil
 #print axioms LieCharTwo.PencilPart.eight
+#print axioms LieCharTwo.PencilBeta.symmetry
+#print axioms LieCharTwo.PencilBeta.choose_ray
+#print axioms LieCharTwo.PencilBeta.pairing
