@@ -337,3 +337,13 @@ import LieCharTwo.RechartAvoid
 import LieCharTwo.RechartMark
 import LieCharTwo.RechartFamily
 import LieCharTwo.Note214
+import LieCharTwo.SpinData58
+import LieCharTwo.SpinJacobi58A
+import LieCharTwo.SpinJacobi58B
+import LieCharTwo.SpinJacobi58C
+import LieCharTwo.SpinJacobi58D
+import LieCharTwo.SpinJacobi58E
+import LieCharTwo.SpinJacobi58F
+import LieCharTwo.SpinJacobi58
+import LieCharTwo.SpinLie58
+import LieCharTwo.SpinTorus58

@@ -47,13 +47,18 @@ def render():
         v[a-1].append(y)
     assert all(len(block) == 8 for block in v)
 
+    return render_basis(tab, tor, v, [0, 1, 2], [2, 0, 1])
+
+
+def render_basis(tab, tor, v, pivots, order):
     def coordinates(u, w):
         y = bracket(tab, u, w)
         c = {}
-        for j in [2, 0, 1]:
+        for r in order:
+            j = pivots[r]
             if j in y:
-                c[j] = y[j]
-                addto(y, tor[j], c[j])
+                c[r] = y[j]
+                addto(y, tor[r], c[r])
         assert not y
         return c
 
