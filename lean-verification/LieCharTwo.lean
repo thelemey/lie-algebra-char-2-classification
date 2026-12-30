@@ -102,3 +102,5 @@ import LieCharTwo.PencilSpectrum
 import LieCharTwo.PencilAction
 import LieCharTwo.FanoDirections
 import LieCharTwo.PencilLabels
+import LieCharTwo.PencilChange
+import LieCharTwo.PencilTwist
