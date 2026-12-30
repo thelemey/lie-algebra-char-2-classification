@@ -2220,8 +2220,6 @@ import LieCharTwo
 #print axioms LieCharTwo.FourGauge.relative
 #print axioms LieCharTwo.FourGauge.correct
 #print axioms LieCharTwo.FourGauge.raise
-#print axioms LieCharTwo.FourExact.onOdd
-#print axioms LieCharTwo.FourExact.onEven
 #print axioms LieCharTwo.FourExact.remove
 #print axioms LieCharTwo.FourExact.finish
 #print axioms LieCharTwo.FourExact.exact_at
@@ -2394,3 +2392,15 @@ import LieCharTwo
 #print axioms LieCharTwo.TwoResidual.constant
 #print axioms LieCharTwo.TwoResidual.value
 #print axioms LieCharTwo.TwoResidual.erase
+#print axioms LieCharTwo.LayerSpan.onOdd
+#print axioms LieCharTwo.LayerSpan.onEven
+#print axioms LieCharTwo.TwoResult.triple
+#print axioms LieCharTwo.TwoResult.yy
+#print axioms LieCharTwo.TwoResult.odd
+#print axioms LieCharTwo.TwoResult.low
+#print axioms LieCharTwo.TwoResult.raise
+#print axioms LieCharTwo.TwoCheck.onM
+#print axioms LieCharTwo.TwoCheck.ym
+#print axioms LieCharTwo.TwoCheck.yo
+#print axioms LieCharTwo.TwoCheck.lowM
+#print axioms LieCharTwo.TwoCheck.reduced

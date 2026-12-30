@@ -1,3 +1,4 @@
+import LieCharTwo.LayerSpan
 import LieCharTwo.FilteredLayers
 import LieCharTwo.FourGauge
 import LieCharTwo.FourValues
@@ -32,38 +33,7 @@ local notation "P" => flag (laws G p)
 variable {C : C2 k L} (c : FourCycle.Closed (laws G p) (W 0) C)
   (gen : product O O = S)
 
-include h q in
-theorem onOdd (f : End k L) (m : ∀ x ∈ M₁, f x = 0)
-    (n : ∀ a, G.χ a t = 1 → ∀ u, f (V G p q a u) = 0) : ∀ x ∈ O, f x = 0 := by
-  suffices O ≤ ker f from fun x hx => mem_ker.mp (this hx)
-  rw [(identify G p.internal p.data.torus).2.1,SpecialSizes.piece]
-  apply iSup_le
-  intro a x hx
-  have v := OddLayers.val G p a.property
-  obtain ⟨u,g,_⟩ := OddShifts.coordinates G p h q v hx
-  have e := m _ g
-  rw [map_sub,n _ v u,sub_zero] at e
-  exact mem_ker.mpr e
-
-include h q in
-theorem onEven (f : End k L) (m : ∀ x ∈ Y₀, f x = 0)
-    (n : ∀ j, f (low G p q j) = 0) : ∀ x ∈ S, f x = 0 := by
-  suffices S ≤ ker f from fun x hx => mem_ker.mp (this hx)
-  rw [(identify G p.internal p.data.torus).1,SpecialSizes.piece]
-  apply iSup_le
-  rintro ⟨a,ha⟩ x hx
-  change x ∈ W a at hx
-  by_cases z : a = 0
-  · subst a; exact mem_ker.mpr (m x (FourShift.tor G p hx))
-  let j : J G t := ⟨a,z,ha⟩
-  obtain ⟨b,e⟩ := GradedPair.axis G p q j hx
-  have l : low G p q j ∈ W j.val := (W j.val).smul_mem _ (X j).property
-  have g : x - b • low G p q j ∈ Y₀ := by
-    apply (GradedForm.testY G p q j ((W j.val).sub_mem hx ((W j.val).smul_mem _ l))).mpr
-    rw [lie_sub,lie_smul,e,OddShifts.dual G p h q j,sub_self]
-  have d := m _ g
-  rw [map_sub,map_smul,n,smul_zero,sub_zero] at d
-  exact mem_ker.mpr d
+open LayerSpan
 
 set_option maxHeartbeats 600000 in
 include c h q in

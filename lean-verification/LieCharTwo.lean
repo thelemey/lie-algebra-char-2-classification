@@ -296,3 +296,6 @@ import LieCharTwo.TwoEnds
 import LieCharTwo.TwoTrace
 import LieCharTwo.TwoSolve
 import LieCharTwo.TwoResidual
+import LieCharTwo.LayerSpan
+import LieCharTwo.TwoResult
+import LieCharTwo.TwoCheck
