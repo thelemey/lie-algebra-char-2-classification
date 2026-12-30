@@ -36,8 +36,8 @@ theorem exists_atlas [IsAlgClosed k] : Nonempty (Atlas G p X) := by
   let o : J G t := ⟨v.val+w.val,l.1.2.1,by rw [G.add _ p.data.torus.1,v.property.2,w.property.2,zero_add]⟩
   obtain ⟨c,nz,b,sq,comm⟩ := OddMoves.normalize G p h o
   let E := fun j => c j • D G p X j o
-  let T := move v.val w.val (E w) (E v)
-  have z : T 0 = 1 := by simp [T,move]
+  let T := OddTransport.move v.val w.val (E w) (E v)
+  have z : T 0 = 1 := by simp [T,OddTransport.move]
   have a : ∀ (j : J G t) a, G.χ a t = 0 → E j * T a = T (j.val+o.val+a) := by
     intro j a ha
     obtain ⟨x,y⟩ := OddTransport.shift G p v w n (E w) (E v) (sq w) (sq v) (comm w v) ha
