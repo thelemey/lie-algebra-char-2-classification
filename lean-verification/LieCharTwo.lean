@@ -80,3 +80,4 @@ import LieCharTwo.Quadric124
 import LieCharTwo.ActionRank
 import LieCharTwo.IntrinsicRank
 import LieCharTwo.MarkedCount
+import LieCharTwo.EightEquation
