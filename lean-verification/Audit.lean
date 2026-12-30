@@ -2362,3 +2362,9 @@ import LieCharTwo
 #print axioms LieCharTwo.MatrixRatio.measure
 #print axioms LieCharTwo.MatrixRatio.ratio
 #print axioms LieCharTwo.MatrixRatio.axis
+#print axioms LieCharTwo.TwoRatio.shift
+#print axioms LieCharTwo.TwoRatio.base
+#print axioms LieCharTwo.TwoRatio.same
+#print axioms LieCharTwo.TwoRatio.axis
+#print axioms LieCharTwo.TwoRatio.squares
+#print axioms LieCharTwo.TwoRatio.delta
