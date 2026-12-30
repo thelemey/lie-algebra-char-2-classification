@@ -1909,3 +1909,10 @@ import LieCharTwo
 #print axioms LieCharTwo.GradedSix.dual
 #print axioms LieCharTwo.GradedSix.lower
 #print axioms LieCharTwo.GradedSix.kernel
+#print axioms LieCharTwo.GradedAlt.dim
+#print axioms LieCharTwo.GradedAlt.nz
+#print axioms LieCharTwo.GradedAlt.member
+#print axioms LieCharTwo.GradedAlt.kernel
+#print axioms LieCharTwo.GradedAlt.faithful
+#print axioms LieCharTwo.GradedAlt.repeated
+#print axioms LieCharTwo.GradedAlt.alternating
