@@ -959,3 +959,11 @@ import LieCharTwo
 #print axioms LieCharTwo.EightEquation.zero_square
 #print axioms LieCharTwo.EightEquation.zero_unique
 #print axioms LieCharTwo.EightEquation.zero_normalization
+#print axioms LieCharTwo.PairMinor.two
+#print axioms LieCharTwo.PairMinor.val_plus
+#print axioms LieCharTwo.PairMinor.val_times
+#print axioms LieCharTwo.PairMinor.certificate
+#print axioms LieCharTwo.PairMinor.dot_val
+#print axioms LieCharTwo.PairMinor.left_inverse
+#print axioms LieCharTwo.PairMinor.rank_minor
+#print axioms LieCharTwo.PairMinor.lower
