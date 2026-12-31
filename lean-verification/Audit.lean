@@ -3317,3 +3317,12 @@ import LieCharTwo
 #print axioms LieCharTwo.WeightPair.same
 #print axioms LieCharTwo.WeightPair.dual
 #print axioms LieCharTwo.WeightPair.nondeg
+#print axioms LieCharTwo.WeightLines.line
+#print axioms LieCharTwo.WeightLines.shared
+#print axioms LieCharTwo.WeightLines.scale
+#print axioms LieCharTwo.WeightLabel.thin
+#print axioms LieCharTwo.WeightLabel.zero
+#print axioms LieCharTwo.WeightLabel.label
+#print axioms LieCharTwo.WeightLabel.injective
+#print axioms LieCharTwo.WeightLabel.separate
+#print axioms LieCharTwo.WeightLabel.diagonal

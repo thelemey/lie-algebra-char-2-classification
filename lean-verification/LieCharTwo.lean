@@ -478,3 +478,5 @@ import LieCharTwo.WeightAtlas
 import LieCharTwo.WeightShifts
 import LieCharTwo.WeightReading
 import LieCharTwo.WeightPair
+import LieCharTwo.WeightLines
+import LieCharTwo.WeightLabel
