@@ -414,3 +414,6 @@ import LieCharTwo.SwitchOpen
 import LieCharTwo.SwitchDiagonal
 import LieCharTwo.SwitchAxis
 import LieCharTwo.SwitchFrame
+import LieCharTwo.SwitchForms
+import LieCharTwo.SwitchFamily
+import LieCharTwo.SwitchSquare

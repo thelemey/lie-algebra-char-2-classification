@@ -3056,3 +3056,13 @@ import LieCharTwo
 #print axioms LieCharTwo.SwitchFrame.H
 #print axioms LieCharTwo.SwitchFrame.full
 #print axioms LieCharTwo.SwitchFrame.self
+#print axioms LieCharTwo.SwitchForms.mem
+#print axioms LieCharTwo.SwitchForms.bracket
+#print axioms LieCharTwo.SwitchForms.eval
+#print axioms LieCharTwo.SwitchForms.regular
+#print axioms LieCharTwo.SwitchFamily.make
+#print axioms LieCharTwo.SwitchFamily.good
+#print axioms LieCharTwo.SwitchFamily.opens
+#print axioms LieCharTwo.SwitchFamily.generic
+#print axioms LieCharTwo.SwitchSquare.nonzero
+#print axioms LieCharTwo.SwitchSquare.path
