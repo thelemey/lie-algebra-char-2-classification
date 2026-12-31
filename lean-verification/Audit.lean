@@ -3184,3 +3184,13 @@ import LieCharTwo
 #print axioms LieCharTwo.AxisCriterion.reverse
 #print axioms LieCharTwo.AxisPencil.center
 #print axioms LieCharTwo.AxisPencil.all
+#print axioms LieCharTwo.GlobalMaps.lift
+#print axioms LieCharTwo.GlobalMaps.rank
+#print axioms LieCharTwo.GlobalMaps.member
+#print axioms LieCharTwo.GlobalMaps.thin
+#print axioms LieCharTwo.GlobalThin.sub
+#print axioms LieCharTwo.GlobalThin.test
+#print axioms LieCharTwo.GlobalThin.maps
+#print axioms LieCharTwo.GlobalThin.odd
+#print axioms LieCharTwo.GlobalThin.odd_size
+#print axioms LieCharTwo.GlobalThin.even_size

@@ -452,3 +452,5 @@ import LieCharTwo.AxisMap
 import LieCharTwo.AxisSections
 import LieCharTwo.AxisCriterion
 import LieCharTwo.AxisPencil
+import LieCharTwo.GlobalMaps
+import LieCharTwo.GlobalThin
