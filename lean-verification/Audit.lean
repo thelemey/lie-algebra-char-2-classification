@@ -3147,3 +3147,9 @@ import LieCharTwo
 #print axioms LieCharTwo.AxisPairs.reverse
 #print axioms LieCharTwo.AxisSpecial.realize
 #print axioms LieCharTwo.AxisSpecial.choose
+#print axioms LieCharTwo.AxisChart.scalar
+#print axioms LieCharTwo.AxisChart.killed
+#print axioms LieCharTwo.AxisChart.binary
+#print axioms LieCharTwo.AxisLift.add
+#print axioms LieCharTwo.AxisLift.line
+#print axioms LieCharTwo.AxisLift.section_point

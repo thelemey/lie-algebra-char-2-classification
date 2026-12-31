@@ -440,3 +440,5 @@ import LieCharTwo.Note215Result
 import LieCharTwo.BinaryAgreement
 import LieCharTwo.AxisPairs
 import LieCharTwo.AxisSpecial
+import LieCharTwo.AxisChart
+import LieCharTwo.AxisLift
