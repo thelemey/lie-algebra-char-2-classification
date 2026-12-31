@@ -434,3 +434,6 @@ import LieCharTwo.SectionEmbed
 import LieCharTwo.SectionIntrinsic
 import LieCharTwo.SectionGlue
 import LieCharTwo.SectionSpan
+import LieCharTwo.SectionMatch
+import LieCharTwo.SectionRoot
+import LieCharTwo.Note215Result

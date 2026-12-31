@@ -3129,3 +3129,10 @@ import LieCharTwo
 #print axioms LieCharTwo.SectionGlue.local_data
 #print axioms LieCharTwo.SectionGlue.family
 #print axioms LieCharTwo.SectionSpan.plane
+#print axioms LieCharTwo.SectionMatch.same
+#print axioms LieCharTwo.SectionMatch.pair
+#print axioms LieCharTwo.SectionMatch.simultaneous
+#print axioms LieCharTwo.SectionRoot.cancel
+#print axioms LieCharTwo.SectionRoot.rule
+#print axioms LieCharTwo.Note215Result.compatible
+#print axioms LieCharTwo.Note215Result.note
