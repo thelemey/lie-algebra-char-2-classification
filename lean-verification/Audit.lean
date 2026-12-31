@@ -3095,3 +3095,16 @@ import LieCharTwo
 #print axioms LieCharTwo.SectionActive.all
 #print axioms LieCharTwo.SectionRadical.eigen
 #print axioms LieCharTwo.SectionRadical.iff_ker
+#print axioms LieCharTwo.SectionChart.make
+#print axioms LieCharTwo.SectionChart.eq
+#print axioms LieCharTwo.SectionChart.root_map
+#print axioms LieCharTwo.SectionChart.inside
+#print axioms LieCharTwo.SectionChart.on_root
+#print axioms LieCharTwo.SectionChart.torus
+#print axioms LieCharTwo.SectionChart.value
+#print axioms LieCharTwo.SectionChart.thin
+#print axioms LieCharTwo.SectionKernel.bijective
+#print axioms LieCharTwo.SectionKernel.act
+#print axioms LieCharTwo.SectionKernel.criterion
+#print axioms LieCharTwo.SectionKernel.image
+#print axioms LieCharTwo.SectionKernel.abelian

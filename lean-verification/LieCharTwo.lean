@@ -426,3 +426,5 @@ import LieCharTwo.SwitchProjection
 import LieCharTwo.Note215
 import LieCharTwo.SectionActive
 import LieCharTwo.SectionRadical
+import LieCharTwo.SectionChart
+import LieCharTwo.SectionKernel
