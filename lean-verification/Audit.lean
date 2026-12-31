@@ -3350,3 +3350,11 @@ import LieCharTwo
 #print axioms LieCharTwo.WeightAction.path
 #print axioms LieCharTwo.WeightAction.positive
 #print axioms LieCharTwo.WeightAction.negative
+#print axioms LieCharTwo.WeightEven.action
+#print axioms LieCharTwo.WeightEven.distinct
+#print axioms LieCharTwo.WeightEven.central
+#print axioms LieCharTwo.WeightEven.same
+#print axioms LieCharTwo.WeightEdges.mixed
+#print axioms LieCharTwo.WeightEdges.identity
+#print axioms LieCharTwo.WeightEdges.against
+#print axioms LieCharTwo.WeightEdges.lower
