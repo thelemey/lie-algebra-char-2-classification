@@ -447,3 +447,6 @@ import LieCharTwo.AxisAgree
 import LieCharTwo.AxisTorus
 import LieCharTwo.AxisLabels
 import LieCharTwo.AxisData
+import LieCharTwo.GlobalSection
+import LieCharTwo.AxisMap
+import LieCharTwo.AxisSections

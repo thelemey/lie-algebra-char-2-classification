@@ -3167,3 +3167,16 @@ import LieCharTwo
 #print axioms LieCharTwo.AxisLabels.binary
 #print axioms LieCharTwo.AxisData.agree
 #print axioms LieCharTwo.AxisData.layers
+#print axioms LieCharTwo.GlobalSection.mem
+#print axioms LieCharTwo.GlobalSection.lift
+#print axioms LieCharTwo.GlobalSection.zero
+#print axioms LieCharTwo.GlobalSection.reflect
+#print axioms LieCharTwo.GlobalSection.rank
+#print axioms LieCharTwo.AxisMap.sectors
+#print axioms LieCharTwo.AxisMap.sub
+#print axioms LieCharTwo.AxisMap.inside
+#print axioms LieCharTwo.AxisMap.transport
+#print axioms LieCharTwo.AxisMap.image
+#print axioms LieCharTwo.AxisMap.dimension
+#print axioms LieCharTwo.AxisSections.cover
+#print axioms LieCharTwo.AxisSections.special
