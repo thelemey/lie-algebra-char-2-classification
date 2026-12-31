@@ -3136,3 +3136,14 @@ import LieCharTwo
 #print axioms LieCharTwo.SectionRoot.rule
 #print axioms LieCharTwo.Note215Result.compatible
 #print axioms LieCharTwo.Note215Result.note
+#print axioms LieCharTwo.BinaryAgreement.difference
+#print axioms LieCharTwo.BinaryAgreement.unique
+#print axioms LieCharTwo.BinaryAgreement.second
+#print axioms LieCharTwo.BinaryAgreement.exceptional
+#print axioms LieCharTwo.BinaryAgreement.common
+#print axioms LieCharTwo.AxisPairs.stationary
+#print axioms LieCharTwo.AxisPairs.forward
+#print axioms LieCharTwo.AxisPairs.row
+#print axioms LieCharTwo.AxisPairs.reverse
+#print axioms LieCharTwo.AxisSpecial.realize
+#print axioms LieCharTwo.AxisSpecial.choose

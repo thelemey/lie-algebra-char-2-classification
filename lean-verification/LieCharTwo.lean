@@ -437,3 +437,6 @@ import LieCharTwo.SectionSpan
 import LieCharTwo.SectionMatch
 import LieCharTwo.SectionRoot
 import LieCharTwo.Note215Result
+import LieCharTwo.BinaryAgreement
+import LieCharTwo.AxisPairs
+import LieCharTwo.AxisSpecial
