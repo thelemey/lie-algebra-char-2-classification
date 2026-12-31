@@ -469,3 +469,4 @@ import LieCharTwo.WordShift
 import LieCharTwo.EvenCentral
 import LieCharTwo.EvenShift
 import LieCharTwo.EvenSquare
+import LieCharTwo.EvenMoves

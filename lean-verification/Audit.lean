@@ -3260,3 +3260,13 @@ import LieCharTwo
 #print axioms LieCharTwo.EvenShift.positive
 #print axioms LieCharTwo.EvenSquare.scalar
 #print axioms LieCharTwo.EvenSquare.common
+#print axioms LieCharTwo.EvenMoves.choose
+#print axioms LieCharTwo.EvenMoves.thin
+#print axioms LieCharTwo.EvenMoves.image
+#print axioms LieCharTwo.EvenMoves.closed
+#print axioms LieCharTwo.EvenMoves.formula
+#print axioms LieCharTwo.EvenMoves.diag
+#print axioms LieCharTwo.EvenMoves.reduce
+#print axioms LieCharTwo.EvenMoves.comp
+#print axioms LieCharTwo.EvenMoves.square
+#print axioms LieCharTwo.EvenMoves.normalize
