@@ -3154,3 +3154,11 @@ import LieCharTwo
 #print axioms LieCharTwo.AxisLift.line
 #print axioms LieCharTwo.AxisLift.section_point
 #print axioms LieCharTwo.TableEven.triple_dim
+#print axioms LieCharTwo.AxisCover.cover
+#print axioms LieCharTwo.AxisCover.pair
+#print axioms LieCharTwo.AxisCover.coordinate
+#print axioms LieCharTwo.AxisAgree.distinct
+#print axioms LieCharTwo.AxisAgree.agree
+#print axioms LieCharTwo.AxisTorus.tor
+#print axioms LieCharTwo.AxisTorus.diagonal
+#print axioms LieCharTwo.AxisTorus.note
