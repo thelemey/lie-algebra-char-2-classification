@@ -424,3 +424,5 @@ import LieCharTwo.SwitchRank
 import LieCharTwo.SwitchStep
 import LieCharTwo.SwitchProjection
 import LieCharTwo.Note215
+import LieCharTwo.SectionActive
+import LieCharTwo.SectionRadical

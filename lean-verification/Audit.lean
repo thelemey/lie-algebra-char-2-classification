@@ -3091,3 +3091,7 @@ import LieCharTwo
 #print axioms LieCharTwo.Note215.one
 #print axioms LieCharTwo.Note215.row
 #print axioms LieCharTwo.Note215.dimensions
+#print axioms LieCharTwo.SectionActive.small
+#print axioms LieCharTwo.SectionActive.all
+#print axioms LieCharTwo.SectionRadical.eigen
+#print axioms LieCharTwo.SectionRadical.iff_ker
