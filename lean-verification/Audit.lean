@@ -3108,3 +3108,8 @@ import LieCharTwo
 #print axioms LieCharTwo.SectionKernel.criterion
 #print axioms LieCharTwo.SectionKernel.image
 #print axioms LieCharTwo.SectionKernel.abelian
+#print axioms LieCharTwo.SectionLine.lift
+#print axioms LieCharTwo.SectionLine.direction
+#print axioms LieCharTwo.SectionLine.witness
+#print axioms LieCharTwo.SectionSquare.reduce
+#print axioms LieCharTwo.SectionSquare.choose

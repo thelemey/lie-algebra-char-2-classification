@@ -428,3 +428,5 @@ import LieCharTwo.SectionActive
 import LieCharTwo.SectionRadical
 import LieCharTwo.SectionChart
 import LieCharTwo.SectionKernel
+import LieCharTwo.SectionLine
+import LieCharTwo.SectionSquare
