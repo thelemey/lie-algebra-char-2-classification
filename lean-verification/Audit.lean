@@ -3284,3 +3284,17 @@ import LieCharTwo
 #print axioms LieCharTwo.WeightPaths.commute
 #print axioms LieCharTwo.WeightPaths.move
 #print axioms LieCharTwo.WeightPaths.independent
+#print axioms LieCharTwo.WeightAtlas.pair
+#print axioms LieCharTwo.WeightAtlas.path
+#print axioms LieCharTwo.WeightAtlas.spec
+#print axioms LieCharTwo.WeightAtlas.positive
+#print axioms LieCharTwo.WeightAtlas.inj
+#print axioms LieCharTwo.WeightAtlas.onto
+#print axioms LieCharTwo.WeightAtlas.negative
+#print axioms LieCharTwo.WeightAtlas.up
+#print axioms LieCharTwo.WeightShifts.test
+#print axioms LieCharTwo.WeightShifts.build
+#print axioms LieCharTwo.WeightShifts.exists_atlas
+#print axioms LieCharTwo.WeightShifts.pos
+#print axioms LieCharTwo.WeightShifts.down
+#print axioms LieCharTwo.WeightShifts.coordinates
