@@ -455,3 +455,6 @@ import LieCharTwo.AxisPencil
 import LieCharTwo.GlobalMaps
 import LieCharTwo.GlobalThin
 import LieCharTwo.GlobalStab
+import LieCharTwo.GlobalMember
+import LieCharTwo.GlobalStep
+import LieCharTwo.GlobalBracket

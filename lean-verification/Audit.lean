@@ -3198,3 +3198,16 @@ import LieCharTwo
 #print axioms LieCharTwo.GlobalStab.line_map
 #print axioms LieCharTwo.GlobalStab.plane_map
 #print axioms LieCharTwo.GlobalStab.sizes
+#print axioms LieCharTwo.GlobalMember.block
+#print axioms LieCharTwo.GlobalMember.mid
+#print axioms LieCharTwo.GlobalMember.top
+#print axioms LieCharTwo.GlobalMember.odd
+#print axioms LieCharTwo.GlobalMember.eig
+#print axioms LieCharTwo.GlobalStep.first
+#print axioms LieCharTwo.GlobalStep.second
+#print axioms LieCharTwo.GlobalStep.sub
+#print axioms LieCharTwo.GlobalStep.mem
+#print axioms LieCharTwo.GlobalBracket.anti
+#print axioms LieCharTwo.GlobalBracket.local_bracket
+#print axioms LieCharTwo.GlobalBracket.bracket
+#print axioms LieCharTwo.GlobalBracket.ends
