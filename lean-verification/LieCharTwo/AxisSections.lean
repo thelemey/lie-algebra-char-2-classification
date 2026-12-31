@@ -1,5 +1,6 @@
 import LieCharTwo.AxisMap
 import LieCharTwo.GlobalSection
+import LieCharTwo.AxisPencil
 
 namespace LieCharTwo.AxisSections
 
@@ -32,7 +33,7 @@ theorem cover (size : finrank k T.H = 3) : Cover (frame u) i (shift p u z) := by
   refine ⟨U,x,y,alg T U,ideal U p,g,f,?_⟩
   exact ⟨inj,rfl,alg T U,d.f,d.image.onto,fun {_ _} a b => SectionChart.eq d a b,d.image.lie,
     AxisMap.inside u b,AxisData.W d na u,AxisData.G d na u,AxisData.N d na u,
-    AxisData.label d na u,t,s,D,AxisMap.image d na u b,AxisData.agree d na u m dim hz ez r kill D.data.torus⟩
+    AxisData.label d na u,t,s,D,AxisPencil.all d na u D.data,AxisMap.image d na u b,AxisData.agree d na u m dim hz ez r kill D.data.torus⟩
 
 structure Special (T : Frame k L n) (i : Index n) (r : Index n → k) (t : L) : Prop where
   self : T.SelfCentralizing

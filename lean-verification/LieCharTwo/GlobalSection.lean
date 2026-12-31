@@ -1,5 +1,6 @@
 import LieCharTwo.SectionProjection
 import LieCharTwo.OddLayers
+import LieCharTwo.AxisCriterion
 
 namespace LieCharTwo.GlobalSection
 
@@ -25,6 +26,7 @@ structure Local (T : Frame k L n) (i : Index n) (r : Index n → k)
   t : Q
   s : ∀ j, W j
   layers : Layers G a N label t s
+  pencil : ∀ j, j ≠ 0 → AxisCriterion.Pencil G (N j)
   wt : ∀ j, W j = (T.X (U j)).map f
   parity : ∀ j, G.χ j t = r (U j)
 

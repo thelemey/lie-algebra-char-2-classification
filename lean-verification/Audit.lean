@@ -3180,3 +3180,7 @@ import LieCharTwo
 #print axioms LieCharTwo.AxisMap.dimension
 #print axioms LieCharTwo.AxisSections.cover
 #print axioms LieCharTwo.AxisSections.special
+#print axioms LieCharTwo.AxisCriterion.forward
+#print axioms LieCharTwo.AxisCriterion.reverse
+#print axioms LieCharTwo.AxisPencil.center
+#print axioms LieCharTwo.AxisPencil.all
