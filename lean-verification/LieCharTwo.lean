@@ -445,3 +445,5 @@ import LieCharTwo.AxisLift
 import LieCharTwo.AxisCover
 import LieCharTwo.AxisAgree
 import LieCharTwo.AxisTorus
+import LieCharTwo.AxisLabels
+import LieCharTwo.AxisData

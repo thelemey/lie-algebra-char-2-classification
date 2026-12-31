@@ -3162,3 +3162,8 @@ import LieCharTwo
 #print axioms LieCharTwo.AxisTorus.tor
 #print axioms LieCharTwo.AxisTorus.diagonal
 #print axioms LieCharTwo.AxisTorus.note
+#print axioms LieCharTwo.AxisLabels.label
+#print axioms LieCharTwo.AxisLabels.bit
+#print axioms LieCharTwo.AxisLabels.binary
+#print axioms LieCharTwo.AxisData.agree
+#print axioms LieCharTwo.AxisData.layers
