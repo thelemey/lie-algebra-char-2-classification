@@ -3243,3 +3243,9 @@ import LieCharTwo
 #print axioms LieCharTwo.WordShift.shift
 #print axioms LieCharTwo.WordShift.loop
 #print axioms LieCharTwo.WordShift.independent
+#print axioms LieCharTwo.EvenCentral.tor
+#print axioms LieCharTwo.EvenCentral.local_central
+#print axioms LieCharTwo.EvenCentral.central
+#print axioms LieCharTwo.EvenCentral.mixed
+#print axioms LieCharTwo.EvenCentral.commute
+#print axioms LieCharTwo.EvenCentral.dual
