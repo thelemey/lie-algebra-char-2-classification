@@ -418,3 +418,7 @@ import LieCharTwo.SwitchForms
 import LieCharTwo.SwitchFamily
 import LieCharTwo.SwitchSquare
 import LieCharTwo.SpanOne
+import LieCharTwo.SwitchTriple
+import LieCharTwo.SwitchGain
+import LieCharTwo.SwitchRank
+import LieCharTwo.SwitchStep
