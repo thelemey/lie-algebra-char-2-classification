@@ -409,3 +409,5 @@ import LieCharTwo.PlaneIntersection
 import LieCharTwo.PlaneSum
 import LieCharTwo.SectionCenter
 import LieCharTwo.SectionCommon
+import LieCharTwo.SwitchCurve
+import LieCharTwo.SwitchOpen

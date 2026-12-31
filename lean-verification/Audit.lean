@@ -3029,3 +3029,10 @@ import LieCharTwo
 #print axioms LieCharTwo.SectionCommon.same
 #print axioms LieCharTwo.SectionCommon.size
 #print axioms LieCharTwo.SectionCommon.two
+#print axioms LieCharTwo.SwitchCurve.square_inj
+#print axioms LieCharTwo.SwitchCurve.lift
+#print axioms LieCharTwo.SwitchCurve.reduce
+#print axioms LieCharTwo.SwitchCurve.exists_path
+#print axioms LieCharTwo.SwitchCurve.switch
+#print axioms LieCharTwo.SwitchOpen.independent
+#print axioms LieCharTwo.SwitchOpen.injective
