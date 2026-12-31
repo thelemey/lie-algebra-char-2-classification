@@ -18,7 +18,7 @@ theorem first {S O A B : Submodule k L} (c : Disjoint S O) (f : A ≤ S) (g : B 
   · intro l
     obtain ⟨y,a,z,b,e⟩ := Submodule.mem_sup.mp l
     have t : z ∈ S := by simpa only [← e,add_sub_cancel_left] using S.sub_mem m (f a)
-    rw [Submodule.disjoint_def.mp c t (g b),add_zero] at e
+    rw [Submodule.disjoint_def.mp c _ t (g b),add_zero] at e
     exact e ▸ a
   exact Submodule.mem_sup_left
 
@@ -73,7 +73,7 @@ theorem mem (m : x ∈ T.X (U j)) (s : ℤ) :
   · exact (second a l.ys l.mo g).trans (GlobalMember.odd d m w)
   · exact (first a.symm l.mo b g).trans (GlobalMember.odd d m w)
   · rw [Submodule.mem_bot,← t]
-    exact ⟨fun q => Submodule.disjoint_def.mp a (b q) g,fun q => q.symm ▸ Submodule.zero_mem _⟩
+    exact ⟨fun q => Submodule.disjoint_def.mp a _ (b q) g,fun q => q.symm ▸ Submodule.zero_mem _⟩
   exact t
 
 end LieCharTwo.GlobalStep

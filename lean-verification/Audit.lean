@@ -3270,3 +3270,6 @@ import LieCharTwo
 #print axioms LieCharTwo.EvenMoves.comp
 #print axioms LieCharTwo.EvenMoves.square
 #print axioms LieCharTwo.EvenMoves.normalize
+#print axioms LieCharTwo.WeightComplement.four
+#print axioms LieCharTwo.WeightSystem.inverse
+#print axioms LieCharTwo.WeightSystem.make
