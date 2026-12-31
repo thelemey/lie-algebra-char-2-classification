@@ -472,3 +472,5 @@ import LieCharTwo.EvenSquare
 import LieCharTwo.EvenMoves
 import LieCharTwo.WeightComplement
 import LieCharTwo.WeightSystem
+import LieCharTwo.WeightReturn
+import LieCharTwo.WeightPaths

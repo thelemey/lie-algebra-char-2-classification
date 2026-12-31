@@ -3273,3 +3273,14 @@ import LieCharTwo
 #print axioms LieCharTwo.WeightComplement.four
 #print axioms LieCharTwo.WeightSystem.inverse
 #print axioms LieCharTwo.WeightSystem.make
+#print axioms LieCharTwo.WeightReturn.mem
+#print axioms LieCharTwo.WeightReturn.dim
+#print axioms LieCharTwo.WeightReturn.stay
+#print axioms LieCharTwo.WeightReturn.formula
+#print axioms LieCharTwo.WeightReturn.twice
+#print axioms LieCharTwo.WeightReturn.weyl
+#print axioms LieCharTwo.WeightReturn.rigid
+#print axioms LieCharTwo.WeightPaths.central
+#print axioms LieCharTwo.WeightPaths.commute
+#print axioms LieCharTwo.WeightPaths.move
+#print axioms LieCharTwo.WeightPaths.independent
