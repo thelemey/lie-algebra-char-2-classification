@@ -3194,3 +3194,7 @@ import LieCharTwo
 #print axioms LieCharTwo.GlobalThin.odd
 #print axioms LieCharTwo.GlobalThin.odd_size
 #print axioms LieCharTwo.GlobalThin.even_size
+#print axioms LieCharTwo.GlobalStab.central
+#print axioms LieCharTwo.GlobalStab.line_map
+#print axioms LieCharTwo.GlobalStab.plane_map
+#print axioms LieCharTwo.GlobalStab.sizes

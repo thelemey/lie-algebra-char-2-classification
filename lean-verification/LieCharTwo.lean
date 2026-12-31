@@ -454,3 +454,4 @@ import LieCharTwo.AxisCriterion
 import LieCharTwo.AxisPencil
 import LieCharTwo.GlobalMaps
 import LieCharTwo.GlobalThin
+import LieCharTwo.GlobalStab
