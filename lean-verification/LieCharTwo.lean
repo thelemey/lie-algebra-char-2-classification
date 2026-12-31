@@ -403,3 +403,6 @@ import LieCharTwo.SectionSelf
 import LieCharTwo.SectionSimple
 import LieCharTwo.SectionProjection
 import LieCharTwo.SectionRows
+import LieCharTwo.PlaneDouble
+import LieCharTwo.PlaneScalar
+import LieCharTwo.PlaneIntersection

@@ -3002,3 +3002,17 @@ import LieCharTwo
 #print axioms LieCharTwo.SectionRows.small
 #print axioms LieCharTwo.SectionRows.large
 #print axioms LieCharTwo.SectionRows.dimensions
+#print axioms LieCharTwo.SpinScalar.irreducible
+#print axioms LieCharTwo.PlaneDouble.shift
+#print axioms LieCharTwo.PlaneDouble.alternate
+#print axioms LieCharTwo.PlaneDouble.regular
+#print axioms LieCharTwo.PlaneDouble.nd
+#print axioms LieCharTwo.PlaneDouble.irreducible
+#print axioms LieCharTwo.PlaneScalar.adj
+#print axioms LieCharTwo.PlaneScalar.proportional
+#print axioms LieCharTwo.PlaneIntersection.contain
+#print axioms LieCharTwo.PlaneIntersection.formula
+#print axioms LieCharTwo.PlaneIntersection.split
+#print axioms LieCharTwo.PlaneIntersection.drop
+#print axioms LieCharTwo.PlaneIntersection.uniform
+#print axioms LieCharTwo.PlaneIntersection.size
