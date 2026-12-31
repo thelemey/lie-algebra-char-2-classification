@@ -3082,3 +3082,12 @@ import LieCharTwo
 #print axioms LieCharTwo.SwitchStep.transport
 #print axioms LieCharTwo.SwitchStep.increase
 #print axioms LieCharTwo.SwitchStep.maximize
+#print axioms LieCharTwo.SwitchProjection.extend
+#print axioms LieCharTwo.SwitchProjection.lift
+#print axioms LieCharTwo.SwitchProjection.upper
+#print axioms LieCharTwo.SwitchProjection.exact_rank
+#print axioms LieCharTwo.SwitchProjection.large
+#print axioms LieCharTwo.Note215.axes
+#print axioms LieCharTwo.Note215.one
+#print axioms LieCharTwo.Note215.row
+#print axioms LieCharTwo.Note215.dimensions

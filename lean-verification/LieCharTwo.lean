@@ -422,3 +422,5 @@ import LieCharTwo.SwitchTriple
 import LieCharTwo.SwitchGain
 import LieCharTwo.SwitchRank
 import LieCharTwo.SwitchStep
+import LieCharTwo.SwitchProjection
+import LieCharTwo.Note215
