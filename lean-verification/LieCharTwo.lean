@@ -458,3 +458,5 @@ import LieCharTwo.GlobalStab
 import LieCharTwo.GlobalMember
 import LieCharTwo.GlobalStep
 import LieCharTwo.GlobalBracket
+import LieCharTwo.GlobalCount
+import LieCharTwo.GlobalDimensions

@@ -3211,3 +3211,11 @@ import LieCharTwo
 #print axioms LieCharTwo.GlobalBracket.local_bracket
 #print axioms LieCharTwo.GlobalBracket.bracket
 #print axioms LieCharTwo.GlobalBracket.ends
+#print axioms LieCharTwo.GlobalCount.zero
+#print axioms LieCharTwo.GlobalCount.count
+#print axioms LieCharTwo.GlobalCount.sum
+#print axioms LieCharTwo.GlobalCount.dimension
+#print axioms LieCharTwo.GlobalDimensions.even
+#print axioms LieCharTwo.GlobalDimensions.odd
+#print axioms LieCharTwo.GlobalDimensions.steps
+#print axioms LieCharTwo.GlobalDimensions.factors
