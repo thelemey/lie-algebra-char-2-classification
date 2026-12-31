@@ -406,3 +406,6 @@ import LieCharTwo.SectionRows
 import LieCharTwo.PlaneDouble
 import LieCharTwo.PlaneScalar
 import LieCharTwo.PlaneIntersection
+import LieCharTwo.PlaneSum
+import LieCharTwo.SectionCenter
+import LieCharTwo.SectionCommon

@@ -3016,3 +3016,16 @@ import LieCharTwo
 #print axioms LieCharTwo.PlaneIntersection.drop
 #print axioms LieCharTwo.PlaneIntersection.uniform
 #print axioms LieCharTwo.PlaneIntersection.size
+#print axioms LieCharTwo.PlaneSum.exchange
+#print axioms LieCharTwo.PlaneSum.cover
+#print axioms LieCharTwo.PlaneSum.total
+#print axioms LieCharTwo.PlaneSum.hyperplane
+#print axioms LieCharTwo.PlaneSum.dimensions
+#print axioms LieCharTwo.PlaneSum.two
+#print axioms LieCharTwo.SectionCenter.center
+#print axioms LieCharTwo.SectionCenter.perfect
+#print axioms LieCharTwo.SectionCenter.count
+#print axioms LieCharTwo.SectionCenter.projected
+#print axioms LieCharTwo.SectionCommon.same
+#print axioms LieCharTwo.SectionCommon.size
+#print axioms LieCharTwo.SectionCommon.two
