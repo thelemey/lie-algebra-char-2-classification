@@ -460,3 +460,6 @@ import LieCharTwo.GlobalStep
 import LieCharTwo.GlobalBracket
 import LieCharTwo.GlobalCount
 import LieCharTwo.GlobalDimensions
+import LieCharTwo.GlobalEnvelope
+import LieCharTwo.GlobalExtra
+import LieCharTwo.Note216

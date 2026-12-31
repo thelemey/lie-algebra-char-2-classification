@@ -3219,3 +3219,15 @@ import LieCharTwo
 #print axioms LieCharTwo.GlobalDimensions.odd
 #print axioms LieCharTwo.GlobalDimensions.steps
 #print axioms LieCharTwo.GlobalDimensions.factors
+#print axioms LieCharTwo.GlobalEnvelope.sub
+#print axioms LieCharTwo.GlobalEnvelope.commute
+#print axioms LieCharTwo.GlobalEnvelope.stable
+#print axioms LieCharTwo.GlobalEnvelope.mixed
+#print axioms LieCharTwo.GlobalEnvelope.bracket
+#print axioms LieCharTwo.GlobalEnvelope.anti
+#print axioms LieCharTwo.GlobalEnvelope.ends
+#print axioms LieCharTwo.GlobalExtra.overlap
+#print axioms LieCharTwo.GlobalExtra.lower
+#print axioms LieCharTwo.GlobalExtra.upper
+#print axioms LieCharTwo.GlobalExtra.factors
+#print axioms LieCharTwo.Note216.filtration
