@@ -3380,3 +3380,14 @@ import LieCharTwo
 #print axioms LieCharTwo.TripleLie.alt
 #print axioms LieCharTwo.TripleLie.jacobi
 #print axioms LieCharTwo.TripleLie.scale
+#print axioms LieCharTwo.TripleParity.append
+#print axioms LieCharTwo.TripleParity.add
+#print axioms LieCharTwo.TripleParity.unit
+#print axioms LieCharTwo.TripleParity.result
+#print axioms LieCharTwo.TripleParity.cancel
+#print axioms LieCharTwo.TripleTerms.low
+#print axioms LieCharTwo.TripleTerms.high
+#print axioms LieCharTwo.TripleTerms.single
+#print axioms LieCharTwo.TripleTerms.product
+#print axioms LieCharTwo.TripleExpansion.symmetry
+#print axioms LieCharTwo.TripleExpansion.small

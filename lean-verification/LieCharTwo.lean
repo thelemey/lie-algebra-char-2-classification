@@ -491,3 +491,7 @@ import LieCharTwo.WeightTable
 import LieCharTwo.Note217
 import LieCharTwo.TripleSpan
 import LieCharTwo.TripleLie
+import LieCharTwo.TripleParity
+import LieCharTwo.TripleTerms
+import LieCharTwo.TripleData
+import LieCharTwo.TripleExpansion
