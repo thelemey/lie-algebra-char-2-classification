@@ -3358,3 +3358,12 @@ import LieCharTwo
 #print axioms LieCharTwo.WeightEdges.identity
 #print axioms LieCharTwo.WeightEdges.against
 #print axioms LieCharTwo.WeightEdges.lower
+#print axioms LieCharTwo.WeightTorus.read
+#print axioms LieCharTwo.WeightTorus.realize
+#print axioms LieCharTwo.WeightTorus.extend
+#print axioms LieCharTwo.WeightTorus.iff_affine
+#print axioms LieCharTwo.WeightTable.rank
+#print axioms LieCharTwo.WeightTable.table
+#print axioms LieCharTwo.WeightTable.exists_table
+#print axioms LieCharTwo.Note217.recover
+#print axioms LieCharTwo.Note217.note

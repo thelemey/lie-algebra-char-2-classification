@@ -486,3 +486,6 @@ import LieCharTwo.WeightRep
 import LieCharTwo.WeightAction
 import LieCharTwo.WeightEven
 import LieCharTwo.WeightEdges
+import LieCharTwo.WeightTorus
+import LieCharTwo.WeightTable
+import LieCharTwo.Note217
