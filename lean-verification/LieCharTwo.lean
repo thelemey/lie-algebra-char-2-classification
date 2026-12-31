@@ -463,3 +463,5 @@ import LieCharTwo.GlobalDimensions
 import LieCharTwo.GlobalEnvelope
 import LieCharTwo.GlobalExtra
 import LieCharTwo.Note216
+import LieCharTwo.GlobalPlane
+import LieCharTwo.Note216Result

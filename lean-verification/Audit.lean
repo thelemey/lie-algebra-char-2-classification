@@ -3231,3 +3231,8 @@ import LieCharTwo
 #print axioms LieCharTwo.GlobalExtra.upper
 #print axioms LieCharTwo.GlobalExtra.factors
 #print axioms LieCharTwo.Note216.filtration
+#print axioms LieCharTwo.GlobalPlane.sub
+#print axioms LieCharTwo.GlobalPlane.image
+#print axioms LieCharTwo.GlobalPlane.factor
+#print axioms LieCharTwo.Note216Result.planes
+#print axioms LieCharTwo.Note216Result.note
