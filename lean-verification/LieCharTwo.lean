@@ -411,3 +411,6 @@ import LieCharTwo.SectionCenter
 import LieCharTwo.SectionCommon
 import LieCharTwo.SwitchCurve
 import LieCharTwo.SwitchOpen
+import LieCharTwo.SwitchDiagonal
+import LieCharTwo.SwitchAxis
+import LieCharTwo.SwitchFrame
