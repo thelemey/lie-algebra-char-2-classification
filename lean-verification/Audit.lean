@@ -3113,3 +3113,14 @@ import LieCharTwo
 #print axioms LieCharTwo.SectionLine.witness
 #print axioms LieCharTwo.SectionSquare.reduce
 #print axioms LieCharTwo.SectionSquare.choose
+#print axioms LieCharTwo.SectionEmbed.axes
+#print axioms LieCharTwo.SectionEmbed.injective
+#print axioms LieCharTwo.SectionEmbed.extend
+#print axioms LieCharTwo.SectionEmbed.through
+#print axioms LieCharTwo.SectionEmbed.other
+#print axioms LieCharTwo.SectionIntrinsic.scale
+#print axioms LieCharTwo.SectionIntrinsic.mem
+#print axioms LieCharTwo.SectionIntrinsic.compare
+#print axioms LieCharTwo.SectionIntrinsic.nonzero
+#print axioms LieCharTwo.SectionIntrinsic.exists_mark
+#print axioms LieCharTwo.SectionIntrinsic.kernel
