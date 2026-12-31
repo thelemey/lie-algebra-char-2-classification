@@ -2993,3 +2993,12 @@ import LieCharTwo
 #print axioms LieCharTwo.SectionSimple.simple
 #print axioms LieCharTwo.SectionSimple.section_frame
 #print axioms LieCharTwo.SectionSimple.quotient
+#print axioms LieCharTwo.SectionProjection.zero_on
+#print axioms LieCharTwo.SectionProjection.image_rank
+#print axioms LieCharTwo.SectionProjection.rank
+#print axioms LieCharTwo.SectionProjection.brackets
+#print axioms LieCharTwo.SectionProjection.projected
+#print axioms LieCharTwo.SectionProjection.bounds
+#print axioms LieCharTwo.SectionRows.small
+#print axioms LieCharTwo.SectionRows.large
+#print axioms LieCharTwo.SectionRows.dimensions

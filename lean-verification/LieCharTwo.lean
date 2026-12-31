@@ -401,3 +401,5 @@ import LieCharTwo.SectionImage
 import LieCharTwo.SectionCentral
 import LieCharTwo.SectionSelf
 import LieCharTwo.SectionSimple
+import LieCharTwo.SectionProjection
+import LieCharTwo.SectionRows
