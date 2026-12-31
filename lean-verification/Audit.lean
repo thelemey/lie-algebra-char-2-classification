@@ -3236,3 +3236,10 @@ import LieCharTwo
 #print axioms LieCharTwo.GlobalPlane.factor
 #print axioms LieCharTwo.Note216Result.planes
 #print axioms LieCharTwo.Note216Result.note
+#print axioms LieCharTwo.SpinScalar.minimal
+#print axioms LieCharTwo.SpinScalar.trivial_of_minimal
+#print axioms LieCharTwo.WordShift.swap
+#print axioms LieCharTwo.WordShift.involution
+#print axioms LieCharTwo.WordShift.shift
+#print axioms LieCharTwo.WordShift.loop
+#print axioms LieCharTwo.WordShift.independent

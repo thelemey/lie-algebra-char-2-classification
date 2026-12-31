@@ -465,3 +465,4 @@ import LieCharTwo.GlobalExtra
 import LieCharTwo.Note216
 import LieCharTwo.GlobalPlane
 import LieCharTwo.Note216Result
+import LieCharTwo.WordShift
