@@ -36,6 +36,7 @@ theorem tor : d.f t = d.t := by
   rw [← d.G.act _ (GlobalSection.mem d ht) _ _ (GlobalSection.mem d m),
     ← d.lie _ (d.sub _ ht) _ (d.sub _ m),h.act _ _ m,map_smul]
 
+include d in
 theorem local_central (nj : j ≠ 0) (nl : l ≠ 0) (ej : r (U j) = 0) (el : r (U l) = 0)
     (m : x ∈ K T (U j)) (b : y ∈ GlobalStab.line T i (U l)) : ⁅x,y⁆ = 0 := by
   have p := d.layers.data

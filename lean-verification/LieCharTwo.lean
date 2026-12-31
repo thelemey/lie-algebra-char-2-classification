@@ -467,3 +467,5 @@ import LieCharTwo.GlobalPlane
 import LieCharTwo.Note216Result
 import LieCharTwo.WordShift
 import LieCharTwo.EvenCentral
+import LieCharTwo.EvenShift
+import LieCharTwo.EvenSquare

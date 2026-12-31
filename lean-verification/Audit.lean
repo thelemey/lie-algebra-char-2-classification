@@ -3249,3 +3249,14 @@ import LieCharTwo
 #print axioms LieCharTwo.EvenCentral.mixed
 #print axioms LieCharTwo.EvenCentral.commute
 #print axioms LieCharTwo.EvenCentral.dual
+#print axioms LieCharTwo.EvenShift.add
+#print axioms LieCharTwo.EvenShift.high
+#print axioms LieCharTwo.EvenShift.kill
+#print axioms LieCharTwo.EvenShift.stable
+#print axioms LieCharTwo.EvenShift.sub
+#print axioms LieCharTwo.EvenShift.all
+#print axioms LieCharTwo.EvenShift.act
+#print axioms LieCharTwo.EvenShift.preserve
+#print axioms LieCharTwo.EvenShift.positive
+#print axioms LieCharTwo.EvenSquare.scalar
+#print axioms LieCharTwo.EvenSquare.common
