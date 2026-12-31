@@ -23,7 +23,7 @@ include sym g in
 theorem loop : Edge B (P a+Q a) (P a+Q a) := by
   have t := g.two (i a)
   rw [g.step] at t
-  exact square B sym (g.one a) t (g.three a) (g.four a)
+  exact MatrixTransport.square B sym (g.one a) t (g.three a) (g.four a)
 
 include sym g in
 theorem line : ∃ c : k, ∀ u v, pol (fun x => B ((P a+Q a) x) x) u v = c * B u v :=
@@ -31,7 +31,7 @@ theorem line : ∃ c : k, ∀ u v, pol (fun x => B ((P a+Q a) x) x) u v = c * B 
 
 include dual sym g in
 theorem constant (b : I) : ∃ c : k, (P a+Q a) + (P b+Q b) = c • (1 : End k E) := by
-  apply scalar B dual sym (loop B sym a g)
+  apply MatrixTransport.scalar B dual sym (loop B sym a g)
   rcases g.cover a b with rfl|rfl|rfl|rfl
   · exact loop B sym _ g
   · exact g.one _
@@ -58,7 +58,9 @@ theorem third (s t : k) (n : s+t ≠ 0) (h : ∀ u, B ((P a+Q a) u) u = 0)
   simp only [weighted,LinearMap.add_apply,map_add] at e f ⊢
   apply mul_left_cancel₀ n
   rw [mul_zero]
-  linear_combination f - t * e + t * twice (k := k) (B (P a u) u)/-- Work on a subset without reducing an ambient matrix entry at a subtype projection. -/
+  linear_combination f - t * e + t * twice (k := k) (B (P a u) u)
+
+/- Work on a subset without reducing an ambient matrix entry at a subtype projection. -/
 variable (H : I → Prop) (A D F : I → End k E) {u v w : Subtype H → Subtype H}
   (t : Grid B (fun x : Subtype H => A x.val) (fun x => D x.val) (fun x => F x.val) u v w)
 
@@ -75,7 +77,7 @@ theorem restricted_normal (ha : H a) (e : ∀ x, B ((A a+D a) x) x = 0) :
   classical
   obtain ⟨T,c,d,h,r⟩ := normalize B dual sym (⟨a,ha⟩ : Subtype H) t e
   refine ⟨T,d,fun b => if z : H b then c ⟨b,z⟩ else 0,?_,fun b hb => ?_⟩
-  · rw [dif_pos ha]; exact h
-  rw [dif_pos hb]; exact r ⟨b,hb⟩
+  · simpa only [dif_pos ha] using h
+  simpa only [dif_pos hb] using r ⟨b,hb⟩
 
 end LieCharTwo.MatrixGrid

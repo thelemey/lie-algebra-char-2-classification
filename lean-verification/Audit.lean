@@ -3153,3 +3153,4 @@ import LieCharTwo
 #print axioms LieCharTwo.AxisLift.add
 #print axioms LieCharTwo.AxisLift.line
 #print axioms LieCharTwo.AxisLift.section_point
+#print axioms LieCharTwo.TableEven.triple_dim

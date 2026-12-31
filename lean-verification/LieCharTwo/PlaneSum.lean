@@ -19,7 +19,7 @@ theorem exchange {x : L} (m : x ∈ J T i) (r : x ∈ J T j) (z : p.χ l x ≠ 0
   · apply sup_le le_sup_left
     rw [PlaneIntersection.split p d b v r z]
     exact sup_le (inf_le_left.trans le_sup_right)
-      ((Submodule.span_singleton_le_iff_mem.mpr m).trans le_sup_left)
+      ((SpanOne.le m).trans le_sup_left)
   rw [size p a b c,size p a d u.symm]
 
 include p a b c d u v in
@@ -34,7 +34,7 @@ theorem cover {x : L} (m : x ∈ J T i) (r : x ∈ J T j) (z : p.χ l x ≠ 0)
   by_cases e : p.χ s x = 0
   · have ne : s ≠ l := fun g => z (by rwa [← g])
     rw [exchange p a b c d u v m r z]
-    obtain ⟨y,t,g⟩ := SectionWeights.cross p a ns si.symm
+    obtain ⟨y,t,g⟩ := SectionWeights.cross p a ns (Ne.symm si)
     let w := y - (p.χ l y / p.χ l x) • x
     have q : w ∈ J T i := (J T i).sub_mem t ((J T i).smul_mem _ m)
     have h : p.χ l w = 0 := by
@@ -78,7 +78,8 @@ theorem hyperplane (rank : 2 ≤ finrank k (J T i)) :
   rintro x ⟨m,t⟩
   rw [total p a b c rank] at m
   obtain ⟨y,g,z,h,rfl⟩ := Submodule.mem_sup.mp m
-  rw [mem_ker,map_add,diag p i _ g,zero_add] at t
+  change p.χ i (y+z) = 0 at t
+  rw [map_add,diag p i _ g,zero_add] at t
   exact (J T i).add_mem g (contain p a b c h t)
 
 include p a b c in

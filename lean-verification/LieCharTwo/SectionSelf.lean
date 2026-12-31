@@ -46,7 +46,9 @@ theorem faithful : Function.Injective (ad k Q) := by
   rw [torus U f S e] at t
   obtain ⟨v,m,rfl⟩ := t
   apply (h.kill _ (inside U m)).mpr
-  refine ⟨m,Submodule.mem_iInf.mpr fun a => ?_⟩
+  refine ⟨m,?_⟩
+  rw [Submodule.mem_iInf]
+  intro a
   change p.χ (U a) v = 0
   by_cases z : a = 0
   · subst a

@@ -46,7 +46,7 @@ theorem proportional : ∃ d : k, ∀ z ∈ J T j, g z = d * p.χ i z := by
     DFunLike.congr_fun ((B.toDual h).apply_symm_apply (form (T.X j) g x)) y
   letI : Nontrivial (T.X j) := finrank_pos_iff.mp
     (by change 0 < T.mult j; rw [p.full.2 j b]; decide : 0 < finrank k (T.X j))
-  obtain ⟨d,r⟩ := D.exists_eigenvalue
+  obtain ⟨d,r⟩ := Module.End.exists_eigenvalue D
   obtain ⟨y,hy,ny⟩ := (Submodule.ne_bot_iff _).mp (Module.End.hasEigenvalue_iff.mp r)
   have dy := Module.End.mem_eigenspace_iff.mp hy
   let l := g - d • p.χ i

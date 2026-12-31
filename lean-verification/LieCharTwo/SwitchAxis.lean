@@ -50,7 +50,7 @@ theorem scalar (D : LieDerivation k L L) (r s : k) (v : D u.v = s • u.v)
     D (F u x) = r • F u x + s • ⁅u.v,x⁆ := by
   rw [value u m,map_add,map_smul,D.apply_lie_eq_add,v,w,smul_lie,lie_smul,smul_add,
     smul_comm (1+u.c a)]
-  ac_rfl
+  module
 
 theorem tor (m : x ∈ T.X a) (l : y ∈ T.H) :
     ⁅F u y,F u x⁆ = (p.χ a y + u.c a * p.χ i y) • F u x := by
@@ -60,7 +60,7 @@ theorem tor (m : x ∈ T.X a) (l : y ∈ T.H) :
   have e := move u m
   rw [Y,LieDerivation.add_apply,ad_apply,new_diag u m] at e
   have r : ⁅u.v,y⁆ = p.χ i y • u.v := by
-    rw [← lie_skew,p.act y l _ _ u.wt,PencilTable.minus]
+    rw [← lie_skew,p.act y l _ _ u.wt,neg_eq_of_add_eq_zero_left (double_zero k _)]
   have z : u.c 0 = 0 := SwitchDiagonal.zero u.c u.add
   rw [value u (a := 0) l,z,add_zero,one_smul,r,add_lie,g,smul_lie,add_assoc,
     ← smul_add,← e,add_right_comm, double_zero k,zero_add,smul_smul,mul_comm (p.χ i y),add_smul]

@@ -21,7 +21,7 @@ theorem small (d : ∀ i, i ≠ 0 → finrank k (J T i) = 1) : finrank k Q = 58 
   have t (i : I) (ni : i ≠ 0) : finrank k (J S i) = 1 := by
     have g := (bounds S q ni).1
     have l := image_rank (J T (U i)) f
-    rw [d _ (SectionImage.nz U inj ni),← brackets U p f h S e ni] at l
+    rw [d _ (SectionImage.nz U inj ni),← SectionProjection.brackets U p f h S e ni] at l
     omega
   obtain ⟨u,v⟩ := SectionLines.even q t (BinaryDiagonal.nz 0)
   rcases dichotomy q with a|a <;> omega

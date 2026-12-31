@@ -88,6 +88,11 @@ theorem high : matrix P j (P.high j) = 0 := by
 
 abbrev Coordinates (P : MarkedTable k L) := k × ↥(operators P.form) × k
 
+omit [CharP k 2] in
+theorem triple_dim {V : Type*} [AddCommGroup V] [Module k V] [FiniteDimensional k V]
+    (d : finrank k V = 6) : finrank k (k × V × k) = 8 := by
+  rw [Module.finrank_prod,Module.finrank_prod,d,finrank_self]
+
 theorem chart : ∃ U : P.W j.val ≃ₗ[k] Coordinates P, ∀ x : P.W j.val,
     (U x).1 = lower P j x ∧ ((U x).2.1 : End k P.E) = matrix P j x ∧ (U x).2.2 = upper P j x := by
   let W := (P.W j.val).subtype
@@ -111,7 +116,7 @@ theorem chart : ∃ U : P.W j.val ≃ₗ[k] Coordinates P, ∀ x : P.W j.val,
   have dim : finrank k (P.W j.val) = finrank k (Coordinates P) := by
     have d : finrank k (operators P.form) = 6 := P.T.dim
     change finrank k (P.W j.val) = finrank k (k × ↥(operators P.form) × k)
-    rw [P.G.dim _ j.property.1,Module.finrank_prod,Module.finrank_prod,d,finrank_self]
+    rw [P.G.dim _ j.property.1,triple_dim d]
   exact ⟨LinearEquiv.ofBijective F ⟨g,(LinearMap.injective_iff_surjective_of_finrank_eq_finrank dim).mp g⟩,
     fun _ => ⟨rfl,rfl,rfl⟩⟩
 

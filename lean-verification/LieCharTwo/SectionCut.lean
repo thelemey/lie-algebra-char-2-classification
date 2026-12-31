@@ -57,14 +57,18 @@ theorem vanish {x y : L} (m : x ∈ Z U p) (l : y ∈ space T U) : ⁅x,y⁆ = 0
   refine Submodule.iSup_induction (W T U) (motive := fun v => ⁅x,v⁆ = 0) l ?_
     (lie_zero _) (by intro a b f g; rw [lie_add,f,g,zero_add])
   intro a v hv
-  have e : p.χ (U a) x = 0 := Submodule.mem_iInf.mp m.2 a
+  have e : p.χ (U a) x = 0 := by
+      have w := m.2
+      change x ∈ ⨅ b, ker (p.χ (U b)) at w
+      rw [Submodule.mem_iInf] at w
+      exact w a
   rw [p.act x (tor T U m.1) _ _ (sector T U a hv),e,zero_smul]
 
 noncomputable def ideal : LieIdeal k (alg T U) := { (Z U p).comap (alg T U).toSubmodule.subtype with
   lie_mem := by
     intro x y hy
     change ⁅(x : L),(y : L)⁆ ∈ Z U p
-    rw [← lie_skew,vanish U p hy x.property,neg_zero]
+    rw [← lie_skew,vanish U p (x := (y : L)) (y := (x : L)) hy x.property,neg_zero]
     exact Submodule.zero_mem _ }
 
 variable {Q : Type*} [LieRing Q] [LieAlgebra k Q]

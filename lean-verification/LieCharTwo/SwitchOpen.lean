@@ -17,7 +17,9 @@ theorem independent (f : k → I → V) (poly : ∀ i, Curve k 1 (fun t => f t i
     change ((p.comp (Submodule.subtype _)) x) j = _
     rw [hp,comp_apply,h.repr_eq_single i x rfl]
     change Finsupp.single i (1 : k) j = _
-    simp [eq_comm]
+    by_cases e : i = j
+    · subst j; simp
+    simp [e,Ne.symm e]
   choose m e using fun i j => (poly i).eval (.inl rfl) ((proj j).comp p)
   let A (t : k) := Matrix.of (fun i j => p (f t i) j)
   let M := Matrix.of m

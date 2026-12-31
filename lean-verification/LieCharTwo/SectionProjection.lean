@@ -15,8 +15,14 @@ include h in
 theorem zero_on {x : L} (m : x ∈ H T U) : f x = 0 ↔ coords U p x = 0 := by
   rw [h.kill _ (SectionImage.inside U m)]
   constructor
-  · intro l; funext i; exact Submodule.mem_iInf.mp l.2 i
-  exact fun l => ⟨m,Submodule.mem_iInf.mpr fun i => congrFun l i⟩
+  · intro l
+    have g : x ∈ ⨅ i, ker (p.χ (U i)) := l.2
+    rw [Submodule.mem_iInf] at g
+    funext i; exact g i
+  intro l
+  refine ⟨m,?_⟩
+  rw [Submodule.mem_iInf]
+  exact fun i => congrFun l i
 
 omit [CharP k 2] in
 theorem image_rank {V : Type*} [AddCommGroup V] [Module k V] [FiniteDimensional k L]

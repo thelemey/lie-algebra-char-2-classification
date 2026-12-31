@@ -44,7 +44,7 @@ theorem lift (s : k) (ns : s ≠ 0) (r : I → k) (hr : ∀ i, q i = s^2 * r i ^
     obtain ⟨x,h⟩ := PencilIsotropic.root (one_ne_zero : (1 : k) ≠ 0) 1 (-(y*s))
     rw [one_mul,one_mul,← sub_eq_add_neg,sub_eq_zero] at h
     obtain ⟨t,rfl⟩ := p.surj x
-    exact ⟨t,by rw [u,h,mul_assoc,mul_inv_cancel₀ ns,mul_one]⟩
+    exact ⟨t,by unfold u; rw [h,mul_assoc,mul_inv_cancel₀ ns,mul_one]⟩
   · exact (Scalar.add (.inl rfl) poly p.scale).mul (const 1 s⁻¹)
   · intro i; exact Scalar.add (.inl rfl) ((const 1 (r i)).mul poly) (p.poly i)
   · intro i j t; simp only [c,p.add,b,add_mul]; ring
@@ -54,7 +54,7 @@ theorem lift (s : k) (ns : s ≠ 0) (r : I → k) (hr : ∀ i, q i = s^2 * r i ^
   · intro i t
     change (r i * p.u t ^ 2 + p.c i t)^2 + (r i * p.u t ^ 2 + p.c i t) =
       ((p.u t ^ 2 + p.u t) * s⁻¹)^2 * q i
-    rw [CharTwo.add_sq,mul_pow,hr,CharTwo.add_sq (p.u t ^ 2),mul_pow,inv_pow,
+    rw [CharTwo.add_sq,mul_pow,hr,mul_pow,CharTwo.add_sq (p.u t ^ 2),inv_pow,
       mul_assoc _ (s^2)⁻¹,← mul_assoc (s^2)⁻¹,inv_mul_cancel₀ (pow_ne_zero 2 ns),one_mul]
     have h : p.c i t ^ 2 + p.c i t = p.u t ^ 2 * (r i ^ 2 + r i) := p.eq i t
     linear_combination h + (p.u t ^ 2 * r i) * two
@@ -63,9 +63,9 @@ theorem lift (s : k) (ns : s ≠ 0) (r : I → k) (hr : ∀ i, q i = s^2 * r i ^
   have f : r i ^ 2 + r i = 0 := by rw [e,one_pow,PencilElimination.twice (k := k)]
   refine ⟨t,?_,?_⟩
   · change u t = 0
-    rw [u,h,one_pow,PencilElimination.twice (k := k),zero_mul]
+    unfold u; rw [h,one_pow,PencilElimination.twice (k := k),zero_mul]
   change c i t = 1
-  rw [c,h,e,one_pow,one_mul,p.fixed i f,add_zero]
+  unfold c; rw [h,e,one_pow,one_mul,p.fixed i f,add_zero]
 
 variable [Fintype I]
 
@@ -83,7 +83,7 @@ theorem reduce (a : ∀ i j, q (i+j) = q i + q j) {v : I} (n : q v ≠ 0) :
   have t (i j) : b (i+j) = b i + b j := by
     apply square_inj; rw [CharTwo.add_sq,f,f,f,a,add_div]
   let r (i) := b i ^ 2 + b i
-  have z : r v = 0 := by rw [r,g,one_pow,PencilElimination.twice (k := k)]
+  have z : r v = 0 := by unfold r; rw [g,one_pow,PencilElimination.twice (k := k)]
   refine ⟨r,?_,?_,?_⟩
   · intro i j
     simp only [r,t,CharTwo.add_sq]; ac_rfl

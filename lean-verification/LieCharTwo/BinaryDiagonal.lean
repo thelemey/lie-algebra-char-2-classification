@@ -24,10 +24,10 @@ theorem expand (c : I → k) (h : ∀ a b, c (a+b) = c a + c b) (a : I) :
     exact (add_left_cancel ((add_zero (c 0)).trans e)).symm
   have p (i : Fin 3) : c (Pi.single i (a i)) = scalar k (a i) * c (bit i) := by
     rcases (show ∀ x : ZMod 2, x = 0 ∨ x = 1 by decide) (a i) with e|e <;> simp [e,z,bit]
-  have e : Pi.single 0 (a 0) + (Pi.single 1 (a 1) + Pi.single 2 (a 2)) = a := by
+  have e : (Pi.single 0 (a 0) : I) + ((Pi.single 1 (a 1) : I) + (Pi.single 2 (a 2) : I)) = a := by
     funext j; fin_cases j <;> simp
   calc
-    c a = c (Pi.single 0 (a 0) + (Pi.single 1 (a 1) + Pi.single 2 (a 2))) := congrArg c e.symm
+    c a = c ((Pi.single 0 (a 0) : I) + ((Pi.single 1 (a 1) : I) + (Pi.single 2 (a 2) : I))) := congrArg c e.symm
     _ = _ := by rw [h,h,p,p,p]; simp [Fin.sum_univ_succ]
 
 theorem isolate (c : I → k) (h : ∀ a b, c (a+b) = c a + c b)

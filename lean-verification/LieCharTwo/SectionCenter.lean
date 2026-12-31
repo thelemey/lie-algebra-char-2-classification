@@ -16,7 +16,7 @@ theorem center : ideal U p = LieAlgebra.center k (alg T U) := by
     intro y
     apply Subtype.ext
     change ⁅(y : L),(x : L)⁆ = 0
-    rw [← lie_skew,vanish U p m y.property,neg_zero]
+    rw [← lie_skew,vanish U p (x := (x : L)) (y := (y : L)) m y.property,neg_zero]
   intro x m
   have t := (LieModule.mem_maxTrivSubmodule k (alg T U) (alg T U) x).mp m
   obtain ⟨g,r⟩ := project U p
