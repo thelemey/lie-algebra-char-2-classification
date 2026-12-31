@@ -11,7 +11,7 @@ variable {k L : Type*} [Field k] [CharP k 2] [LieRing L] [LieAlgebra k L] {n : �
   [FiniteDimensional k L] {T : Frame k L n} (p : Data T) (U : I →+ Index n) (inj : Function.Injective U)
 
 theorem extend : ∀ i : I, i ≠ 0 → ∃ j l : I, Free i j l := by
-  unfold Free
+  unfold SwitchTriple.Free
   decide
 
 include inj in
@@ -47,8 +47,7 @@ theorem exact_rank {i : I} (ni : i ≠ 0) : finrank k ((J T (U i)).map (coords U
   have w := DirectionPlane.independent (LinearMap.proj j : (I → k) →ₗ[k] k)
     (y := coords U p y) ne b nz
   apply le_antisymm (upper p U inj ni)
-  rw [← w]
-  apply Submodule.finrank_mono
+  refine le_trans w.ge (Submodule.finrank_mono ?_)
   exact sup_le (SpanOne.le ⟨_,v,rfl⟩) (SpanOne.le ⟨_,hy,rfl⟩)
 
 include inj u r d in

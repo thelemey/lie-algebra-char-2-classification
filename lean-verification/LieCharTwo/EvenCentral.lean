@@ -32,6 +32,7 @@ theorem tor : d.f t = d.t := by
   obtain ⟨w,m,e⟩ := GlobalSection.lift d v.property
   have a : d.f w ≠ 0 := fun u => nv (Subtype.ext (e.symm.trans u))
   apply smul_left_injective k a
+  dsimp only
   rw [← d.G.act _ (GlobalSection.mem d ht) _ _ (GlobalSection.mem d m),
     ← d.lie _ (d.sub _ ht) _ (d.sub _ m),h.act _ _ m,map_smul]
 

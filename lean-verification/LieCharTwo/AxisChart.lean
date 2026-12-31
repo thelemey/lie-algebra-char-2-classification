@@ -26,6 +26,7 @@ theorem scalar (j : I) : d.G.χ j (d.G.sqr (axis d ni u)) = u.c (U j) ^ 2 + u.c 
   have q : d.f x ≠ 0 := fun t => n (SectionChart.eq d l (Submodule.zero_mem _)
     (t.trans (map_zero _).symm))
   apply smul_left_injective k q
+  dsimp only
   rw [← d.G.act _ (d.G.tor _ _ (axis d ni u).property) _ _ (on_root d z h),d.G.restricted]
   change ⁅d.f u.v,⁅d.f u.v,d.f x⁆⁆ = _
   rw [← d.image.lie _ m _ l,← d.image.lie _ m _ ((alg T U).lie_mem m l),u.sq _ _ h,map_smul]

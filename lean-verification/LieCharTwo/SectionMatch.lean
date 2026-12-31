@@ -13,6 +13,7 @@ variable {k L : Type*} [Field k] [CharP k 2] [LieRing L] [LieAlgebra k L] [Finit
 open SectionIntrinsic
 
 omit [FiniteDimensional k L] in
+include p in
 theorem same {v x z w : L} (m : Mark T i v) (ni : i ≠ 0) (nj : j ≠ 0) (e : i ≠ j)
     (a : x ∈ T.X i) (t : Thin (T.X i) x) (b : z ∈ T.X i) (c : w ∈ T.X i)
     (u : On (T.X j) x ⁅x,z⁆) (r : On (T.X j) x ⁅x,w⁆) : ⁅x,z⁆ = ⁅x,w⁆ := by

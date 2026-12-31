@@ -34,7 +34,7 @@ theorem open_test (i a b c : Index n) {t : k} (h : test p P i a b c t) :
 
 theorem keep (i : Index n) (e : Good p a b c) : ∀ᶠ t in cofinite, test p P i a b c t := by
   apply open_test _ _ _ _ _ _ (t := 0)
-  simpa only [test,shift,P.start,zero_smul,add_zero] using e
+  simpa only [Good,test,shift,P.start,zero_smul,add_zero] using e
 
 theorem bit {t : k} (h : P.u t = 0) (a b : Index n) :
     ∃ j, (j = b ∨ j = a+b) ∧ ∀ x, p.χ j x = p.χ b x + P.c b t * p.χ a x := by
@@ -70,8 +70,9 @@ theorem gain {z : L} (m : z ∈ T.H) (n : p.χ i z ≠ 0)
     rw [zero_mul,add_mul,add_mul,mul_assoc s,mul_assoc e']; exact y
   have q := pair p jn ln jl s e' (fun x mx => by
     rw [e,f]
+    have zero : (2 : k) = 0 := by simpa using CharP.cast_eq_zero k 2
     linear_combination B x mx + p.χ a x * lz - p.χ i x * lz -
-      (r * p.χ a x) * (show (2 : k) = 0 by simpa using CharP.cast_eq_zero k 2))
+      (r * p.χ a x) * zero)
   rw [q.1,q.2,zero_mul,zero_mul,add_zero,add_zero] at lz
   exact ⟨lz,q⟩
 

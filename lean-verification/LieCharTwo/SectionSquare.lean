@@ -19,6 +19,7 @@ open SectionKernel
 def On (Y : Submodule k L) (x v : L) : Prop := ∀ y ∈ Y, ⁅x,⁅x,y⁆⁆ = ⁅v,⁅v,y⁆⁆
 
 omit [FiniteDimensional k L] [IsAlgClosed k] in
+include k in
 theorem reduce (x v y : L) (a : ⁅x,v⁆ = 0) (b : ⁅x+v,⁅x+v,y⁆⁆ = 0) :
     ⁅x,⁅x,y⁆⁆ = ⁅v,⁅v,y⁆⁆ := by
   have t := leibniz_lie x v y
@@ -53,7 +54,7 @@ theorem choose (ij : Pair i j) :
   intro x mx tx y my
   let X : T.X (U i) := ⟨x,mx⟩
   have r : mapRoot d ni X ∈ ker (mainOp d.b i) := by
-    rw [mem_ker,← act,show op d ni X = 0 from (criterion d ni X).mp tx,map_zero]
+    rw [mem_ker,← SectionKernel.act,show op d ni X = 0 from (criterion d ni X).mp tx,map_zero]
   have w : d.G.sqr (d.f x + ⁅d.f z,d.f x⁆) = 0 := (g ⟨_,r⟩).2.2
   have a := inside ni mx
   have b := inside ni z.property

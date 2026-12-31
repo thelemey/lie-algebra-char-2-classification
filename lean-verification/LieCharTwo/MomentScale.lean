@@ -16,8 +16,8 @@ variable [FiniteDimensional k L] [FiniteDimensional k R] [IsAlgClosed k]
 
 theorem upper_scale : ∃ c : k, c ≠ 0 ∧ ∀ x y, upper t (E x) (E y) = c * upper z x y := by
   letI := EvenPlane.simple z
-  letI : FiniteDimensional k (alg z) := (inferInstance : FiniteDimensional k (plus z))
-  letI : Nontrivial (alg z) := finrank_pos_iff.mp
+  letI : Module.Finite k (alg z) := (inferInstance : FiniteDimensional k (plus z))
+  letI : Nontrivial (alg z) := show Nontrivial (plus z) from finrank_pos_iff.mp
     (by rw [(dimensions z).1]; decide : 0 < finrank k (plus z))
   refine ProportionalForms.compare (ProportionalForms.simple (k := k) (L := alg z))
     (nd_upper z) (nd_upper t) (even_adj z) E.toLinearEquiv ?_

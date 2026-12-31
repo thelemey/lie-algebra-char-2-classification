@@ -60,7 +60,7 @@ theorem direction (ni : i ≠ 0) : ∃ v ∈ H T U, Line (T.X (U i)) v ∧
   intro x hx z y hy
   let X : T.X (U i) := ⟨x,hx⟩
   have u : mainOp d.b i (mapRoot d ni X) = 0 := by
-    rw [← act,show op d ni X = 0 from (criterion d ni X).mp z,map_zero]
+    rw [← SectionKernel.act,show op d ni X = 0 from (criterion d ni X).mp z,map_zero]
   let Y : d.S.X i := ⟨d.f y,on_root d ni hy⟩
   let q := PencilTable.form d.S.X d.G.χ i j (mapRoot d ni X) Y
   have v₁ : ⁅d.f x,d.f y⁆ = q • d.f v := (r _ u).1 Y

@@ -23,8 +23,8 @@ theorem bijective (ni : i ≠ 0) : Function.Bijective (mapRoot d ni) := by
     apply Subtype.ext
     exact SectionChart.eq d (inside ni x.property) (inside ni y.property) (congrArg Subtype.val g)
   intro x
-  have t := x.property
-  rw [root_map d ni] at t
+  have t : (x : Q) ∈ (T.X (U i)).map d.f := by
+    exact (root_map d ni).le x.property
   obtain ⟨y,m,e⟩ := t
   exact ⟨⟨y,m⟩,Subtype.ext e⟩
 
@@ -69,6 +69,7 @@ theorem image (ni : i ≠ 0) : range (op d ni) = ker (op d ni) ∧ finrank k (ke
   rw [t,b] at a
   exact ⟨t,by omega⟩
 
+include d in
 theorem abelian (ni : i ≠ 0) (x y : T.X (U i)) (hx : Thin (T.X (U i)) x)
     (hy : Thin (T.X (U i)) y) : ⁅(x : L),(y : L)⁆ = 0 := by
   obtain ⟨j,ij⟩ := other i ni

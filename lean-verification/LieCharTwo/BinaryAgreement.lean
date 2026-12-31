@@ -51,7 +51,7 @@ theorem exceptional (u : Hit f g a t) (v : Hit f g b t) (x : f a ≠ 0) (y : f b
 
 variable (addf : ∀ a b, f (a+b) = f a + f b) (addg : ∀ a b, g (a+b) = g a + g b)
 
-/-- A bad index would have the same f-value as its translate by a. -/
+/- A bad index would have the same f-value as its translate by a. -/
 include addf addg pair in
 theorem common (x : f a ≠ 0) (y : f b ≠ 0) (z : f a ≠ f b) :
     ∃! t, ∀ c, Hit f g c t := by
