@@ -480,3 +480,5 @@ import LieCharTwo.WeightReading
 import LieCharTwo.WeightPair
 import LieCharTwo.WeightLines
 import LieCharTwo.WeightLabel
+import LieCharTwo.WeightOuter
+import LieCharTwo.WeightWedge
