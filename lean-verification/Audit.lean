@@ -3124,3 +3124,8 @@ import LieCharTwo
 #print axioms LieCharTwo.SectionIntrinsic.nonzero
 #print axioms LieCharTwo.SectionIntrinsic.exists_mark
 #print axioms LieCharTwo.SectionIntrinsic.kernel
+#print axioms LieCharTwo.SectionGlue.scaled
+#print axioms LieCharTwo.SectionGlue.normalize
+#print axioms LieCharTwo.SectionGlue.local_data
+#print axioms LieCharTwo.SectionGlue.family
+#print axioms LieCharTwo.SectionSpan.plane

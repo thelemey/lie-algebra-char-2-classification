@@ -432,3 +432,5 @@ import LieCharTwo.SectionLine
 import LieCharTwo.SectionSquare
 import LieCharTwo.SectionEmbed
 import LieCharTwo.SectionIntrinsic
+import LieCharTwo.SectionGlue
+import LieCharTwo.SectionSpan
