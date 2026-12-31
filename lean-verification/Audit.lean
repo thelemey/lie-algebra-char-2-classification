@@ -3341,3 +3341,12 @@ import LieCharTwo
 #print axioms LieCharTwo.WeightWedge.kernel
 #print axioms LieCharTwo.WeightWedge.faithful
 #print axioms LieCharTwo.WeightWedge.alternating
+#print axioms LieCharTwo.WeightRep.realize
+#print axioms LieCharTwo.WeightRep.unique
+#print axioms LieCharTwo.WeightRep.edge
+#print axioms LieCharTwo.WeightRep.complete
+#print axioms LieCharTwo.WeightAction.shift
+#print axioms LieCharTwo.WeightAction.step
+#print axioms LieCharTwo.WeightAction.path
+#print axioms LieCharTwo.WeightAction.positive
+#print axioms LieCharTwo.WeightAction.negative

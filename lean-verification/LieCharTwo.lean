@@ -482,3 +482,5 @@ import LieCharTwo.WeightLines
 import LieCharTwo.WeightLabel
 import LieCharTwo.WeightOuter
 import LieCharTwo.WeightWedge
+import LieCharTwo.WeightRep
+import LieCharTwo.WeightAction
