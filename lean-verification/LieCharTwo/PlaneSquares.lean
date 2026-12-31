@@ -1,4 +1,5 @@
 import LieCharTwo.PlaneParity
+import LieCharTwo.SectionCentral
 
 namespace LieCharTwo.PlaneSquares
 
@@ -8,21 +9,8 @@ variable {k L : Type*} [Field k] [CharP k 2] [LieRing L] [LieAlgebra k L]
   {T : Frame k L 3} {p : Data T} (z : Axes p) {a b : I} {x y : L}
 
 theorem diagonalize (D : LieDerivation k L L) (m : D ∈ Submodule.span k (Set.range T.op)) :
-    ∃ c : I → k, (∀ a b, c (a+b) = c a + c b) ∧ ∀ a, ∀ w ∈ T.X a, D w = c a • w := by
-  induction m using Submodule.span_induction with
-  | mem u hu =>
-    obtain ⟨i,rfl⟩ := hu
-    exact ⟨fun a => scalar k (a i),by intros; simp,fun _ _ h => h i⟩
-  | zero => exact ⟨fun _ => 0,by simp,by simp⟩
-  | add u v _ _ a b =>
-    obtain ⟨c,e,h⟩ := a
-    obtain ⟨d,f,g⟩ := b
-    exact ⟨fun i => c i+d i,fun i j => by dsimp only; rw [e,f]; ring,
-      fun i w m => by dsimp only; rw [LieDerivation.add_apply,h _ _ m,g _ _ m,add_smul]⟩
-  | smul a u _ b =>
-    obtain ⟨c,e,h⟩ := b
-    exact ⟨fun j => a*c j,fun i j => by dsimp only; rw [e,mul_add],
-      fun i w m => by dsimp only; rw [LieDerivation.smul_apply,h _ _ m,smul_smul]⟩
+    ∃ c : I → k, (∀ a b, c (a+b) = c a + c b) ∧ ∀ a, ∀ w ∈ T.X a, D w = c a • w :=
+  SectionCentral.diagonalize T D m
 
 theorem interpolate (c : I → k) (add : ∀ a b, c (a+b) = c a + c b) :
     ∃ v ∈ T.H, ∃ d : k, (∀ a, inside z a → c a = p.χ a v) ∧

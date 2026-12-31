@@ -398,3 +398,6 @@ import LieCharTwo.SectionLines
 import LieCharTwo.SectionCut
 import LieCharTwo.BinaryDiagonal
 import LieCharTwo.SectionImage
+import LieCharTwo.SectionCentral
+import LieCharTwo.SectionSelf
+import LieCharTwo.SectionSimple
