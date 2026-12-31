@@ -395,3 +395,6 @@ import LieCharTwo.DirectionGlue
 import LieCharTwo.DirectionSquare
 import LieCharTwo.SectionWeights
 import LieCharTwo.SectionLines
+import LieCharTwo.SectionCut
+import LieCharTwo.BinaryDiagonal
+import LieCharTwo.SectionImage
