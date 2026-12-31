@@ -1,3 +1,4 @@
+import LieCharTwo.SpanOne
 import LieCharTwo.DirectionRank
 
 namespace LieCharTwo.DirectionPlane
@@ -28,10 +29,10 @@ theorem contain {A B : Submodule k V} (d : finrank k A = 2) (f : V →ₗ[k] k)
     {x y : V} (n : x ≠ 0) (a : f x = 0) (b : f y ≠ 0)
     (u : x ∈ A) (v : y ∈ A) (s : x ∈ B) (t : y ∈ B) : A ≤ B := by
   have e : (k ∙ x) ⊔ (k ∙ y) = A := Submodule.eq_of_le_of_finrank_eq
-    (sup_le (Submodule.span_singleton_le_iff_mem.mpr u) (Submodule.span_singleton_le_iff_mem.mpr v))
+    (sup_le (SpanOne.le u) (SpanOne.le v))
     ((independent f n a b).trans d.symm)
   rw [← e]
-  exact sup_le (Submodule.span_singleton_le_iff_mem.mpr s) (Submodule.span_singleton_le_iff_mem.mpr t)
+  exact sup_le (SpanOne.le s) (SpanOne.le t)
 
 /-- Conditions after normalizing the canonical directions and lifting the plane diagonals. -/
 structure System (J : I → Submodule k V) (χ : I → V →ₗ[k] k) (h : I → V) : Prop where
@@ -76,7 +77,7 @@ theorem three : (⨆ u, J u) = J i ⊔ J j ∧ finrank k (J i ⊔ J j : Submodul
   · rw [w]; exact le_sup_right
   by_cases q : l = i+j
   · subst l
-    refine contain (p.size _ u) (χ i) n (p.diag i _ x) (p.cross i _ a u v.symm)
+    refine contain (p.size _ u) (χ i) n (p.diag i _ x) (p.cross i _ a u (Ne.symm v))
       r (p.mem _) (Submodule.mem_sup_left x) ?_
     rw [p.add]
     exact Submodule.add_mem _ (Submodule.mem_sup_left (p.mem i)) (Submodule.mem_sup_right (p.mem j))
@@ -99,8 +100,8 @@ theorem two [Fintype I] (sep : ∀ x ∈ ⨆ l, J l, (∀ l, χ l x = 0) → x =
   rw [r,t] at g
   have n : h i ≠ 0 := fun q => p.cross j i b a c.symm (by rw [q,map_zero])
   have w : (k ∙ h i) ⊔ (k ∙ h j) ≤ Submodule.span k (Set.range h) :=
-    sup_le (Submodule.span_singleton_le_iff_mem.mpr (Submodule.subset_span ⟨i,rfl⟩))
-      (Submodule.span_singleton_le_iff_mem.mpr (Submodule.subset_span ⟨j,rfl⟩))
+    sup_le (SpanOne.le (Submodule.subset_span ⟨i,rfl⟩))
+      (SpanOne.le (Submodule.subset_span ⟨j,rfl⟩))
   have u := Submodule.finrank_mono w
   rw [independent (χ i) n (p.diag i _ (p.mem i)) (p.cross i j a b c)] at u
   obtain ⟨_,m⟩ := e

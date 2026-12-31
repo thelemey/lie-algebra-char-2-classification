@@ -17,7 +17,7 @@ theorem input (h : Branch k L) : ∃ T : Frame k L 3, ∃ p : Data T, Nonempty (
   obtain ⟨i,n⟩ := exists_ne (0 : FanoDirections.I)
   obtain ⟨j,a⟩ := PencilLocal.other _ n
   obtain ⟨z,_⟩ := DualAxes.make p d a
-  exact ⟨T,p,z⟩
+  exact ⟨T,p,⟨z⟩⟩
 
 theorem unique (h : Branch k L) (g : Branch k R) : Nonempty (L ≃ₗ⁅k⁆ R) := by
   obtain ⟨_,_,⟨z⟩⟩ := input h
@@ -40,6 +40,6 @@ theorem note (h : Branch k L) : finrank k L = 58 ∧ HasRank k L 3 ∧
   obtain ⟨z,hz⟩ := CubicTorus.root k
   obtain ⟨T,p,⟨b⟩⟩ := input h
   refine ⟨?_,Note204.rank h,z,hz,classify h z hz⟩
-  rw [T.dim_full p.full,b.dim]
+  rw [T.dim_full p.full,b.dim]; decide
 
 end LieCharTwo.Note205

@@ -48,7 +48,8 @@ theorem spans (a : vanish χ 0) (b : vanish χ 3) : χ = 0 := by
     simpa only [g,map_add,u V,w V,zero_add,add_zero] using q
   apply (e k).ext
   intro i
-  suffices n : vanish χ i from n (LieEquiv.refl k (I → k))
+  let A : Aut k := { LinearEquiv.refl k (I → k) with map_lie' := by intros; rfl }
+  suffices n : vanish χ i from n A
   rcases reach i with rfl|rfl|rfl|rfl|⟨l,j,h,d,r⟩
   · exact a
   · exact b

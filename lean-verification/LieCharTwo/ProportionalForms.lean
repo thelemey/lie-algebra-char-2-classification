@@ -58,7 +58,7 @@ theorem simple {L : Type*} [LieRing L] [LieAlgebra k L] [LieAlgebra.IsSimple k L
   intro M h
   let J : LieIdeal k L := { M with lie_mem := fun {x y} hy => h x y hy }
   rcases LieAlgebra.IsSimple.eq_bot_or_eq_top J with e|e
-  · exact Or.inl (congrArg LieIdeal.toSubmodule e)
-  exact Or.inr (congrArg LieIdeal.toSubmodule e)
+  · exact Or.inl (congrArg (fun I : LieIdeal k L => I.toSubmodule) e)
+  exact Or.inr (congrArg (fun I : LieIdeal k L => I.toSubmodule) e)
 
 end LieCharTwo.ProportionalForms

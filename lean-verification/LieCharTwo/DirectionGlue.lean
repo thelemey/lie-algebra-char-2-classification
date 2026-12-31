@@ -33,7 +33,7 @@ theorem nonzero (i : I) : factor v χ a i ≠ 0 := by
   · exact one_ne_zero
   rename_i e
   obtain ⟨f,w⟩ := not_or.mp e
-  exact div_ne_zero (c a i nz f w.symm) (c i a f nz w)
+  exact div_ne_zero (c a i nz f (Ne.symm w)) (c i a f nz w)
 
 omit [CharP k 2] in
 include nz c in
@@ -62,7 +62,7 @@ theorem symmetry (i j : I) : χ j (h v χ a i) = χ i (h v χ a j) := by
   by_cases u : i = 0
   · subst i; rw [h,z,smul_zero,map_zero,zero]
   by_cases w : j = 0
-  · subst j; rw [zero,h v χ a 0,z,smul_zero,map_zero]
+  · subst j; rw [zero]; simp [h,z]
   simp only [h,map_smul,smul_eq_mul]
   have e : factor v χ a a = 1 := by simp [factor]
   by_cases y : i = a

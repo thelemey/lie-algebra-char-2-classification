@@ -1,3 +1,4 @@
+import LieCharTwo.SpanOne
 import LieCharTwo.SectionWeights
 import LieCharTwo.DirectionSquare
 import LieCharTwo.DirectionRank
@@ -11,7 +12,7 @@ variable {k L : Type*} [Field k] [CharP k 2] [LieRing L] [LieAlgebra k L] [Finit
 
 omit [CharP k 2] in
 theorem span {U : Submodule k L} (e : finrank k U = 1) {x : L} (m : x ∈ U) (n : x ≠ 0) : k ∙ x = U :=
-  Submodule.eq_of_le_of_finrank_eq (Submodule.span_singleton_le_iff_mem.mpr m)
+  Submodule.eq_of_le_of_finrank_eq (SpanOne.le m)
     ((finrank_span_singleton n).trans e.symm)
 
 omit [CharP k 2] in
@@ -59,7 +60,7 @@ theorem normalize {a : Index n} (na : a ≠ 0) :
       exact ⟨0,Submodule.zero_mem _,fun v => False.elim (v rfl),
         (map_zero _).trans (add_left_cancel ((add_zero (p.χ 0 z)).trans t)),fun v => False.elim (b v)⟩
     obtain ⟨w,r,l⟩ := cross p e na b
-    have ne := nonzero_eval p d na e b.symm m g
+    have ne := nonzero_eval p d na e (Ne.symm b) m g
     refine ⟨_,(J T i).smul_mem (p.χ i z / p.χ a w) r,fun _ =>
       smul_ne_zero (div_ne_zero ne l) (fun u => l (by rw [u,map_zero])),?_,fun v => False.elim (b v)⟩
     rw [map_smul,smul_eq_mul,div_mul_cancel₀ _ l]
@@ -103,7 +104,7 @@ theorem even [LieAlgebra.IsSimple k L] {a : Index n} (na : a ≠ 0) : Even (finr
     by_cases n : i = 0
     · rw [n,SectionWeights.zero p]; exact bot_le
     rw [← span (d i n) (m i) (g i n)]
-    exact Submodule.span_singleton_le_iff_mem.mpr (Submodule.subset_span ⟨i,rfl⟩)
+    exact SpanOne.le (Submodule.subset_span ⟨i,rfl⟩)
   rw [← e]
   apply DirectionRank.rank h p.χ s (fun i => diag p i _ (m i))
   intro x r; rw [e] at r; exact p.sep x r

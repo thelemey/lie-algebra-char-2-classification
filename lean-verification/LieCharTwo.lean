@@ -417,3 +417,4 @@ import LieCharTwo.SwitchFrame
 import LieCharTwo.SwitchForms
 import LieCharTwo.SwitchFamily
 import LieCharTwo.SwitchSquare
+import LieCharTwo.SpanOne

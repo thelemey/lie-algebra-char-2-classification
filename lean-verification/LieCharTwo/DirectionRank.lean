@@ -64,9 +64,9 @@ theorem even [FiniteDimensional k V] (top : Submodule.span k (Set.range h) = ⊤
     | mem y e => obtain ⟨j,rfl⟩ := e; rw [hB,diag]
     | zero => simp
     | add u v _ _ p q =>
-      rw [map_add,LinearMap.add_apply,map_add,map_add,p,q,zero_add,add_zero,s,
-        PencilElimination.twice (k := k)]
-    | smul c u _ p => rw [map_smul,LinearMap.smul_apply,map_smul,p,smul_zero,smul_zero]
+      simp only [map_add,LinearMap.add_apply,p,q,zero_add,add_zero,s v u]
+      exact PencilElimination.twice (k := k) _
+    | smul c u _ p => simp only [map_smul,LinearMap.smul_apply,p,smul_zero]
   have f : StrictFamily (fun _ : Unit => (0 : End k V)) :=
     ⟨fun n => if n = 0 then ⊥ else ⊤,by simp,⟨1,by simp⟩,fun _ _ _ _ => by simp⟩
   exact f.even alt nd (by intros; simp)

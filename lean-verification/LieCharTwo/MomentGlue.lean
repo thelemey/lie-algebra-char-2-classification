@@ -17,7 +17,7 @@ theorem split : ∃ U : (alg z × minus z) ≃ₗ[k] L, ∀ x w, U (x,w) = (x : 
     exact ⟨(⟨y,m⟩,⟨w,n⟩),r⟩
   have d : finrank k (alg z × minus z) = finrank k L := by
     have a : finrank k (alg z) = 26 := (dimensions z).1
-    rw [Module.finrank_prod,a,(dimensions z).2,T.dim_full p.full,z.dim]
+    rw [Module.finrank_prod,a,(dimensions z).2,T.dim_full p.full,z.dim]; decide
   exact ⟨LinearEquiv.ofBijective F
     ⟨(LinearMap.injective_iff_surjective_of_finrank_eq_finrank d).mpr g,g⟩,fun _ _ => rfl⟩
 
@@ -36,7 +36,7 @@ theorem assemble (h : Intertwines z t E U)
   have f (x : alg z) : F x = (E x : R) := by simpa using sum x 0
   have g (u : minus z) : F u = (U u : R) := by simpa using sum 0 u
   have ee (x y : alg z) : F ⁅(x : L),(y : L)⁆ = ⁅(E x : R),(E y : R)⁆ :=
-    (f ⁅x,y⁆).trans (congrArg Subtype.val (E.map_lie' x y))
+    (f ⁅x,y⁆).trans (congrArg Subtype.val (LieHom.map_lie E.toLieHom x y))
   have eo (x : alg z) (u : minus z) : F ⁅(x : L),(u : L)⁆ = ⁅(E x : R),(U u : R)⁆ :=
     (g (act z x u)).trans (congrArg Subtype.val (h x u))
   have oo (u v : minus z) : F ⁅(u : L),(v : L)⁆ = ⁅(U u : R),(U v : R)⁆ :=
@@ -46,7 +46,7 @@ theorem assemble (h : Intertwines z t E U)
     obtain ⟨⟨y,l⟩,rfl⟩ := a.surjective w
     rw [r,r,sum,sum]
     simp only [add_lie,lie_add,map_add,ee,eo,oo]
-    rw [← lie_skew (y : L) (u : L),map_neg,eo,lie_skew]
+    rw [← lie_skew (u : L) (y : L),map_neg,eo,lie_skew]
   exact ⟨{ F with map_lie' := by intros; apply valid }⟩
 
 theorem recover [IsAlgClosed k] (irr : ProportionalForms.Irreducible (fun x => act z x))

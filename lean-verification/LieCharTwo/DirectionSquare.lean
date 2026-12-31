@@ -1,3 +1,4 @@
+import LieCharTwo.SpanOne
 import Mathlib
 
 namespace LieCharTwo.DirectionSquare
@@ -21,7 +22,7 @@ theorem line [FiniteDimensional k V] {U : Submodule k V} (d : finrank k U = 1) {
   by_cases z : x = 0
   · simp [z]
   have e : k ∙ x = U := Submodule.eq_of_le_of_finrank_eq
-    (Submodule.span_singleton_le_iff_mem.mpr m) ((finrank_span_singleton z).trans d.symm)
+    (SpanOne.le m) ((finrank_span_singleton z).trans d.symm)
   rw [← e] at n
   obtain ⟨r,rfl⟩ := Submodule.mem_span_singleton.mp n
   simp only [map_smul,smul_eq_mul]

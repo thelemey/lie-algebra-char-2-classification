@@ -3066,3 +3066,4 @@ import LieCharTwo
 #print axioms LieCharTwo.SwitchFamily.generic
 #print axioms LieCharTwo.SwitchSquare.nonzero
 #print axioms LieCharTwo.SwitchSquare.path
+#print axioms LieCharTwo.SpanOne.le

@@ -16,13 +16,15 @@ variable [FiniteDimensional k L] [FiniteDimensional k R] [IsAlgClosed k]
 
 theorem upper_scale : ∃ c : k, c ≠ 0 ∧ ∀ x y, upper t (E x) (E y) = c * upper z x y := by
   letI := EvenPlane.simple z
+  letI : FiniteDimensional k (alg z) := (inferInstance : FiniteDimensional k (plus z))
   letI : Nontrivial (alg z) := finrank_pos_iff.mp
     (by rw [(dimensions z).1]; decide : 0 < finrank k (plus z))
   refine ProportionalForms.compare (ProportionalForms.simple (k := k) (L := alg z))
     (nd_upper z) (nd_upper t) (even_adj z) E.toLinearEquiv ?_
   intro x y w
   change upper t (E ⁅x,y⁆) (E w) = upper t (E y) (E ⁅x,w⁆)
-  rw [E.map_lie',E.map_lie',even_adj]
+  have l (a b : alg z) : E ⁅a,b⁆ = ⁅E a,E b⁆ := LieHom.map_lie E.toLieHom a b
+  rw [l,l,even_adj]
 
 theorem lower_scale (irr : ProportionalForms.Irreducible (fun x => act z x)) (h : Intertwines z t E U) :
     ∃ c : k, c ≠ 0 ∧ ∀ x y, lower t (U x) (U y) = c * lower z x y := by
@@ -31,7 +33,7 @@ theorem lower_scale (irr : ProportionalForms.Irreducible (fun x => act z x)) (h 
   intro x y w
   rw [h x,h x,odd_adj]
 
-def scale (a : k) (n : a ≠ 0) : minus z ≃ₗ[k] minus t where
+noncomputable def scale (a : k) (n : a ≠ 0) : minus z ≃ₗ[k] minus t where
   toLinearMap := a • U.toLinearMap
   invFun v := U.symm (a⁻¹ • v)
   left_inv := by
@@ -56,13 +58,14 @@ theorem align (irr : ProportionalForms.Irreducible (fun x => act z x)) (h : Inte
     intro x w
     rw [v,v,h x,map_smul]
   have b (x y) : lower t (V x) (V y) = c * lower z x y := by
-    rw [v,v,map_smul,LinearMap.smul_apply,map_smul,s,smul_eq_mul,smul_eq_mul,
+    rw [v,v,map_smul,map_smul,LinearMap.smul_apply,s,smul_eq_mul,smul_eq_mul,
       ← mul_assoc,← pow_two,g,← mul_assoc,div_mul_cancel₀ _ m]
   refine ⟨V,e,fun x y => ?_⟩
   apply sub_eq_zero.mp
   apply (nd_upper t).2
   intro u
   obtain ⟨w,rfl⟩ := E.surjective u
+  change upper t (E w) (E (moment z x y) - moment t (V x) (V y)) = 0
   rw [map_sub,r,identity,identity,← e w,b,sub_self]
 
 end LieCharTwo.MomentScale

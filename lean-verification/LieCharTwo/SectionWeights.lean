@@ -40,7 +40,8 @@ theorem zero : J T 0 = ⊥ := by
   have t := p.sum 0 0 x
   rw [zero_add] at t
   have u : p.χ 0 x = 0 := (add_left_cancel ((add_zero (p.χ 0 x)).trans t)).symm
-  rw [Submodule.mem_bot,p.act _ hx _ _ hy,u,zero_smul]
+  change ⁅x,y⁆ = 0
+  rw [p.act _ hx 0 _ hy,u,zero_smul]
 
 theorem diag (i : Index n) : ∀ x ∈ J T i, p.χ i x = 0 := by
   suffices h : J T i ≤ ker (p.χ i) from fun _ m => h m
@@ -84,6 +85,6 @@ theorem triangle (a : i ≠ 0) (b : j ≠ 0) (c : i ≠ j) :
   rw [p.sum,map_add,map_add,diag p i _ m,diag p j _ l,zero_add,add_zero] at d
   rw [map_add,diag p i _ m,zero_add] at g
   refine ⟨_,m,_,l,t,?_,g⟩
-  exact add_left_cancel (d.trans (double_zero k (p.χ i ⁅y,⁅x,w⁆⁆)).symm)
+  exact add_left_cancel (d.trans (PencilElimination.twice (k := k) (p.χ i ⁅y,⁅x,w⁆⁆)).symm)
 
 end LieCharTwo.SectionWeights

@@ -17,7 +17,7 @@ structure Character (χ : S →ₗ[k] k) : Prop where
   square : ∀ x y : S, (∀ w : S, ⁅x,⁅x,w⁆⁆ = ⁅y,w⁆) →
     A x ^ 2 = A y + χ x ^ 2 • (1 : End k V)
 
-def read (E : (I → k) ≃ₗ⁅k⁆ S) := A.comp E.toLinearEquiv.toLinearMap
+noncomputable def read (E : (I → k) ≃ₗ⁅k⁆ S) := A.comp E.toLinearEquiv.toLinearMap
 
 variable {χ : S →ₗ[k] k} (h : Character A χ) (E : (I → k) ≃ₗ⁅k⁆ S)
 
@@ -29,7 +29,9 @@ theorem square (i : I) : read A E (e k i) * read A E (e k i) =
   apply h.square
   intro w
   obtain ⟨x,rfl⟩ := E.surjective w
-  rw [← E.map_lie',← E.map_lie',← E.map_lie',PlaneLie.squares]
+  have l (y z : I → k) : E ⁅y,z⁆ = ⁅E y,E z⁆ := LieHom.map_lie E.toLieHom y z
+  change ⁅E (e k i),⁅E (e k i),E x⁆⁆ = ⁅E (vec k (mask (tor i))),E x⁆
+  rw [← l,← l,← l,PlaneLie.squares]
 
 include h in
 theorem normalized (f : χ (E (e k 2)) = 1) (t : χ (E (e k 1)) = 0)
@@ -41,7 +43,7 @@ theorem normalized (f : χ (E (e k 2)) = 1) (t : χ (E (e k 1)) = 0)
   constructor
   · intro x y
     change A (E x) * A (E y) = A (E y) * A (E x) + A (E ⁅x,y⁆)
-    rw [E.map_lie',h.lie]; abel
+    rw [show E ⁅x,y⁆ = ⁅E x,E y⁆ from LieHom.map_lie E.toLieHom x y,h.lie]; abel
   · change read A E (e k 2) * read A E (e k 2) = 1
     rw [square A h E,show vec k (mask (tor 2)) = 0 from zero k,map_zero,map_zero,f]; simp
   · change read A E (e k 1) * read A E (e k 1) = A (E (e k 1))

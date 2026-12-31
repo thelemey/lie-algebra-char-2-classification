@@ -1,3 +1,4 @@
+import LieCharTwo.SpanOne
 import LieCharTwo.PlaneScalar
 
 namespace LieCharTwo.PlaneIntersection
@@ -35,7 +36,7 @@ theorem formula : J T j ⊓ ker (p.χ i) = J T i ⊓ J T j := by
 include p a b c in
 theorem split {x : L} (m : x ∈ J T j) (w : p.χ i x ≠ 0) :
     J T j = (J T i ⊓ J T j) ⊔ k ∙ x := by
-  refine le_antisymm ?_ (sup_le inf_le_right (Submodule.span_singleton_le_iff_mem.mpr m))
+  refine le_antisymm ?_ (sup_le inf_le_right (SpanOne.le m))
   intro y l
   let d := p.χ i y / p.χ i x
   have u := (J T j).sub_mem l ((J T j).smul_mem d m)

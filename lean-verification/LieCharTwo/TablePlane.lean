@@ -51,8 +51,8 @@ theorem pair (j : Fin 3) (i : Fin 8) (x : I → k) (hx : x ∈ X k j) :
     obtain ⟨u,rfl⟩ := m
     rw [PlaneLie.table,dual_index]
     by_cases g : axes j u = axes j i
-    · rw [if_pos g,g]; simp [e]
-    rw [if_neg g,show mask 26 = 0 by rfl,zero]; simp [e,g,g.symm]
+    · rw [if_pos g]; simp [e,g]
+    rw [if_neg g,show mask 26 = 0 by rfl,zero]; simp [e,g,Ne.symm g]
   | zero => simp
   | add y w _ _ hy hw => rw [lie_add,hy,hw,Pi.add_apply,add_smul]
   | smul a y _ hy => rw [lie_smul,hy,Pi.smul_apply,smul_eq_mul,smul_smul]
@@ -102,13 +102,13 @@ theorem cover (x : I → k) :
   obtain ⟨b,hb⟩ := Submodule.mem_span_singleton.mp hm
   exact ⟨a,b,u,hu,v,hv,w,hw,by rw [ha,hb,p,f,g,h]⟩
 
-theorem squares (x : I → k) : ∃ v : I → k, ∀ w, ⁅x,⁅x,w⁆⁆ = ⁅v,w⁆ := by
-  refine BasisJacobi.extend (e k) (P := fun y => ∃ v : I → k, ∀ w, ⁅y,⁅y,w⁆⁆ = ⁅v,w⁆)
+theorem squares (x : I → k) : ∃ v : I → k, ∀ w : I → k, ⁅x,⁅x,w⁆⁆ = ⁅v,w⁆ := by
+  refine BasisJacobi.extend (e k) (P := fun y => ∃ v : I → k, ∀ w : I → k, ⁅y,⁅y,w⁆⁆ = ⁅v,w⁆)
     (fun i => ⟨_,PlaneLie.squares k i⟩) ⟨0,by simp⟩ ?_ ?_ x
   · rintro u v ⟨a,h⟩ ⟨b,g⟩
     exact ⟨a+b+⁅u,v⁆,fun w => by rw [PlaneSquares.polar (k := k),h,g,add_lie,add_lie]⟩
   rintro c u ⟨a,h⟩
-  exact ⟨c^2 • a,fun w => by rw [smul_lie,smul_lie,smul_lie,h,smul_smul,pow_two]⟩
+  exact ⟨c^2 • a,fun w => by rw [smul_lie,smul_lie,smul_lie,lie_smul,h,smul_smul,pow_two]⟩
 
 noncomputable def plane : PlaneModel.Plane k (I → k) where
   H := e k 0

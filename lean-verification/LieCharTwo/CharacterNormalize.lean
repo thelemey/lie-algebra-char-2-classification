@@ -43,8 +43,9 @@ theorem reduce (U : Aut k) (p : χ (U (e k 2)) = 1) (n : ℕ) (lt : n ≤ 15) :
         smul_zero,add_zero,map_add,map_smul,map_add,map_smul,h,smul_eq_mul,mul_one]
       exact add_neg_cancel _
     have ltj : j < i := by
-      have vi : i.val = n := rfl
-      omega
+      apply lt_of_le_of_ne _ ne
+      change j.val ≤ n
+      exact Nat.le_of_lt_succ hj
     rw [fixed _ (l j ltj).1 (l j ltj).2,g j ltj]
 
 theorem normalize [IsAlgClosed k] (n : χ ≠ 0) :
