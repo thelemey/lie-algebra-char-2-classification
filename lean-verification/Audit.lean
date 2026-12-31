@@ -3367,3 +3367,16 @@ import LieCharTwo
 #print axioms LieCharTwo.WeightTable.exists_table
 #print axioms LieCharTwo.Note217.recover
 #print axioms LieCharTwo.Note217.note
+#print axioms LieCharTwo.TripleSpan.mem
+#print axioms LieCharTwo.TripleSpan.sym
+#print axioms LieCharTwo.TripleSpan.derivation
+#print axioms LieCharTwo.TripleSpan.closed
+#print axioms LieCharTwo.TripleSpan.flip
+#print axioms LieCharTwo.TripleSpan.action
+#print axioms LieCharTwo.TripleSpan.even
+#print axioms LieCharTwo.TripleSpan.odd
+#print axioms LieCharTwo.TripleLie.left
+#print axioms LieCharTwo.TripleLie.swap
+#print axioms LieCharTwo.TripleLie.alt
+#print axioms LieCharTwo.TripleLie.jacobi
+#print axioms LieCharTwo.TripleLie.scale

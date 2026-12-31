@@ -489,3 +489,5 @@ import LieCharTwo.WeightEdges
 import LieCharTwo.WeightTorus
 import LieCharTwo.WeightTable
 import LieCharTwo.Note217
+import LieCharTwo.TripleSpan
+import LieCharTwo.TripleLie
