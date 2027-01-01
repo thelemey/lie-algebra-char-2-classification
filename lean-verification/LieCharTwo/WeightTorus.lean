@@ -22,8 +22,10 @@ theorem read (T : Frame k L n) (D : LieDerivation k L L) (m : D ∈ Submodule.sp
     exact ⟨f+g,fun a x m => by rw [LieDerivation.add_apply,u _ _ m,v _ _ m,← add_smul] <;> rfl⟩
   | smul c y _ a =>
     obtain ⟨f,u⟩ := a
-    let g : Index n →+ k := { toFun := fun a => c*f a, map_zero' := by simp,
-      map_add' := by intros; simp [mul_add] }
+    let g : Index n →+ k :=
+      { toFun := fun a => c*f a
+        map_zero' := by simp
+        map_add' := by intros; simp [mul_add] }
     exact ⟨g,fun a x m => by rw [LieDerivation.smul_apply,u _ _ m,smul_smul] <;> rfl⟩
 
 theorem realize (T : Frame k L n) (f : Index n →+ k) :

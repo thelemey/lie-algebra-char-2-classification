@@ -113,11 +113,26 @@ theorem chart : ∃ U : P.W j.val ≃ₗ[k] Coordinates P, ∀ x : P.W j.val,
     have t := high_line P j x.property h
     rw [z,zero_smul] at t
     exact t
-  have dim : finrank k (P.W j.val) = finrank k (Coordinates P) := by
-    have d : finrank k (operators P.form) = 6 := P.T.dim
-    have h := triple_dim (k := k) (V := ↥(operators P.form)) d
-    exact (P.G.dim j.val j.property.1).trans h.symm
-  exact ⟨LinearEquiv.ofBijective F ⟨g,(LinearMap.injective_iff_surjective_of_finrank_eq_finrank dim).mp g⟩,
-    fun _ => ⟨rfl,rfl,rfl⟩⟩
+  -- Lift the matrix first. The two extreme lines then correct its scalar coordinates.
+  have onto : Function.Surjective F := by
+    rintro ⟨a,D,b⟩
+    obtain ⟨y,hy⟩ := P.T.onto j D D.property
+    obtain ⟨h₁,h₂⟩ := read P j hy
+    let c := b - upper P j y
+    let x := a • P.low j + y + c • P.high j
+    have hx : x ∈ P.W j.val := (P.W j.val).add_mem
+      ((P.W j.val).add_mem ((P.W j.val).smul_mem a (FirstClass.low_wt P.G P.p P.q j)) hy.wt)
+      ((P.W j.val).smul_mem c (FirstClass.high_wt P.G P.p P.q j))
+    refine ⟨⟨x,hx⟩,Prod.ext ?_ (Prod.ext (Subtype.ext ?_) ?_)⟩
+    · change lower P j x = a
+      simp only [x,map_add,map_smul,h₁,(unit P j).1,(zero P j).1,smul_zero,add_zero,smul_eq_mul,mul_one,mul_zero]
+    · change matrix P j x = D.val
+      simp only [x,map_add,map_smul,low,high,h₂,smul_zero,zero_add,add_zero]
+    change upper P j x = b
+    unfold x
+    rw [map_add,map_add,map_smul,map_smul,(zero P j).2,(unit P j).2,smul_zero,zero_add,smul_eq_mul,mul_one]
+    unfold c
+    abel
+  exact ⟨LinearEquiv.ofBijective F ⟨g,onto⟩,fun _ => ⟨rfl,rfl,rfl⟩⟩
 
 end LieCharTwo.TableEven

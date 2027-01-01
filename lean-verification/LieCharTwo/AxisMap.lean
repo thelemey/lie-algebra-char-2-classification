@@ -26,7 +26,7 @@ theorem sub (j : I) : T.X (U j) ≤ space T U := by
 
 include same in
 theorem inside (j : I) : (frame u).X (U j) ≤ space T U := by
-  rw [weight]
+  rw [SwitchFrame.weight u]
   rintro _ ⟨x,m,rfl⟩
   rw [SwitchAxis.value u m]
   exact (space T U).add_mem ((space T U).smul_mem _ (sub same j m))
@@ -41,7 +41,7 @@ theorem transport (j : I) {x : L} (m : x ∈ T.X (U j)) :
 
 include same in
 theorem image (j : I) : AxisData.W d ni u j = ((frame u).X (U j)).map d.f := by
-  rw [weight]
+  rw [SwitchFrame.weight u]
   have e : d.S.X j = (T.X (U j)).map d.f := by rw [d.wt,SectionImage.R,sectors same]
   apply SetLike.ext
   intro x

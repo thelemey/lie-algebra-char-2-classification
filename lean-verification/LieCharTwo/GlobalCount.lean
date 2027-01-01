@@ -42,11 +42,14 @@ theorem sum (f : Index n → ℕ) {a b c : ℕ} (u : f 0 = a)
   have h₁ : ∑ j : {j // r j = 0}, f j = a + (2^(n-1)-1)*b := by
     rw [← Finset.add_sum_erase _ _ (Finset.mem_univ z)]
     have g : f z = a := u
-    rw [g,Finset.sum_const_nat (m := b) (fun j m => v j (fun e =>
-      (Finset.mem_erase.mp m).1 (Subtype.ext e)) j.property),
+    have val (j : {x // r x = 0}) (m : j ∈ Finset.univ.erase z) : f j = b :=
+      v j.val (fun e => (Finset.mem_erase.mp m).1 (Subtype.ext e)) j.property
+    rw [g,Finset.sum_const_nat (m := b) val,
       Finset.card_erase_of_mem (Finset.mem_univ z),Finset.card_univ,(count p).1]
   have h₂ : ∑ j : {j // r j ≠ 0}, f j = 2^(n-1)*c := by
-    rw [Finset.sum_const_nat (m := c) (fun j _ => w j ((AxisLabels.bit.mp (p.bit _)).resolve_left j.property)),
+    have val (j : {x // r x ≠ 0}) (_ : j ∈ Finset.univ) : f j = c :=
+      w j.val ((AxisLabels.bit.mp (p.bit j.val)).resolve_left j.property)
+    rw [Finset.sum_const_nat (m := c) val,
       Finset.card_univ,(count p).2]
   rw [← h₁,← h₂]
   exact (Fintype.sum_subtype_add_sum_subtype_compl (fun j => r j = 0) f).symm

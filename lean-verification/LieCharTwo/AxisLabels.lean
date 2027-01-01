@@ -27,7 +27,7 @@ theorem label (g : PencilLabels.Free i j l) :
     unfold c; rw [map_smul,a,d.b.sym j i,smul_eq_mul,inv_mul_cancel₀ n]
   have ix := SectionImage.nz U d.inj ni
   obtain ⟨t,t'⟩ := AxisCover.coordinate p ix m dim (Submodule.smul_mem _ c r) f h e
-  obtain ⟨s,w,b⟩ := SectionGlue.normalize p v m d i ni
+  obtain ⟨s,w,b⟩ := SectionGlue.normalize p v m.mark d i ni
   have q : p.χ (U l) (v (U i)) = p.χ (U j) (v (U i)) * (d.b.β i l / d.b.β i j) := by
     apply mul_left_cancel₀ w
     rw [← mul_assoc,b,b,mul_div_cancel₀ _ n]
@@ -41,8 +41,8 @@ theorem label (g : PencilLabels.Free i j l) :
   rw [shift,shift,e,zl,zj,mul_one,mul_one,add_mul]
   generalize d.b.β j l / d.b.β i j = A
   generalize d.b.β i l / d.b.β i j = B
-  linear_combination -(t * p.χ (U j) (v (U i)) * B) *
-    (show (2 : k) = 0 by simpa using CharP.cast_eq_zero k 2)
+  have pair := PencilElimination.twice (k := k) (t * p.χ (U j) (v (U i)) * B)
+  linear_combination -pair
 
 omit [FiniteDimensional k L] [IsAlgClosed k] in
 theorem bit {x : k} : x^2 = x ↔ x = 0 ∨ x = 1 := by

@@ -44,7 +44,7 @@ structure Special (T : Frame k L n) (i : Index n) (r : Index n → k) (t : L) : 
   bit : ∀ j, r j ^ 2 = r j
   add : ∀ j l, r (j+l) = r j + r l
   act : ∀ j, ∀ x ∈ T.X j, ⁅t,x⁆ = r j • x
-  idem : ∀ x, ⁅t,⁅t,x⁆⁆ = ⁅t,x⁆
+  idem : ∀ x : L, ⁅t,⁅t,x⁆⁆ = ⁅t,x⁆
   sections : Cover T i r
 
 include h rows ni in

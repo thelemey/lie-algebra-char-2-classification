@@ -18,7 +18,7 @@ include d in
 theorem scalar (nj : j ≠ 0) (e : r (U j) = 0) (b : x ∈ K T (U j)) :
     ∃ c : k, ∀ l, r (U l) = 1 → ∀ y ∈ T.X (U l), ⁅x,⁅x,y⁆⁆ = c • y := by
   let X := elem d ((GlobalThin.maps d nj).sub b)
-  have nx : d.N j X = 0 := ((GlobalThin.maps d nj).test _).mp b
+  have nx : d.N j X = 0 := ((GlobalThin.maps d nj).test ((GlobalThin.maps d nj).sub b)).mp b
   have p := d.layers.data
   have w := (SpecialForms.row d.G p nj ((d.parity j).trans e) X nx).2
   have m := d.sub _ ((GlobalThin.maps d nj).sub b)
@@ -27,7 +27,8 @@ theorem scalar (nj : j ≠ 0) (e : r (U j) = 0) (b : x ∈ K T (U j)) :
   apply d.eq (d.alg.lie_mem m (d.alg.lie_mem m n)) (d.alg.smul_mem _ n)
   rw [d.lie _ m _ (d.alg.lie_mem m n),d.lie _ m _ n,map_smul]
   change ⁅(X : Q),⁅(X : Q),d.f y⁆⁆ = _
-  rw [← d.G.restricted,w,smul_lie,d.G.act _ p.torus.1 _ _ (GlobalSection.mem d h),d.parity,z,one_smul]
+  rw [← d.G.restricted]
+  conv_lhs => rw [w,smul_lie,d.G.act _ p.torus.1 _ _ (GlobalSection.mem d h),d.parity,z,one_smul]
 
 variable {t : L} (h : Special T i r t) (u : EvenCentral.J r)
 

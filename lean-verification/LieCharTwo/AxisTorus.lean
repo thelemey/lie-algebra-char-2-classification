@@ -27,7 +27,7 @@ theorem diagonal (u : Axis T i) {z : L} (m : z ∈ T.H)
     F u z ∈ (frame u).H ∧ (∀ j, ∀ x ∈ (frame u).X j, ⁅F u z,x⁆ = shift p u z j • x) ∧
       ∀ x : L, ⁅F u z,⁅F u z,x⁆⁆ = ⁅F u z,x⁆ := by
   have t (j) (x : L) (a : x ∈ (frame u).X j) : ⁅F u z,x⁆ = shift p u z j • x := by
-    rw [weight] at a
+    rw [SwitchFrame.weight u] at a
     obtain ⟨w,r,rfl⟩ := a
     exact SwitchAxis.tor p u r m
   refine ⟨by rw [SwitchFrame.H]; exact ⟨_,m,rfl⟩,t,fun x => ?_⟩

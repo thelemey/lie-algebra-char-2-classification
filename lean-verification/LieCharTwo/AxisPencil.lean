@@ -25,7 +25,7 @@ theorem center : AxisCriterion.Pencil (G d ni u) (N d ni u i) := by
   intro x y
   obtain ⟨a,rfl⟩ := (SpecialGrading.iso c d.S.directSum i).surjective x
   obtain ⟨b,rfl⟩ := (SpecialGrading.iso c d.S.directSum i).surjective y
-  simp only [G, W, N, c]
+  simp only [G, AxisData.W, N, c]
   rw [SpecialSection.intertwine d.regular d.b d.S.directSum (axis d ni u) d.res ni (coeff d ni u)]
   simp only [SpecialGrading.center]
   exact CentralRank.pencil d.G d.regular d.b g a b

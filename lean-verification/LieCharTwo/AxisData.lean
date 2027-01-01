@@ -49,9 +49,8 @@ theorem agree {t : Q} (a : SpecialTorus.Torus (G d ni u) i (N d ni u) t) (j : I)
   rcases a.2.2.2 _ ij with ⟨t,h⟩|⟨t,h⟩
   · exact t.trans (f.mp h).symm
   have v := (AxisLabels.bit.mp (r (U j))).resolve_left (fun g => by
-    have d := f.mpr g
-    rw [h] at d
-    contradiction)
+    have eq : finrank k (range (N d ni u j)) = 2 := f.mpr g
+    omega)
   exact t.trans v.symm
 
 include kill in
