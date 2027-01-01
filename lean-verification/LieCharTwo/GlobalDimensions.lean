@@ -34,22 +34,29 @@ theorem steps :
   have h : finrank k (T.X 0) = 3 := p.dim
   have z := GlobalCount.zero p
   have f (j : Index n) (a : j ≠ 0) : finrank k (T.X j) = 8 := p.full.2 _ a
+  have bot : finrank k (⊥ : Submodule k L) = 0 := by simp
+  -- Simplify the submodule equality before passing to the dimension of its carrier.
+  have dim_of {A B : Submodule k L} {d : ℕ} (v : finrank k B = d) (w : A = B) :
+      finrank k A = d := by rw [w]; exact v
   dsimp only
   refine ⟨?_,?_,?_,?_,?_⟩
   all_goals
     rw [GlobalCount.dimension]
     apply GlobalCount.sum p
-    · simp [piece,z,middle,high] <;> first | exact h | rw [finrank_bot]
+    · first | refine dim_of h ?_ | refine dim_of bot ?_
+      simp [piece,z,middle,high]
     · intro j a e
-      simp [piece,e] <;> first
-        | exact f j a
-        | exact (even p j a e).1
-        | exact (even p j a e).2
+      first
+        | refine dim_of (f j a) ?_
+        | refine dim_of (even p j a e).1 ?_
+        | refine dim_of (even p j a e).2 ?_
+      simp [piece,e]
     · intro j e
-      simp [piece,e] <;> first
-        | exact (odd p j e).1
-        | exact (odd p j e).2
-        | rw [finrank_bot]
+      first
+        | refine dim_of (odd p j e).1 ?_
+        | refine dim_of (odd p j e).2 ?_
+        | refine dim_of bot ?_
+      simp [piece,e]
 
 theorem factors :
     let m := (2:ℕ)^(n-1)
