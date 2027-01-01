@@ -49,7 +49,8 @@ noncomputable def route (h : Special T i r t) (w : J r) (a : Index n) : List (J 
 include ha in
 theorem spec : WordShift.step (offset w) (route h w a) = a+i := by
   rw [route,dif_pos ha]
-  exact Classical.choose_spec _
+  exact Classical.choose_spec (path h w (a := a+i)
+    (by rw [h.add,ha,h.axis,PencilElimination.twice (k := k)]))
 
 noncomputable def Z (h : Special T i r t) (b : Dual T i r t) (w : J r) (c : J r → k) (a : Index n) :=
   (M T r).subtype.comp ((walk h b w c (route h w a)).comp (W T r i).subtype)

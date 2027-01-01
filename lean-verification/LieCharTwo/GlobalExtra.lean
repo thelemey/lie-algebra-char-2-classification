@@ -34,7 +34,7 @@ theorem lower (s : ℤ) (h : s ≤ 0) : finrank k (E T i r s) + 3 = finrank k (F
 omit p in
 theorem upper (T : Frame k L n) (i : Index n) (r : Index n → k) (s : ℤ) (h : 0 < s) :
     finrank k (E T i r s) = finrank k (F T i r s) := by
-  rw [E,tor,if_neg (not_le.mpr h),bot_sup,
+  rw [E,tor,if_neg (not_le.mpr h),sup_eq_right.mpr bot_le,
     ← ((F T i r s).equivMapOfInjective (ad k L) simple_ad_injective).finrank_eq]
 
 theorem factors (h : 3 < n) :
@@ -45,13 +45,16 @@ theorem factors (h : 3 < n) :
     finrank k (FiveFactors.Piece g 0) = 6*(m-1)+3+(n-3) ∧
     finrank k (FiveFactors.Piece g 1) = 4*m ∧ finrank k (FiveFactors.Piece g 2) = m-1 := by
   have e := FiveFactors.dim (E T i r) (GlobalEnvelope.anti p)
-  have f := e (-2)
-  have g := e (-1)
-  have z := e 0
-  have j := e 1
-  have l := e 2
-  simp only [show (-2:ℤ)+1 = -1 by decide,show (-1:ℤ)+1 = 0 by decide,zero_add,
-    show (1:ℤ)+1 = 2 by decide,show (2:ℤ)+1 = 3 by decide] at f g z j l
+  have f : finrank k (FiveFactors.Piece (E T i r) (-2)) + finrank k (E T i r (-1)) =
+      finrank k (E T i r (-2)) := e (-2)
+  have g : finrank k (FiveFactors.Piece (E T i r) (-1)) + finrank k (E T i r 0) =
+      finrank k (E T i r (-1)) := e (-1)
+  have z : finrank k (FiveFactors.Piece (E T i r) 0) + finrank k (E T i r 1) =
+      finrank k (E T i r 0) := e 0
+  have j : finrank k (FiveFactors.Piece (E T i r) 1) + finrank k (E T i r 2) =
+      finrank k (E T i r 1) := e 1
+  have l : finrank k (FiveFactors.Piece (E T i r) 2) + finrank k (E T i r 3) =
+      finrank k (E T i r 2) := e 2
   rw [(GlobalEnvelope.ends p).2,finrank_bot] at l
   have a := lower p (-2) (by decide)
   have b := lower p (-1) (by decide)

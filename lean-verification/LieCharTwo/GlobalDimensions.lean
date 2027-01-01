@@ -39,11 +39,17 @@ theorem steps :
   all_goals
     rw [GlobalCount.dimension]
     apply GlobalCount.sum p
-    · simp [piece,z,middle,high,h]
+    · simp [piece,z,middle,high] <;> first | exact h | rw [finrank_bot]
     · intro j a e
-      simp [piece,e,f j a,(even p j a e).1,(even p j a e).2]
+      simp [piece,e] <;> first
+        | exact f j a
+        | exact (even p j a e).1
+        | exact (even p j a e).2
     · intro j e
-      simp [piece,e,(odd p j e).1,(odd p j e).2]
+      simp [piece,e] <;> first
+        | exact (odd p j e).1
+        | exact (odd p j e).2
+        | rw [finrank_bot]
 
 theorem factors :
     let m := (2:ℕ)^(n-1)
@@ -53,13 +59,16 @@ theorem factors :
     finrank k (FiveFactors.Piece g 0) = 6*(m-1)+3 ∧
     finrank k (FiveFactors.Piece g 1) = 4*m ∧ finrank k (FiveFactors.Piece g 2) = m-1 := by
   have e := FiveFactors.dim (F T i r) (anti p.sections)
-  have f := e (-2)
-  have g := e (-1)
-  have h := e 0
-  have j := e 1
-  have l := e 2
-  simp only [show (-2:ℤ)+1 = -1 by decide,show (-1:ℤ)+1 = 0 by decide,zero_add,
-    show (1:ℤ)+1 = 2 by decide,show (2:ℤ)+1 = 3 by decide] at f g h j l
+  have f : finrank k (FiveFactors.Piece (F T i r) (-2)) + finrank k (F T i r (-1)) =
+      finrank k (F T i r (-2)) := e (-2)
+  have g : finrank k (FiveFactors.Piece (F T i r) (-1)) + finrank k (F T i r 0) =
+      finrank k (F T i r (-1)) := e (-1)
+  have h : finrank k (FiveFactors.Piece (F T i r) 0) + finrank k (F T i r 1) =
+      finrank k (F T i r 0) := e 0
+  have j : finrank k (FiveFactors.Piece (F T i r) 1) + finrank k (F T i r 2) =
+      finrank k (F T i r 1) := e 1
+  have l : finrank k (FiveFactors.Piece (F T i r) 2) + finrank k (F T i r 3) =
+      finrank k (F T i r 2) := e 2
   rw [(ends T i r).2,finrank_bot] at l
   obtain ⟨a,b,c,d,w⟩ := steps p
   dsimp only

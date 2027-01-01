@@ -14,17 +14,16 @@ theorem nz : q.s j ≠ 0 := by
   intro e
   have g := q.eq j
   rw [e,zero_lie] at g
-  have d := q.h.axis
-  rw [← bit q,← g,map_zero] at d
-  exact zero_ne_one d
+  exact (zero_ne_one : (0 : k) ≠ 1) (((map_zero (q.χ i)).symm.trans
+    (congrArg (q.χ i) g)).trans ((bit q i).trans q.h.axis))
 
 theorem span : GlobalStab.line T i j.val = k ∙ q.s j := by
   symm
   apply Submodule.eq_of_le_of_finrank_le (SpanOne.le (q.high j))
   rw [finrank_span_singleton (nz q j)]
   obtain ⟨U,u,_,_,_,e,_,⟨d⟩⟩ := q.h.sections j.val j.val
-  have g := (GlobalStab.sizes d (fun w => j.property.1 (by rw [← e,w,map_zero]))
-    (by rw [e,j.property.2])).1
+  have nu : u ≠ 0 := fun w => j.property.1 (by rw [← e,w,map_zero])
+  have g := (GlobalStab.sizes d nu (by rw [e,j.property.2])).1
   rw [e] at g
   exact g.le
 

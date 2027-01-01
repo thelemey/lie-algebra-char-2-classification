@@ -27,8 +27,7 @@ theorem inside : cross q j a u v ∈ GlobalStab.plane T i j.val := by
   have m := T.bracket_mem (q.neg a ha u) (wt q b v)
   rw [add_left_comm,SectionWeights.twice,add_zero] at m
   apply (WeightOuter.test q j m).mpr
-  rw [against q j ha]
-  exact WeightPair.same q b (pos q b u) (pos q b v)
+  exact (against q j ha u v j).trans (WeightPair.same q b (pos q b u) (pos q b v))
 
 include ha in
 theorem coefficient (l m : J r) (e : m.val = l.val+j.val) :

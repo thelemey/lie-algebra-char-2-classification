@@ -51,7 +51,9 @@ theorem common (b : x ∈ K T u.val) : ∃ c : k, ∀ y ∈ EvenShift.M T r, ⁅
   obtain ⟨V,p,q,C,D,g,f,⟨d'⟩⟩ := h.sections (U j) a
   subst a
   have np : p ≠ 0 := fun l => nv (by rw [← g,l,map_zero])
-  obtain ⟨c',m'⟩ := scalar d' np (g.symm ▸ ev) (g.symm ▸ b)
+  have ep : r (V p) = 0 := by rw [g,ev]
+  have bp : x ∈ K T (V p) := by rw [g]; exact b
+  obtain ⟨c',m'⟩ := scalar d' np ep bp
   have r₁ := m' FanoDirections.a (by rw [d'.axis,h.axis])
   rw [d'.axis] at r₁
   rw [smul_left_injective k nz ((r₀ _ hz).symm.trans (r₁ _ hz))]

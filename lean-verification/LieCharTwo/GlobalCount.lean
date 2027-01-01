@@ -52,7 +52,8 @@ theorem sum (f : Index n → ℕ) {a b c : ℕ} (u : f 0 = a)
     rw [Finset.sum_const_nat (m := c) val,
       Finset.card_univ,(count p).2]
   rw [← h₁,← h₂]
-  exact (Fintype.sum_subtype_add_sum_subtype_compl (fun j => r j = 0) f).symm
+  let e := Equiv.sumCompl (fun j => r j = 0)
+  rw [← Fintype.sum_equiv e (fun x => f (e x)) f (fun _ => rfl),Fintype.sum_sum_type] <;> rfl
 
 theorem dimension (T : Frame k L n) (i : Index n) (r : Index n → k) (s : ℤ) :
     finrank k (GlobalBracket.F T i r s) = ∑ j, finrank k (GlobalStep.piece T i r s j) := by

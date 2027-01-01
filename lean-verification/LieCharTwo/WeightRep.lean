@@ -24,7 +24,7 @@ structure Rep (l : J r) (D : End k E) (x : L) : Prop where
   act : ∀ u, ⁅x,q.Z i u⁆ = q.Z (l.val+i) (D u)
 
 def Edge (w : L) (f : SymplecticFour.Frame β) (l : J r) (D : End k E) (x : L) : Prop :=
-  ∀ m n : J r, n.val = m.val+l.val → ⁅q.s m,x⁆ = (q.χ n.val w / q.χ l.val w * τ D) • q.s n
+  ∀ m n : J r, n.val = m.val+l.val → ⁅q.s m,x⁆ = (q.χ n.val w / q.χ l.val w * SymplecticFour.tau β f D) • q.s n
 
 include d in
 theorem realize (hd : D ∈ operators β) : ∃ x, Rep q l D x ∧ Edge q j w f l D x := by

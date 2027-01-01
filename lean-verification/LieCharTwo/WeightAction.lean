@@ -33,10 +33,10 @@ theorem shift (m : J r) : ⁅⁅y,q.s m⁆,q.V a u⁆ =
   rw [edge q j d f l hd hy m n rfl,smul_lie,q.up n _ ha,map_smul,← add_assoc,add_comm l.val]
 
 def Pos (w : L) (f : SymplecticFour.Frame β) (l : J r) (D : End k E) (y : L) (a : Index n) := ∀ u : E,
-  ⁅y,q.Z a u⁆ = q.Z (l.val+a) (D u + (q.χ a w / q.χ l.val w * τ D) • u)
+  ⁅y,q.Z a u⁆ = q.Z (l.val+a) (D u + (q.χ a w / q.χ l.val w * SymplecticFour.tau β f D) • u)
 
 def Neg (w : L) (f : SymplecticFour.Frame β) (l : J r) (D : End k E) (y : L) (a : Index n) := ∀ u : E,
-  ⁅y,q.V a u⁆ - q.V (l.val+a) (D u + (q.χ (l.val+a) w / q.χ l.val w * τ D) • u) ∈ K T (l.val+a)
+  ⁅y,q.V a u⁆ - q.V (l.val+a) (D u + (q.χ (l.val+a) w / q.χ l.val w * SymplecticFour.tau β f D) • u) ∈ K T (l.val+a)
 
 include ha d hd hy in
 theorem step (m : J r) : Pos q j w f l D y (m.val+a) ↔ Neg q j w f l D y a := by
