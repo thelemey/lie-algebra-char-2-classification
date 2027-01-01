@@ -36,7 +36,7 @@ theorem zero (e : B q j u v = 0) : H q i u v = 0 := by
   change q.χ j.val (H q i u v) = 0 at e
   rw [b,map_smul,smul_eq_mul] at f
   rw [t,map_smul,smul_eq_mul] at e
-  rw [t,(mul_eq_zero.mp e).resolve_right (fun e => zero_ne_one (by simpa [e] using f)),zero_smul]
+  rw [t,(mul_eq_zero.mp e).resolve_right (fun e => (zero_ne_one : (0 : k) ≠ 1) (by simpa [e] using f)),zero_smul]
 
 structure Label (q : Chart T i r t E) (j : J r) (w : L) : Prop where
   tor : w ∈ T.H

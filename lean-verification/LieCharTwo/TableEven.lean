@@ -115,8 +115,8 @@ theorem chart : ∃ U : P.W j.val ≃ₗ[k] Coordinates P, ∀ x : P.W j.val,
     exact t
   have dim : finrank k (P.W j.val) = finrank k (Coordinates P) := by
     have d : finrank k (operators P.form) = 6 := P.T.dim
-    change finrank k (P.W j.val) = finrank k (k × ↥(operators P.form) × k)
-    rw [P.G.dim _ j.property.1,triple_dim d]
+    have h := triple_dim (k := k) (V := ↥(operators P.form)) d
+    exact (P.G.dim j.val j.property.1).trans h.symm
   exact ⟨LinearEquiv.ofBijective F ⟨g,(LinearMap.injective_iff_surjective_of_finrank_eq_finrank dim).mp g⟩,
     fun _ => ⟨rfl,rfl,rfl⟩⟩
 

@@ -20,7 +20,7 @@ include h ni m in
 theorem distinct : ∃ j l, p.χ j (v i) ≠ 0 ∧ p.χ l (v i) ≠ 0 ∧ p.χ j (v i) ≠ p.χ l (v i) := by
   obtain ⟨j,nj,e⟩ := SectionEmbed.other h i
   obtain ⟨l,g⟩ := SectionEmbed.extend h ni nj e
-  have t := SectionIntrinsic.nonzero p (m.mark i ni) ni
+  have t {a : Index n} (na : a ≠ 0) (e : i ≠ a) := SectionIntrinsic.nonzero p (m.mark i ni) ni na e
   have d : i ≠ j+l := fun w => g.2.2.2.2.2.2 (by rw [w,add_right_comm,SectionWeights.twice,zero_add])
   refine ⟨j,l,t nj e,t g.2.2.1 g.2.2.2.2.1,fun r => ?_⟩
   apply t (SectionWeights.nz g.2.2.2.2.2.1) d

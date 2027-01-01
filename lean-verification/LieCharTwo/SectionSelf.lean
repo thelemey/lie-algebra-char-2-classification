@@ -47,6 +47,7 @@ theorem faithful : Function.Injective (ad k Q) := by
   obtain ⟨v,m,rfl⟩ := t
   apply (h.kill _ (inside U m)).mpr
   refine ⟨m,?_⟩
+  change v ∈ ⨅ a, LinearMap.ker (p.χ (U a))
   rw [Submodule.mem_iInf]
   intro a
   change p.χ (U a) v = 0

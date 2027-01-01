@@ -44,9 +44,15 @@ theorem top (m : x ∈ T.X (U j)) (e : r (U j) = 0) :
   rw [OddLayers.U,block d (fun l => d.G.χ l d.t = 0) _ m ((d.parity j).trans e),high]
   by_cases z : j = 0
   · subst j
-    rw [if_pos (map_zero U),d.layers.zero,Submodule.span_zero,Submodule.mem_bot,Submodule.mem_bot]
-    exact ⟨fun h => GlobalSection.zero d (d.sub _ m) (congrArg Subtype.val h),
-      fun h => Subtype.ext (show d.f x = 0 by rw [h,map_zero])⟩
+    rw [if_pos (map_zero U),d.layers.zero,Submodule.mem_span_singleton,Submodule.mem_bot]
+    constructor
+    · rintro ⟨c,h⟩
+      rw [smul_zero] at h
+      exact GlobalSection.zero d (d.sub _ m) (congrArg (fun y : d.W 0 => (y : Q)) h.symm)
+    intro h
+    refine ⟨0,?_⟩
+    rw [zero_smul]
+    exact Subtype.ext (show (0 : Q) = d.f x by rw [h,map_zero])
   rw [if_neg (SectionImage.nz U d.inj z)]
   exact ((line_map d z e).test m).symm
 

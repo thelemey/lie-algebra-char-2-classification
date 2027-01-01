@@ -33,7 +33,7 @@ theorem central {A : Submodule k (d.W l)} {V : Submodule k L} (t : Maps d l V A)
   have b := d.sub _ (t.sub n)
   apply GlobalSection.zero d (d.alg.lie_mem (d.sub _ m) b)
   rw [d.lie _ (d.sub _ m) _ b]
-  exact h _ ((t.test _).mp n)
+  exact h (elem d (t.sub n)) ((t.test (t.sub n)).mp n)
 
 theorem line_map (nj : j ≠ 0) (e : r (U j) = 0) :
     Maps d j (line T i (U j)) (k ∙ d.s j) := by

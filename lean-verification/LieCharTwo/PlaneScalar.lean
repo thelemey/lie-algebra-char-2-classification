@@ -77,7 +77,8 @@ theorem proportional : ∃ d : k, ∀ z ∈ J T j, g z = d * p.χ i z := by
       rw [add_left_comm,SectionWeights.twice,add_zero] at g'
       rw [← q,lie_add,map_add,idP _ (T.same_mem_H y.property hs),kill _ a _ g',add_zero,n _ hs]
     rw [z,Submodule.mem_bot] at m
-    exact ny (Subtype.ext (congrArg Subtype.val m))
+    have eq : (y : L) = 0 := congrArg (fun w : V T i j => (w : L)) m
+    exact ny (Subtype.ext eq)
   refine ⟨d,fun z m => sub_eq_zero.mp (show l z = 0 from ?_)⟩
   suffices inc : J T j ≤ ker l from inc m
   apply Submodule.span_le.mpr

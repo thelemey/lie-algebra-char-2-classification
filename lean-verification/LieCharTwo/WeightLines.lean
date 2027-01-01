@@ -40,7 +40,7 @@ theorem scale {u v : E} (e : B u v = 1) (x y : E) : C x y = C u v * B x y := by
     rw [← g,t,g,s z w]
   by_cases z : y = 0
   · simp [z]
-  have nv : v ≠ 0 := fun l => zero_ne_one (by simpa [l] using e)
+  have nv : v ≠ 0 := fun l => (zero_ne_one : (0 : k) ≠ 1) (by simpa [l] using e)
   obtain ⟨p,a,b⟩ := shared B d z nv
   rw [g,g,h _ _ a,h _ _ b,e,mul_one]
 

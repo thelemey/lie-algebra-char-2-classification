@@ -25,7 +25,7 @@ theorem tor {v : Index n → L} (m : Family p v) :
 theorem diagonal (u : Axis T i) {z : L} (m : z ∈ T.H)
     (b : ∀ j, shift p u z j ^ 2 = shift p u z j) :
     F u z ∈ (frame u).H ∧ (∀ j, ∀ x ∈ (frame u).X j, ⁅F u z,x⁆ = shift p u z j • x) ∧
-      ∀ x, ⁅F u z,⁅F u z,x⁆⁆ = ⁅F u z,x⁆ := by
+      ∀ x : L, ⁅F u z,⁅F u z,x⁆⁆ = ⁅F u z,x⁆ := by
   have t (j) (x : L) (a : x ∈ (frame u).X j) : ⁅F u z,x⁆ = shift p u z j • x := by
     rw [weight] at a
     obtain ⟨w,r,rfl⟩ := a
@@ -44,7 +44,7 @@ theorem note [LieAlgebra.IsSimple k L] (ni : i ≠ 0) (dimH : finrank k T.H = 3)
       (frame u).SelfCentralizing ∧ (frame u).Full 8 ∧ finrank k (frame u).H = 3 ∧
       t ∈ (frame u).H ∧ r i = 1 ∧ (∀ j, r j ^ 2 = r j) ∧
       (∀ j l, r (j+l) = r j + r l) ∧ (∀ j, ∀ x ∈ (frame u).X j, ⁅t,x⁆ = r j • x) ∧
-      (∀ x, ⁅t,⁅t,x⁆⁆ = ⁅t,x⁆) ∧
+      (∀ x : L, ⁅t,⁅t,x⁆⁆ = ⁅t,x⁆) ∧
       (∀ j, j ≠ 0 → i ≠ j →
         CubicCriterion.RegularPair ((frame u).X i) ((frame u).X j) ∧
         CubicCriterion.RegularPair ((frame u).X j) ((frame u).X i)) ∧

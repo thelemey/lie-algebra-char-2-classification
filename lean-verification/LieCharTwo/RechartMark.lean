@@ -1,4 +1,6 @@
 import LieCharTwo.MarkedTable
+import LieCharTwo.FirstRank
+import LieCharTwo.SpecialPoint
 
 namespace LieCharTwo.RechartMark
 
@@ -58,7 +60,7 @@ theorem specialize (g : PencilLabels.Free i j l) (res : Note208.Result G h p) (d
   have m := SpecialSection.central h p s w res g.1 b z g
   obtain ⟨x,hx,_⟩ := SpecialTorus.exists_unique _ c
   have d := SpecialPoint.data h p s w res g.1 b z hx
-  have r : Compatible (move b s) (op h p s w res g.1 b) := by
+  have r : Compatible (move b s) (SpecialPencil.op h p s w res g.1 b) := by
     intro a b c e x y
     exact Subtype.ext (SpecialDerivation.leibniz h p s w x y)
   obtain ⟨v,u⟩ := OddLayers.construct _ d (SpecialGrading.internal b s)

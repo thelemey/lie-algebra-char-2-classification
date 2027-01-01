@@ -21,6 +21,7 @@ theorem zero_on {x : L} (m : x ∈ H T U) : f x = 0 ↔ coords U p x = 0 := by
     funext i; exact g i
   intro l
   refine ⟨m,?_⟩
+  change x ∈ ⨅ a, LinearMap.ker (p.χ (U a))
   rw [Submodule.mem_iInf]
   exact fun i => congrFun l i
 
